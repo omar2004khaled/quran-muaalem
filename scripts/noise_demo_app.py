@@ -142,6 +142,41 @@ def process(audio_path, sura, aya, start, count, add_noise, snr_db,
             str(processed_path), phonemes, _sifa_html(out_a, out_b))
 
 
+MIC_CAPTURE_CONSTRAINTS_SCRIPT = """
+<script>
+(() => {
+  const devices = navigator.mediaDevices;
+  if (!devices || devices.__quranRawMicConstraints) return;
+  const getUserMedia = devices.getUserMedia.bind(devices);
+  devices.getUserMedia = (constraints = {}) => {
+    const audio = constraints.audio;
+    if (audio === true) {
+      constraints = {
+        ...constraints,
+        audio: {
+          noiseSuppression: false,
+          echoCancellation: false,
+          autoGainControl: false,
+        },
+      };
+    } else if (audio && typeof audio === "object") {
+      constraints = {
+        ...constraints,
+        audio: {
+          ...audio,
+          noiseSuppression: false,
+          echoCancellation: false,
+          autoGainControl: false,
+        },
+      };
+    }
+    return getUserMedia(constraints);
+  };
+  devices.__quranRawMicConstraints = true;
+})();
+</script>
+"""
+
 with gr.Blocks(title="Noise Frontend Local Demo") as app:
     gr.Markdown("# Quran Muaalem noise frontend · localhost")
     with gr.Row():
@@ -181,4 +216,9 @@ with gr.Blocks(title="Noise Frontend Local Demo") as app:
 
 
 if __name__ == "__main__":
-    app.launch(server_name="127.0.0.1", server_port=7860, share=False)
+    app.launch(
+        server_name="127.0.0.1",
+        server_port=7861,
+        share=False,
+        head=MIC_CAPTURE_CONSTRAINTS_SCRIPT,
+    )
