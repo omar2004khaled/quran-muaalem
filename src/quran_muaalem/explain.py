@@ -10,7 +10,7 @@ from rich.text import Text
 from rich.table import Table
 from rich.console import Console
 
-from .muaalem_typing import Sifa
+from .muaalem_typing import Sifa, GhunnahDurationInfo
 from .modeling.vocab import SIFAT_ATTR_TO_ARABIC_WITHOUT_BRACKETS
 
 
@@ -37,6 +37,8 @@ class PhonemeGroup:
 
 
 def merge_same_phoneme_group(ph_groups: list[PhonemeGroup]) -> list[PhonemeGroup]:
+    if not ph_groups:
+        return []
     outs = [ph_groups[0]]
     prev_idx = 0
     for curr_idx in range(1, len(ph_groups)):
@@ -135,6 +137,8 @@ def expalin_sifat(
     exp_sifat: list[SifaOutput],
     diffs,
 ):
+    if not sifat:
+        return []
     table = []
     chunks = [s.phonemes_group for s in sifat]
     exp_chunks = [s.phonemes for s in exp_sifat]
@@ -142,11 +146,21 @@ def expalin_sifat(
     groups = segment_groups(ref_groups=exp_chunks, groups=chunks, diffs=diffs)
     keys = set(asdict(sifat[0]).keys()) - {"phonemes_group"}
     madd_group = alph.phonetics.alif + alph.phonetics.yaa_madd + alph.phonetics.waw_madd
+    ghunnah_group = alph.phonetics.noon + alph.phonetics.meem
 
     for group in groups:
         raw = {}
         tag = group.get_tag()
-        if (tag == "exact") or (tag == "partial" and group.ref[0] in madd_group):
+        if (
+            (tag == "exact")
+            or (tag == "partial" and group.ref[0] in madd_group)
+            or (
+                tag == "partial"
+                and group.ref[0] in ghunnah_group
+                and group.out
+                and group.out[0] == group.ref[0]
+            )
+        ):
             raw["tag"] = "exact"
             raw["phonemes"] = sifat[group.out_idx].phonemes_group
             raw["exp_phonemes"] = exp_sifat[group.ref_idx].phonemes
@@ -225,6 +239,7 @@ def explain_for_terminal(
     sifat: list[Sifa],
     exp_sifat: list[SifaOutput],
     lang: Literal["arabic", "english"] = "english",
+    ghunnah_durations: list[GhunnahDurationInfo] | None = None,
 ):
     # Create diff-match-patch object
     dmp_obj = dmp.diff_match_patch()
@@ -246,5 +261,14 @@ def explain_for_terminal(
 
     # Print the result
     print(result)
+    if ghunnah_durations:
+        exceeded = [g for g in ghunnah_durations if g.is_exceeded]
+        for g in exceeded:
+            print(
+                f"[yellow]Ghunnah exceeded ({g.phoneme}): "
+                f"{g.duration_sec:.2f}s ({g.active_frames} frames) > "
+                f"max {g.max_allowed_sec:.2f}s ({g.max_allowed_frames} frames) "
+                f"[style={g.recitation_speed}, tempo_scale={g.tempo_scale:.2f}x][/yellow]"
+            )
     sifat_table = expalin_sifat(sifat, exp_sifat, diffs)
     print_sifat_table(sifat_table, lang=lang)  # Add this line to print the table

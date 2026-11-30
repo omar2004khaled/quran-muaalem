@@ -6,7 +6,12 @@ import numpy as np
 from numpy.typing import NDArray
 
 from .modeling.vocab import PAD_TOKEN_IDX
-from .muaalem_typing import Unit
+from .muaalem_typing import Unit, GhunnahDurationInfo
+from .ghunnah_duration import (
+    GHUNNAH_CHARS,
+    extract_token_spans as _extract_token_spans,
+    expand_overlong_ghunnah,
+)
 
 
 # def align_predicted_sequence(
@@ -435,111 +440,74 @@ def ctc_decode(
 #     return level_to_units
 
 
-def _extract_token_spans(
-    seq: torch.LongTensor,
-    blank_id: int = PAD_TOKEN_IDX,
-) -> list[tuple[int, int, int]]:
-    spans: list[tuple[int, int, int]] = []
-    seq_list = seq.tolist()
-    n = len(seq_list)
-    i = 0
-    while i < n:
-        curr = seq_list[i]
-        if curr == blank_id:
-            i += 1
-            continue
-        start = i
-        while i + 1 < n and seq_list[i + 1] == curr:
-            i += 1
-        spans.append((curr, start, i))
-        i += 1
-    return spans
-
-
 def _expand_overlong_ghunnah(
     raw_seq: torch.LongTensor,
     decode_out: CTCDecodeOut,
     phonemes_level_vocab: dict[int, str],
     blank_id: int = PAD_TOKEN_IDX,
-    ghunnah_chars: tuple[str, ...] = ("ن", "م"),
-    max_ghunnah_frames: int = 35,
-    frames_per_extra_token: int = 12,
-) -> tuple[torch.LongTensor, torch.FloatTensor]:
-    spans = _extract_token_spans(raw_seq, blank_id=blank_id)
-    if len(spans) != len(decode_out.ids):
-        return decode_out.ids, decode_out.p
-
-    new_ids: list[int] = []
-    new_probs: list[float] = []
-    ids_list = decode_out.ids.tolist()
-    probs_list = decode_out.p.tolist()
-
-    i = 0
-    n = len(spans)
-    while i < n:
-        token_id = ids_list[i]
-        char = phonemes_level_vocab[int(token_id)]
-
-        if char in ghunnah_chars:
-            j = i
-            while j + 1 < n and phonemes_level_vocab[int(ids_list[j + 1])] == char:
-                j += 1
-
-            group_len = j - i + 1
-            for k in range(i, j + 1):
-                new_ids.append(ids_list[k])
-                new_probs.append(probs_list[k])
-
-            if group_len >= 2:
-                duration_frames = spans[j][2] - spans[i][1] + 1
-                if duration_frames > max_ghunnah_frames:
-                    extra_count = max(
-                        1, (duration_frames - max_ghunnah_frames) // frames_per_extra_token
-                    )
-                    for _ in range(extra_count):
-                        new_ids.append(ids_list[j])
-                        new_probs.append(probs_list[j])
-
-            i = j + 1
-        else:
-            new_ids.append(token_id)
-            new_probs.append(probs_list[i])
-            i += 1
-
-    return (
-        torch.LongTensor(new_ids),
-        torch.FloatTensor(new_probs),
+    ghunnah_chars: tuple[str, ...] = GHUNNAH_CHARS,
+    recitation_speed: str | None = "murattal",
+    wave: Sequence[float] | NDArray | torch.Tensor | None = None,
+    sampling_rate: int | None = None,
+    max_ghunnah_frames: int | None = None,
+    frames_per_extra_token: int | None = None,
+) -> tuple[torch.LongTensor, torch.FloatTensor, list[GhunnahDurationInfo]]:
+    return expand_overlong_ghunnah(
+        raw_seq=raw_seq,
+        ids=decode_out.ids,
+        probs=decode_out.p,
+        phonemes_level_vocab=phonemes_level_vocab,
+        blank_id=blank_id,
+        ghunnah_chars=ghunnah_chars,
+        recitation_speed=recitation_speed,
+        wave=wave,
+        sampling_rate=sampling_rate,
+        max_ghunnah_frames=max_ghunnah_frames,
+        frames_per_extra_token=frames_per_extra_token,
     )
 
 
 def phonemes_level_greedy_decode(
     probs: torch.FloatTensor,
     phonemes_level_vocab: dict[int, str],
-    max_ghunnah_frames: int = 35,
-    frames_per_extra_token: int = 12,
-) -> list[Unit]:
+    max_ghunnah_frames: int | None = None,
+    frames_per_extra_token: int | None = None,
+    recitation_speed: str | None = "murattal",
+    waves: Sequence[Sequence[float] | NDArray | torch.Tensor] | None = None,
+    sampling_rate: int | None = None,
+    return_ghunnah_durations: bool = False,
+) -> list[Unit] | tuple[list[Unit], list[list[GhunnahDurationInfo]]]:
+    """Decode only the phonemes level with adaptive ghunnah duration normalization."""
     batch_probs, batch_ids = probs.topk(1, dim=-1)
     squeezed_ids = batch_ids.squeeze(-1)
 
-    for seq_idx in range(squeezed_ids.shape[0]):
-        raw_ids = squeezed_ids[seq_idx].tolist()
-        raw_tokens = [
-            "_" if int(i) == PAD_TOKEN_IDX or phonemes_level_vocab.get(int(i), "") in ("", "<pad>", "<blank>")
-            else phonemes_level_vocab[int(i)]
-            for i in raw_ids
-        ]
-        print(f"[Seq {seq_idx}] TOTAL FRAMES: {len(raw_tokens)}")
-        print(f"[Seq {seq_idx}] RAW FRAMES: {''.join(raw_tokens)}")
+    if logging.getLogger().isEnabledFor(logging.DEBUG):
+        for seq_idx in range(squeezed_ids.shape[0]):
+            raw_ids = squeezed_ids[seq_idx].tolist()
+            raw_tokens = [
+                "_"
+                if int(i) == PAD_TOKEN_IDX
+                or phonemes_level_vocab.get(int(i), "") in ("", "<pad>", "<blank>")
+                else phonemes_level_vocab[int(i)]
+                for i in raw_ids
+            ]
+            logging.debug("[Seq %d] TOTAL FRAMES: %d", seq_idx, len(raw_tokens))
+            logging.debug("[Seq %d] RAW FRAMES: %s", seq_idx, "".join(raw_tokens))
 
     decode_outs = ctc_decode(
         squeezed_ids, batch_probs.squeeze(-1), collapse_consecutive=True
     )
-    units = []
+    units: list[Unit] = []
+    durations_batch: list[list[GhunnahDurationInfo]] = []
     for seq_idx, decode_out in enumerate(decode_outs):
-        ids, token_probs = _expand_overlong_ghunnah(
+        wave = waves[seq_idx] if waves is not None and seq_idx < len(waves) else None
+        ids, token_probs, ghunnah_durations = _expand_overlong_ghunnah(
             raw_seq=squeezed_ids[seq_idx],
             decode_out=decode_out,
             phonemes_level_vocab=phonemes_level_vocab,
+            recitation_speed=recitation_speed,
+            wave=wave,
+            sampling_rate=sampling_rate,
             max_ghunnah_frames=max_ghunnah_frames,
             frames_per_extra_token=frames_per_extra_token,
         )
@@ -551,6 +519,10 @@ def phonemes_level_greedy_decode(
                 ids=ids,
             ),
         )
+        durations_batch.append(ghunnah_durations)
+
+    if return_ghunnah_durations:
+        return units, durations_batch
     return units
 
 

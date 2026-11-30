@@ -1,5 +1,23 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import torch
+
+
+@dataclass
+class GhunnahDurationInfo:
+    """Duration telemetry for a detected ghunnah cluster."""
+
+    phoneme: str
+    start_frame: int
+    end_frame: int
+    raw_frames: int
+    active_frames: int
+    max_allowed_frames: int
+    duration_sec: float
+    max_allowed_sec: float
+    recitation_speed: str
+    tempo_scale: float
+    is_exceeded: bool
+    added_tokens: int
 
 
 @dataclass
@@ -76,3 +94,4 @@ class MuaalemOutput:
 
     phonemes: Unit
     sifat: list[Sifa]
+    ghunnah_durations: list[GhunnahDurationInfo] = field(default_factory=list)

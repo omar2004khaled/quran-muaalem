@@ -23,6 +23,7 @@ from quran_muaalem.explain_gradio import explain_for_gradio
 # Initialize components
 REQUIRED_MOSHAF_FIELDS = [
     "rewaya",
+    "recitation_speed",
     "takbeer",
     "madd_monfasel_len",
     "madd_mottasel_len",
@@ -189,12 +190,31 @@ def update_uthmani_ref(sura_idx, aya_idx, start_idx, num_words):
         return f"Error: {str(e)}"
 
 
+RECITATION_SPEED_CHOICES = [
+    ("حدر - سريع (Hadr)", "hadr"),
+    ("مرتل - متوسط (Murattal)", "murattal"),
+    ("فويق المرتل (Above Murattal)", "above_murattal"),
+    ("مجود - بطيء (Mujawad)", "mujawad"),
+]
+
+
+def sync_recitation_speed_quick(recitation_speed):
+    """Keep current_moshaf and Moshaf Settings in sync with the quick speed dropdown."""
+    global current_moshaf
+    if hasattr(current_moshaf, "recitation_speed"):
+        current_moshaf = current_moshaf.model_copy(
+            update={"recitation_speed": recitation_speed}
+        )
+    return gr.update(value=recitation_speed)
+
+
 def process_audio(
     audio,
     sura_idx,
     aya_idx,
     start_idx,
     num_words,
+    recitation_speed="murattal",
     enable_noise_reduction=False,
 ):
     global current_moshaf
@@ -203,6 +223,12 @@ def process_audio(
         return "Please upload an audio file first"
 
     try:
+        active_moshaf = (
+            current_moshaf.model_copy(update={"recitation_speed": recitation_speed})
+            if hasattr(current_moshaf, "recitation_speed")
+            else current_moshaf
+        )
+
         # Get Uthmani reference text
         uthmani_ref = (
             Aya(int(sura_idx), int(aya_idx))
@@ -210,7 +236,7 @@ def process_audio(
             .uthmani
         )
         phonetizer_out = quran_phonetizer(
-            uthmani_ref, current_moshaf, remove_spaces=True
+            uthmani_ref, active_moshaf, remove_spaces=True
         )
 
         # Process audio
@@ -220,14 +246,8 @@ def process_audio(
             [phonetizer_out],
             sampling_rate=sampling_rate,
             noise_reduction=enable_noise_reduction,
+            recitation_speed=recitation_speed,
         )
-
-        # # Prepare output
-        # output_text = f"Phonemes: {outs[0].phonemes}\n\n"
-        # for sifa in outs[0].sifat:
-        #     output_text += json.dumps(asdict(sifa), indent=2, ensure_ascii=False) + "\n"
-        #     output_text += "*" * 30 + "\n"
-        # output_text += "-" * 40 + "\n\n"
 
         # Add explanation
         explanation_html = explain_for_gradio(
@@ -236,6 +256,7 @@ def process_audio(
             outs[0].sifat,
             phonetizer_out.sifat,
             lang="arabic",
+            ghunnah_durations=outs[0].ghunnah_durations,
         )
 
         return explanation_html
@@ -256,9 +277,17 @@ def update_moshaf_settings(*args):
 
         # Create a new MoshafAttributes object with the updated values
         current_moshaf = MoshafAttributes(**settings_dict)
-        return "✅ تم حفظ الإعدادات بنجاح - Settings saved successfully!"
+        speed_val = getattr(current_moshaf, "recitation_speed", "murattal")
+        return (
+            gr.update(value=speed_val),
+            "✅ تم حفظ الإعدادات بنجاح - Settings saved successfully!",
+        )
     except Exception as e:
-        return f"❌ خطأ في حفظ الإعدادات - Error saving settings: {str(e)}"
+        speed_val = getattr(current_moshaf, "recitation_speed", "murattal")
+        return (
+            gr.update(value=speed_val),
+            f"❌ خطأ في حفظ الإعدادات - Error saving settings: {str(e)}",
+        )
 
 
 def reset_settings():
@@ -271,12 +300,16 @@ def reset_settings():
         default_values = [
             getattr(default_moshaf, field_name) for field_name in field_names
         ]
+        default_speed = getattr(default_moshaf, "recitation_speed", "murattal")
         return default_values + [
-            "✅ تم إعادة التعيين إلى الإعدادات الافتراضية - Reset to default settings successfully!"
+            gr.update(value=default_speed),
+            "✅ تم إعادة التعيين إلى الإعدادات الافتراضية - Reset to default settings successfully!",
         ]
     except Exception as e:
+        current_speed = getattr(current_moshaf, "recitation_speed", "murattal")
         return [getattr(current_moshaf, field_name) for field_name in field_names] + [
-            f"❌ Error resetting settings: {str(e)}"
+            gr.update(value=current_speed),
+            f"❌ Error resetting settings: {str(e)}",
         ]
 
 
@@ -352,6 +385,16 @@ with gr.Blocks(title="المعلم القرآني") as app:
                     type="filepath",
                     elem_id="audio_input",
                 )
+                recitation_speed_dropdown = gr.Dropdown(
+                    choices=RECITATION_SPEED_CHOICES,
+                    value=getattr(default_moshaf, "recitation_speed", "murattal"),
+                    label="سرعة التلاوة / أسلوب القارئ (Reader Style)",
+                    info=(
+                        "Normalizes ghunnah max duration to the reader's style "
+                        "and auto-adjusts to the recitation tempo."
+                    ),
+                    elem_id="recitation_speed_dropdown",
+                )
                 noise_reduction_checkbox = gr.Checkbox(
                     label="Conservative noise reduction (experimental)",
                     value=noise_reduction_default,
@@ -401,6 +444,7 @@ with gr.Blocks(title="المعلم القرآني") as app:
                 aya_dropdown,
                 start_idx,
                 num_words,
+                recitation_speed_dropdown,
                 noise_reduction_checkbox,
             ],
             outputs=output_html,
@@ -412,16 +456,21 @@ with gr.Blocks(title="المعلم القرآني") as app:
 
         # Create settings inputs directly in the tab
         settings_components = []
+        speed_settings_component = None
         fields = MoshafAttributes.model_fields
 
         # Create inputs for all required fields
         for field_name in REQUIRED_MOSHAF_FIELDS:
+            if field_name not in fields:
+                continue
             field_info = fields[field_name]
             input_component = create_gradio_input_for_field(
                 field_name, field_info, getattr(default_moshaf, field_name, None)
             )
             settings_components.append(input_component)
             field_names.append(field_name)
+            if field_name == "recitation_speed":
+                speed_settings_component = input_component
 
         # Save button and status message
         with gr.Row():
@@ -430,14 +479,26 @@ with gr.Blocks(title="المعلم القرآني") as app:
 
         status_message = gr.Markdown()
 
+        # Sync quick dropdown -> Moshaf Settings
+        if speed_settings_component is not None:
+            recitation_speed_dropdown.input(
+                sync_recitation_speed_quick,
+                inputs=[recitation_speed_dropdown],
+                outputs=[speed_settings_component],
+            )
+
         # Save settings event
         save_btn.click(
-            update_moshaf_settings, inputs=settings_components, outputs=status_message
+            update_moshaf_settings,
+            inputs=settings_components,
+            outputs=[recitation_speed_dropdown, status_message],
         )
 
         # Reset to default event
         reset_btn.click(
-            reset_settings, inputs=[], outputs=settings_components + [status_message]
+            reset_settings,
+            inputs=[],
+            outputs=settings_components + [recitation_speed_dropdown, status_message],
         )
 
     with gr.Tab("حول - About"):

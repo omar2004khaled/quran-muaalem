@@ -82,6 +82,7 @@ class Muaalem:
         ref_quran_phonetic_script_list: list[QuranPhoneticScriptOutput],
         sampling_rate: int,
         noise_reduction: bool | None = None,
+        recitation_speed: str | None = "murattal",
     ) -> list[MuaalemOutput]:
         """Infrence Funcion for the Quran Muaalem Project
 
@@ -163,9 +164,14 @@ class Muaalem:
                 torch.nn.functional.softmax(outs[level], dim=-1).cpu().to(torch.float32)
             )
 
-        # Decoding only Phonemes Level
-        phonemes_units = phonemes_level_greedy_decode(
-            probs["phonemes"], self.multi_level_tokenizer.id_to_vocab["phonemes"]
+        # Decoding only Phonemes Level (with reader-style adaptive ghunnah normalization)
+        phonemes_units, ghunnah_durations_batch = phonemes_level_greedy_decode(
+            probs["phonemes"],
+            self.multi_level_tokenizer.id_to_vocab["phonemes"],
+            recitation_speed=recitation_speed,
+            waves=waves,
+            sampling_rate=sampling_rate,
+            return_ghunnah_durations=True,
         )
 
         chunked_phonemes_batch: list[list[str]] = []
@@ -196,6 +202,7 @@ class Muaalem:
                 MuaalemOutput(
                     phonemes=level_to_units["phonemes"][idx],
                     sifat=sifat_batch[idx],
+                    ghunnah_durations=ghunnah_durations_batch[idx],
                 )
             )
         return outs

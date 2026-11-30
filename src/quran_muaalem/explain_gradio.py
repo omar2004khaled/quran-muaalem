@@ -2,7 +2,35 @@ from typing import Literal
 import diff_match_patch as dmp
 
 from .explain import expalin_sifat
+from .muaalem_typing import GhunnahDurationInfo
 from .modeling.vocab import SIFAT_ATTR_TO_ARABIC_WITHOUT_BRACKETS
+
+
+def _explain_ghunnah_html(
+    ghunnah_durations: list[GhunnahDurationInfo] | None,
+) -> str:
+    if not ghunnah_durations:
+        return ""
+    exceeded = [g for g in ghunnah_durations if g.is_exceeded]
+    if not exceeded:
+        return ""
+
+    items_html = []
+    for g in exceeded:
+        items_html.append(
+            f"<li>الحرف <b>{g.phoneme}</b>: {g.duration_sec:.2f}s "
+            f"({g.active_frames} إطار) — الحد الأقصى المعدّل: {g.max_allowed_sec:.2f}s "
+            f"({g.max_allowed_frames} إطار) | الأسلوب: <code>{g.recitation_speed}</code> "
+            f"(معامل السرعة: {g.tempo_scale:.2f}x)</li>"
+        )
+    return (
+        '<div style="background-color: #2b1d0e; border: 1px solid #f59e0b; '
+        'color: #fde68a; padding: 12px; border-radius: 6px; margin-bottom: 16px; '
+        'direction: rtl; text-align: right;">'
+        "<strong>⚠️ تنبيه إطالة الغنة عن مقدارها الطبيعي (حركتان) — Ghunnah Exceeded Allowed Duration</strong>"
+        f'<ul style="margin: 8px 0 0 0; padding-right: 20px;">{"".join(items_html)}</ul>'
+        "</div>"
+    )
 
 
 def explain_for_gradio(
@@ -11,6 +39,7 @@ def explain_for_gradio(
     sifat: list,
     exp_sifat: list,
     lang: Literal["arabic", "english"] = "english",
+    ghunnah_durations: list[GhunnahDurationInfo] | None = None,
 ) -> str:
     # Create diff-match-patch object
     dmp_obj = dmp.diff_match_patch()
@@ -20,14 +49,16 @@ def explain_for_gradio(
 
     # Create HTML for phoneme differences
     phoneme_html = explain_phonemes_html(dmp_obj, diffs)
+    ghunnah_html = _explain_ghunnah_html(ghunnah_durations)
 
     # Create HTML for sifat table using your existing function
     sifat_table = expalin_sifat(sifat, exp_sifat, diffs)
     sifat_html = explain_sifat_html(sifat_table, lang)
 
-    # Combine both sections
+    # Combine sections
     html_output = f"""
     <div style="font-family: monospace; width: 100%;">
+        {ghunnah_html}
         <h3>مقارنة الحروف</h3>
         {phoneme_html}
         <h3>مقارنة صفات الحروف</h3>
