@@ -1,0 +1,42 @@
+{
+  "manifest_rows": 76,
+  "iqra_source_target": 10,
+  "independently_replayed_adjudicated_targets": 0,
+  "asmdd_unverified_candidates": 46,
+  "asmdd_exact_duplicate_candidate_audio": 0,
+  "future_gap_to_100_source_labeled_target_events": 90,
+  "target_source_id_prefix_groups": 10,
+  "target_words_contexts": 1,
+  "iqra_all_1330_audio_hashes_unique": true,
+  "mission2_new_recordings_collected": 0,
+  "total_source_labeled_dhal_to_zay": 10,
+  "total_independently_verified_dhal_to_zay": 0,
+  "remaining_gap_to_100_independently_verified": 100,
+  "source_labeled_dhal_to_zay_words": [
+    "الذين"
+  ],
+  "newly_identified_public_audio_sources_with_target_error_labels": 0,
+  "candidate_sources_added_to_manifest": 0,
+  "manifest_rows_preserved_after_mission2": 76,
+  "mission3_new_recordings_collected": 1149,
+  "manifest_rows_after_mission3": 1225,
+  "mission3_category_counts": {
+    "A_independent_verified_dhal_to_zay": 0,
+    "B_source_labeled_dhal_to_zay": 10,
+    "C_correct_dhal_control_source_labeled": 290,
+    "D_correct_zay_control_source_labeled": 280,
+    "E_other_useful_source_phonetic_example": 3,
+    "F_unverified_candidate": 642,
+    "G_rejected_recording_rows": 0
+  },
+  "source_labeled_dhal_to_zay_total": 10,
+  "independently_verified_dhal_to_zay_total": 0,
+  "correct_dhal_source_labeled_controls_total": 290,
+  "correct_zay_source_labeled_controls_total": 280,
+  "useful_unadjudicated_phonetic_examples": 3,
+  "unverified_candidates_total": 642,
+  "unique_audio_sha256_count": 1225,
+  "missing_audio_files": 0,
+  "target_substitution_training_ready": false,
+  "mission3_outcome": "useful control data found; no newly verified ذ→ز substitution data"
+}

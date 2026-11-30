@@ -1,0 +1,210 @@
+{
+  "audit_date": "2026-11-29",
+  "purpose": "data collection/source audit only; no training or model changes",
+  "iqraeval_extra_is26": {
+    "repo": "IqraEval/Iqra_Extra_IS26",
+    "revision": "38669f41681c31959b25a8b98aaaf884ed60ef92",
+    "parquet_sha256": "9b0fed74472edd02c1f787839e51a7523df9fd32df7e98c9857d8cc30366b84c",
+    "license": "CC-BY-NC-4.0",
+    "rows": 1330,
+    "duplicate_audio_groups": 0,
+    "unique_audio_sha256": 1330,
+    "phoneme_ref_counts": {
+      "ذ (*)": 613,
+      "ز (z)": 211
+    },
+    "aligned_token_transition_counts": {
+      "ذ→ز": 10,
+      "ذ→ذ": 543,
+      "ذ→ظ": 50,
+      "ذ deletion": 10,
+      "ز→ز": 137,
+      "ز→س": 64,
+      "ز→ظ": 10,
+      "ز→ذ": 0
+    },
+    "target_record_ids": [
+      "7973_49",
+      "4470_49",
+      "4290_49",
+      "7038_49",
+      "5069_49",
+      "3641_49",
+      "8147_49",
+      "3345_49",
+      "3333_49",
+      "2872_49"
+    ],
+    "target_contexts": [
+      "ٱلَّذ@زِينَ يُؤۡمِنُونَ بِٱلۡغَيۡبِ"
+    ],
+    "source_note": "phoneme_mis is designated actual realized sequence; paper says prompted human substitutions and reports high-error manual review but not per-row status. Audit did not independently replay the target clips.",
+    "paper_published_utterances": 1333,
+    "available_parquet_revision_utterances": 1330,
+    "release_count_caveat": "Paper reports 1,333 utterances; accessible Parquet revision contains 1,330 rows. Recount applies only to the accessible revision; the three-row discrepancy is unresolved."
+  },
+  "asmdd": {
+    "url": "https://data.mendeley.com/datasets/x54dg53rmr/1",
+    "license": "CC0-1.0",
+    "file_entries": 2936,
+    "source_total_bytes": 561696194,
+    "extensions": {
+      ".wav": 2925,
+      ".mp3": 11
+    },
+    "unique_source_sha256": 2294,
+    "exact_duplicate_hash_groups": 641,
+    "duplicate_alias_entries": 642,
+    "candidate_entries": 46,
+    "unique_candidate_audio": 46,
+    "word_counts": {
+      "الذهاب": {
+        "recordings": 23,
+        "word_level_wrong": 7,
+        "source_folder_groups": 23
+      },
+      "الزواج": {
+        "recordings": 23,
+        "word_level_wrong": 16,
+        "source_folder_groups": 22
+      }
+    },
+    "source_note": "expert word-level correct/wrong only; actual phone unknown; all candidates excluded from verified target count."
+  },
+  "mission2_audit": {
+    "audit_date": "2026-11-29",
+    "new_audio_recordings_collected": 0,
+    "new_independently_verified_dhal_to_zay": 0,
+    "existing_source_labeled_dhal_to_zay": 10,
+    "existing_independently_adjudicated_dhal_to_zay": 0,
+    "existing_unverified_asmdd_candidates": 46,
+    "existing_manifest_rows_preserved": 76,
+    "newly_reviewed_source_records": {
+      "Tadabur_audio_downloaded_or_listened": 0,
+      "SHAMS_metadata_rows_inspected": 3,
+      "SHAMS_audio_listened": 0,
+      "IqraEval_Extra_revision_rechecked": "38669f41681c31959b25a8b98aaaf884ed60ef92",
+      "Tadabur_preview_rows_sampled": 3,
+      "Tadabur_preview_split_rows_available": 300
+    },
+    "new_sources": [
+      {
+        "name": "Tadabur",
+        "url": "https://huggingface.co/datasets/FaisaI/tadabur",
+        "license": "CC-BY-NC-4.0",
+        "status": "Public schema and 300-row preview confirmed; Quranic transcript and word timing only, no actual-phone or error labels; no audio downloaded."
+      },
+      {
+        "name": "SHAMS",
+        "url": "https://huggingface.co/datasets/shams-nlp/shams",
+        "license": "other; per-source terms",
+        "status": "Audio-grounded Levantine phonetic text; dialect realization, not canonical target-vs-learner substitution labels; source audio terms vary and some Casablanca audio is gated."
+      },
+      {
+        "name": "Quran Recitation Alignment Benchmark",
+        "url": "https://huggingface.co/datasets/QUD-Technologies/quran-alignment-benchmark",
+        "license": "CC-BY-4.0 for annotations; audio excluded",
+        "status": "Reviewed word alignment benchmark; not phoneme/error labels and audio license does not cover redistribution."
+      },
+      {
+        "name": "Arabic-CAPT",
+        "url": "https://www.mdpi.com/2227-7390/10/15/2727",
+        "license": "not published as reusable dataset",
+        "status": "Paper reports expert phone-level substitution labels on non-native KSU-SD speech; data availability is not applicable and underlying KSU-SD is controlled access."
+      },
+      {
+        "name": "Young Arabic Learner MDD (KFUPM, 2025)",
+        "url": "https://pure.kfupm.edu.sa/en/publications/mispronunciation-detection-and-diagnosis-for-young-arabic-learners-using-transfer-learning/",
+        "license": "not stated / not publicly downloadable from the institutional record",
+        "status": "Promising continuous child-speech phoneme-error dataset; no downloadable audio or reuse terms located."
+      },
+      {
+        "name": "Arabic Mispronunciation Recognition System (2023)",
+        "url": "https://www.mdpi.com/2078-2489/14/7/413",
+        "license": "dataset access/license not stated",
+        "status": "Paper describes a researcher-collected dataset with binary correct/incorrect labels, not actual substituted phoneme labels; data not released."
+      },
+      {
+        "name": "AQQD",
+        "url": "https://doi.org/10.7910/DVN/A8GM5Y",
+        "license": "CC0-1.0",
+        "status": "Canonical recitations; detailed phonetic error annotations absent."
+      },
+      {
+        "name": "EveryAyah phonemes",
+        "url": "https://huggingface.co/datasets/hetchyy/everyayah-phonemes",
+        "license": "review source card before reuse",
+        "status": "Professional recitation phoneme-aligned material; canonical labels do not identify learner mispronunciations."
+      }
+    ],
+    "decision": "No new recordings added because no candidate source supplied verified actual ذ→ز errors; public recitation material was kept out of the verified set, and no qualified audio adjudicator was available in this environment."
+  },
+  "mission3_audit": {
+    "audit_date": "2026-11-29",
+    "objective": "Deep search for usable Arabic ذ / ز recordings; collection and source/access audit only; no model changes, training, commit, or push.",
+    "new_audio_recordings_added": 1149,
+    "new_unique_raw_audio_sha256": 1149,
+    "manifest_rows_after_mission3": 1225,
+    "manifest_primary_key_header_repaired": true,
+    "independently_human_adjudicated_dhal_to_zay": 0,
+    "source_labeled_dhal_to_zay_total": 10,
+    "correct_dhal_source_labeled_controls_total": 290,
+    "correct_zay_source_labeled_controls_total": 280,
+    "useful_phonetic_examples_not_adjudicated": 3,
+    "unverified_candidates_total": 642,
+    "category_counts": {
+      "A_independent_verified_dhal_to_zay": 0,
+      "B_source_labeled_dhal_to_zay": 10,
+      "C_correct_dhal_control_source_labeled": 290,
+      "D_correct_zay_control_source_labeled": 280,
+      "E_other_useful_source_phonetic_example": 3,
+      "F_unverified_candidate": 642,
+      "G_rejected_recording_rows": 0
+    },
+    "hijaiyah_letter_pronunciation": {
+      "url": "https://data.mendeley.com/datasets/r5fy2dd98g/1",
+      "license": "CC-BY-4.0",
+      "source_total_audio_items": 21600,
+      "target_metadata_rows_inspected": 1200,
+      "unique_audio_extracted": 1146,
+      "duplicate_audio_aliases_omitted": 54,
+      "unique_audio_counts_after_dedup": {
+        "dhal_benar_source_class": 280,
+        "dhal_salah_unverified": 300,
+        "zay_benar_source_class": 270,
+        "zay_salah_unverified": 296
+      },
+      "source_group_ids_across_selected_target_rows": 37,
+      "annotation_limit": "Benar/Salah classes and sifat labels do not identify a realized replacement phone; Salah samples remain unverified and are not labeled ذ→ز."
+    },
+    "arabic_speech_corpus": {
+      "url": "https://en.arabicspeechcorpus.com/",
+      "license": "site states CC BY 4.0; archive README says free for research and requires owner agreement for commercial use; treated as noncommercial pending clarification",
+      "main_recordings_transcript_tokens": {
+        "dhal_star_tokens": 400,
+        "zay_z_tokens": 456
+      },
+      "recordings_with_both_target_tokens": 99,
+      "audio_archive_size_bytes": 1192302846,
+      "full_archive_downloaded": false,
+      "main_transcript_rows_inspected": 1813,
+      "source_wavs_examined_in_memory": 2,
+      "clips_added": 3,
+      "clip_source": "ARA NORM 0007.wav",
+      "clip_labels": [
+        "ذ",
+        "ز",
+        "ز"
+      ],
+      "annotation_limit": "Source phonetic transcript/TextGrid aligns canonical speaker material; no learner substitution labels. Phonetic labels are semi-automatic/forced-aligned and not independently acoustically adjudicated in this audit."
+    },
+    "access_findings": {
+      "l2_ksu": "HF metadata and README accessible to authenticated account omarkhaled27; annotations.csv and audio denied with 403 not in authorized list. Public card lists CC-BY-NC-ND-4.0. Do not attempt gated bypass; lawful access plus rights clarification required.",
+      "iqraeval_test_gt": "Gated actual-error labels still return 403; public test_references provide Reference_phn only, not realized audio-phone errors.",
+      "arabic_dataset_for_capt": "Public repository prompt inventory omits ذ and ز; no explicit reuse license; archive not added.",
+      "masader_catalog": "Catalog reviewed for relevant listed sources; it is a discovery index, not itself a licensed audio corpus. No additional publicly accessible source with verified target substitution labels established."
+    },
+    "training_readiness": "Not ready: zero independently verified target substitutions, only one source-labeled target word/context (الذين), and source labels have not been independently acoustically reviewed. 100-example verified target goal remains unmet.",
+    "unrelated_data_or_model_changes": "None."
+  }
+}

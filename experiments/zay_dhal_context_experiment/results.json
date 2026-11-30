@@ -1,0 +1,336 @@
+{
+  "checkpoint": "C:\\Users\\OMAR\\.cache\\huggingface\\hub\\models--obadx--muaalem-model-v3_2\\snapshots\\01a1ef9fbe40d144ef845101e89ff924aed3fef5",
+  "checkpoint_sha256_before": "6b6a2e85303d17ff0f3af5e1fc79ac83daecee409c756ddf27f0ced59393bb41",
+  "device": "cpu",
+  "dtype": "bfloat16 (Muaalem default; checkpoint parameters unchanged)",
+  "sampling_rate_hz": 16000,
+  "reference_text": "ٱلَّذِي",
+  "reference_phonemes": "ءَللَذِۦۦ",
+  "reference_token_ids": [
+    1,
+    32,
+    23,
+    23,
+    32,
+    9,
+    34,
+    30,
+    30
+  ],
+  "target_reference_token_index": 5,
+  "target_token_id": 9,
+  "target_class_ids": {
+    "ذ": 9,
+    "ز": 11
+  },
+  "noise_reduction_env": "false (default)",
+  "samples": [
+    {
+      "name": "الذي.ogg",
+      "path": "C:\\Users\\OMAR\\Downloads\\الذي.ogg",
+      "user_actual_label": "ذ (user-described correct pronunciation; not independently replay-adjudicated)",
+      "original_source_rate_hz": 48000,
+      "duration_seconds": 1.7,
+      "word_only_trim_interval_seconds": [
+        0.0,
+        1.7
+      ],
+      "user_label_conditioned_target_interval_seconds": [
+        1.0928571428571427,
+        1.1333333333333333
+      ],
+      "timing_alignment_transcript": "ٱلَّذِي",
+      "timing_alignment_target": "ذ",
+      "conditions": [
+        {
+          "condition": "full_context",
+          "duration_seconds": 1.7,
+          "decoded_phonemes": "ءَللَذِۦۦ",
+          "decoded_target_token_aligned_to_reference": "ذ",
+          "reference_alignment": "sequence edit alignment; distance 0",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              27,
+              27
+            ],
+            "frames": 1,
+            "dhal_score": 0.9857374429702759,
+            "zay_score": 0.004221814684569836,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "word_only_vad_trim",
+          "duration_seconds": 1.7,
+          "decoded_phonemes": "ءَللَذِۦۦ",
+          "decoded_target_token_aligned_to_reference": "ذ",
+          "reference_alignment": "sequence edit alignment; distance 0",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              27,
+              27
+            ],
+            "frames": 1,
+            "dhal_score": 0.9857374429702759,
+            "zay_score": 0.004221814684569836,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "target_phone_plus_200ms",
+          "duration_seconds": 0.44047619047619047,
+          "decoded_phonemes": "",
+          "decoded_target_token_aligned_to_reference": null,
+          "reference_alignment": "not word-aligned (phoneme-context crop)",
+          "target_scores": {
+            "alignment": "time-mapped target interval",
+            "frame_indices": [
+              4,
+              6
+            ],
+            "frames": 3,
+            "dhal_score": 0.002074931049719453,
+            "zay_score": 0.0014592328807339072,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "target_phone_plus_50ms",
+          "duration_seconds": 0.14047619047619064,
+          "decoded_phonemes": "",
+          "decoded_target_token_aligned_to_reference": null,
+          "reference_alignment": "not word-aligned (phoneme-context crop)",
+          "target_scores": {
+            "alignment": "time-mapped target interval",
+            "frame_indices": [
+              1,
+              1
+            ],
+            "frames": 1,
+            "dhal_score": 0.0008576985565014184,
+            "zay_score": 0.0002817361382767558,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "full_audio_local_self_attention_±200ms_per_layer",
+          "duration_seconds": 1.7,
+          "decoded_phonemes": "ءَممَيبِبِ",
+          "decoded_target_token_aligned_to_reference": "ب",
+          "reference_alignment": "sequence edit alignment; distance 6",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              28,
+              28
+            ],
+            "frames": 1,
+            "dhal_score": 0.057567376643419266,
+            "zay_score": 0.04114154726266861,
+            "pair_argmax": "ذ"
+          },
+          "attention_layers_masked": 25,
+          "changed_from_full_pair_argmax": false,
+          "note": "Self-attention is locally masked per layer; conformer convolutions remain contextual."
+        },
+        {
+          "condition": "full_audio_local_self_attention_±50ms_per_layer",
+          "duration_seconds": 1.7,
+          "decoded_phonemes": "لللمممللل",
+          "decoded_target_token_aligned_to_reference": "م",
+          "reference_alignment": "sequence edit alignment; distance 8",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              14,
+              14
+            ],
+            "frames": 1,
+            "dhal_score": 0.021215736865997314,
+            "zay_score": 0.0012015944812446833,
+            "pair_argmax": "ذ"
+          },
+          "attention_layers_masked": 25,
+          "changed_from_full_pair_argmax": false,
+          "note": "Self-attention is locally masked per layer; conformer convolutions remain contextual."
+        }
+      ],
+      "full_greedy_ctc_phoneme_ids": [
+        1,
+        32,
+        23,
+        23,
+        32,
+        9,
+        34,
+        30,
+        30
+      ],
+      "full_greedy_ctc_phonemes": "ءَللَذِۦۦ",
+      "full_ref_aligned_target_token": "ذ",
+      "full_ref_alignment_edit_distance": 0
+    },
+    {
+      "name": "الزي.ogg",
+      "path": "C:\\Users\\OMAR\\Downloads\\الزي.ogg",
+      "user_actual_label": "ز replacing expected ذ (user-described error; not independently replay-adjudicated)",
+      "original_source_rate_hz": 48000,
+      "duration_seconds": 1.98,
+      "word_only_trim_interval_seconds": [
+        0.0,
+        1.98
+      ],
+      "user_label_conditioned_target_interval_seconds": [
+        1.5355102040816326,
+        1.5759183673469388
+      ],
+      "timing_alignment_transcript": "ٱلَّزِي",
+      "timing_alignment_target": "ز",
+      "conditions": [
+        {
+          "condition": "full_context",
+          "duration_seconds": 1.98,
+          "decoded_phonemes": "ءَللَذِۦۦ",
+          "decoded_target_token_aligned_to_reference": "ذ",
+          "reference_alignment": "sequence edit alignment; distance 0",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              38,
+              38
+            ],
+            "frames": 1,
+            "dhal_score": 0.9842897057533264,
+            "zay_score": 0.0028082048520445824,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "word_only_vad_trim",
+          "duration_seconds": 1.98,
+          "decoded_phonemes": "ءَللَذِۦۦ",
+          "decoded_target_token_aligned_to_reference": "ذ",
+          "reference_alignment": "sequence edit alignment; distance 0",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              38,
+              38
+            ],
+            "frames": 1,
+            "dhal_score": 0.9842897057533264,
+            "zay_score": 0.0028082048520445824,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "target_phone_plus_200ms",
+          "duration_seconds": 0.4404081632653061,
+          "decoded_phonemes": "",
+          "decoded_target_token_aligned_to_reference": null,
+          "reference_alignment": "not word-aligned (phoneme-context crop)",
+          "target_scores": {
+            "alignment": "time-mapped target interval",
+            "frame_indices": [
+              4,
+              6
+            ],
+            "frames": 3,
+            "dhal_score": 0.004080521408468485,
+            "zay_score": 0.003310256404802203,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "target_phone_plus_50ms",
+          "duration_seconds": 0.14040816326530625,
+          "decoded_phonemes": "",
+          "decoded_target_token_aligned_to_reference": null,
+          "reference_alignment": "not word-aligned (phoneme-context crop)",
+          "target_scores": {
+            "alignment": "time-mapped target interval",
+            "frame_indices": [
+              1,
+              1
+            ],
+            "frames": 1,
+            "dhal_score": 2.610671435832046e-05,
+            "zay_score": 7.1371787271345966e-06,
+            "pair_argmax": "ذ"
+          },
+          "changed_from_full_pair_argmax": false
+        },
+        {
+          "condition": "full_audio_local_self_attention_±200ms_per_layer",
+          "duration_seconds": 1.98,
+          "decoded_phonemes": "ءَلَمبَسِ",
+          "decoded_target_token_aligned_to_reference": "س",
+          "reference_alignment": "sequence edit alignment; distance 6",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              38,
+              38
+            ],
+            "frames": 1,
+            "dhal_score": 0.011367542669177055,
+            "zay_score": 0.0394255667924881,
+            "pair_argmax": "ز"
+          },
+          "attention_layers_masked": 25,
+          "changed_from_full_pair_argmax": true,
+          "note": "Self-attention is locally masked per layer; conformer convolutions remain contextual."
+        },
+        {
+          "condition": "full_audio_local_self_attention_±50ms_per_layer",
+          "duration_seconds": 1.98,
+          "decoded_phonemes": "َملللءلم",
+          "decoded_target_token_aligned_to_reference": "ل",
+          "reference_alignment": "sequence edit alignment; distance 7",
+          "target_scores": {
+            "alignment": "forced CTC reference path",
+            "frame_indices": [
+              39,
+              39
+            ],
+            "frames": 1,
+            "dhal_score": 0.017044836655259132,
+            "zay_score": 0.0018391155172139406,
+            "pair_argmax": "ذ"
+          },
+          "attention_layers_masked": 25,
+          "changed_from_full_pair_argmax": false,
+          "note": "Self-attention is locally masked per layer; conformer convolutions remain contextual."
+        }
+      ],
+      "full_greedy_ctc_phoneme_ids": [
+        1,
+        32,
+        23,
+        23,
+        32,
+        9,
+        34,
+        30,
+        30
+      ],
+      "full_greedy_ctc_phonemes": "ءَللَذِۦۦ",
+      "full_ref_aligned_target_token": "ذ",
+      "full_ref_alignment_edit_distance": 0
+    }
+  ],
+  "missing_requested_sample": {
+    "name": "الزيتون recording",
+    "status": "no matching file found in C:\\Users\\OMAR\\Downloads; not evaluated"
+  },
+  "checkpoint_sha256_after": "6b6a2e85303d17ff0f3af5e1fc79ac83daecee409c756ddf27f0ced59393bb41"
+}

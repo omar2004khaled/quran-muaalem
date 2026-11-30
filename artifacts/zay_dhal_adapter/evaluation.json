@@ -1,0 +1,74 @@
+{
+  "base_model": "obadx/muaalem-model-v3_2",
+  "base_model_revision": "01a1ef9fbe40d144ef845101e89ff924aed3fef5",
+  "dataset": "IqraEval/Iqra_Extra_IS26",
+  "dataset_revision": "38669f41681c31959b25a8b98aaaf884ed60ef92",
+  "dataset_license": "cc-by-nc-4.0",
+  "rows": 1330,
+  "direct_dhal_to_zay_examples": 10,
+  "direct_examples_prompts": [
+    "ٱلَّذ@زِينَ يُؤۡمِنُونَ بِٱلۡغَيۡبِ"
+  ],
+  "train_speakers": [
+    "3641",
+    "4290",
+    "4470",
+    "5069",
+    "7038",
+    "7973",
+    "8147"
+  ],
+  "heldout_speakers": [
+    "2872",
+    "3333",
+    "3345"
+  ],
+  "training_event_counts": {
+    "direct_substitution:1": 6,
+    "clean:0": 176,
+    "clean:1": 46
+  },
+  "heldout_direct_substitutions": [
+    {
+      "id": "3345_49",
+      "speaker": "3345",
+      "before": "*",
+      "after": "z",
+      "expected": "z"
+    },
+    {
+      "id": "3333_49",
+      "speaker": "3333",
+      "before": "*",
+      "after": "z",
+      "expected": "z"
+    },
+    {
+      "id": "2872_49",
+      "speaker": "2872",
+      "before": "*",
+      "after": "z",
+      "expected": "z"
+    }
+  ],
+  "user_recordings": [
+    {
+      "file": "الذي.ogg",
+      "expected": "ذ",
+      "before": "ذ",
+      "after": "ز",
+      "unrelated_ids_equal": true
+    },
+    {
+      "file": "الزي.ogg",
+      "expected": "ز",
+      "before": "ذ",
+      "after": "ذ",
+      "unrelated_ids_equal": true
+    }
+  ],
+  "unrelated_outputs_exactly_equal": true,
+  "candidate_status": "rejected: fails the user-provided unseen-word pair evaluation; not integrated",
+  "candidate_weights_retained_for_audit_only": true,
+  "adapter_path": "D:\\quran-muaalem\\_worktree_noisehandle\\artifacts\\zay_dhal_adapter\\adapter.pt"
+}
