@@ -452,9 +452,8 @@ with gr.Blocks(title="المعلم القرآني") as app:
 
 
 def main(app=app):
-    app.launch(server_name="0.0.0.0", share=True)
+    app.launch(server_name="127.0.0.1", share=False)
 
 
 if __name__ == "__main__":
     main()
-    # app.launch(server_name="0.0.0.0", share=True)
