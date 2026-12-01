@@ -1,0 +1,108 @@
+{
+  "total_base_ghunnahs": 1500,
+  "total_clips": 6000,
+  "sample_rate": 16000,
+  "context_sec": 0.6,
+  "ghunnah_division": {
+    "normal": "4 parts [p1, p2, p3, p4] (first=2, total=4, 1.0x)",
+    "double_1": "[(p1+p2)x2, p3, p4] (first=4, total=6, 1.5x)",
+    "first_6": "[(p1+p2)x3, p3, p4] (first=6, total=8, 2.0x)",
+    "double_2": "[(p1+p2)x4, p3, p4] (first=8, total=10, 2.5x)"
+  },
+  "counts": {
+    "by_label": {
+      "normal": 1500,
+      "double_1": 1500,
+      "first_6": 1500,
+      "double_2": 1500
+    },
+    "by_split": {
+      "test": 600,
+      "train": 4792,
+      "val": 608
+    },
+    "by_moshaf": {
+      "moshaf_0.0": 3000,
+      "moshaf_1.0": 3000
+    },
+    "by_ghunnah_type": {
+      "ikhfa_haqiqi": 600,
+      "noon_mushaddadah": 600,
+      "meem_mushaddadah": 600,
+      "idgham_bighunnah_waw": 600,
+      "idgham_bighunnah_yaa": 600,
+      "idgham_bighunnah_meem": 600,
+      "idgham_shafawi": 600,
+      "ikhfa_shafawi": 600,
+      "iqlab": 600,
+      "idgham_bighunnah_noon": 600
+    },
+    "by_moshaf_and_type": {
+      "moshaf_0.0:ikhfa_haqiqi": 300,
+      "moshaf_0.0:noon_mushaddadah": 300,
+      "moshaf_0.0:meem_mushaddadah": 300,
+      "moshaf_0.0:idgham_bighunnah_waw": 300,
+      "moshaf_0.0:idgham_bighunnah_yaa": 300,
+      "moshaf_0.0:idgham_bighunnah_meem": 300,
+      "moshaf_0.0:idgham_shafawi": 300,
+      "moshaf_0.0:ikhfa_shafawi": 300,
+      "moshaf_0.0:iqlab": 300,
+      "moshaf_0.0:idgham_bighunnah_noon": 300,
+      "moshaf_1.0:ikhfa_haqiqi": 300,
+      "moshaf_1.0:noon_mushaddadah": 300,
+      "moshaf_1.0:meem_mushaddadah": 300,
+      "moshaf_1.0:idgham_bighunnah_waw": 300,
+      "moshaf_1.0:idgham_bighunnah_yaa": 300,
+      "moshaf_1.0:idgham_bighunnah_meem": 300,
+      "moshaf_1.0:idgham_shafawi": 300,
+      "moshaf_1.0:ikhfa_shafawi": 300,
+      "moshaf_1.0:iqlab": 300,
+      "moshaf_1.0:idgham_bighunnah_noon": 300
+    },
+    "by_split_and_label": {
+      "test:normal": 150,
+      "test:double_1": 150,
+      "test:first_6": 150,
+      "test:double_2": 150,
+      "train:normal": 1198,
+      "train:double_1": 1198,
+      "train:first_6": 1198,
+      "train:double_2": 1198,
+      "val:normal": 152,
+      "val:double_1": 152,
+      "val:first_6": 152,
+      "val:double_2": 152
+    }
+  },
+  "ghunnah_duration_ms_stats": {
+    "normal": {
+      "mean": 694.93,
+      "std": 131.5,
+      "min": 381.44,
+      "p50": 700.65,
+      "max": 1164.19
+    },
+    "double_1": {
+      "mean": 1039.45,
+      "std": 197.27,
+      "min": 567.38,
+      "p50": 1045.78,
+      "max": 1748.0
+    },
+    "first_6": {
+      "mean": 1383.94,
+      "std": 263.08,
+      "min": 752.75,
+      "p50": 1390.31,
+      "max": 2331.81
+    },
+    "double_2": {
+      "mean": 1728.48,
+      "std": 328.92,
+      "min": 938.25,
+      "p50": 1734.97,
+      "max": 2915.62
+    }
+  },
+  "elapsed_seconds": 6.03
+}
