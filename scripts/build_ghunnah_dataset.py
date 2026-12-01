@@ -89,6 +89,8 @@ VARIANTS = [
     (3, "double_2", 4, 8, 10),
 ]
 
+DEFAULT_LOCAL_MOSHAF_DIR = Path(r"D:\mosahf versions")
+
 DEFAULT_HF_SNAPSHOT = (
     Path.home()
     / ".cache"
@@ -119,9 +121,11 @@ class GhunnahCandidate:
 
 
 def find_dataset_snapshot() -> Path:
+    if (DEFAULT_LOCAL_MOSHAF_DIR / "moshaf_0.0").exists():
+        return DEFAULT_LOCAL_MOSHAF_DIR
     if not DEFAULT_HF_SNAPSHOT.exists():
         raise FileNotFoundError(
-            f"HuggingFace cache snapshot dir not found: {DEFAULT_HF_SNAPSHOT}"
+            f"Moshaf directory not found at {DEFAULT_LOCAL_MOSHAF_DIR} or {DEFAULT_HF_SNAPSHOT}"
         )
     snaps = sorted(p for p in DEFAULT_HF_SNAPSHOT.iterdir() if p.is_dir())
     if not snaps:
@@ -345,42 +349,29 @@ def scan_candidates(
     return primary_pool, backup_pool
 
 
-def find_best_pitch_lag(
-    ref_seg: np.ndarray,
-    search_buf: np.ndarray,
-    center_offset: int,
-    max_shift: int,
+def _best_aligned_pos(
+    ref: np.ndarray, buf: np.ndarray, lo: int, hi: int, start: int
 ) -> int:
-    """Find shift in [-max_shift, +max_shift] maximizing normalized cross-correlation."""
-    L = len(ref_seg)
-    if L == 0 or max_shift <= 0:
-        return 0
-    ref_zero = ref_seg - np.mean(ref_seg)
-    ref_norm = float(np.linalg.norm(ref_zero)) + 1e-8
-
-    best_shift = 0
-    best_corr = -1e9
-    lo = max(-max_shift, -center_offset)
-    hi = min(max_shift, len(search_buf) - center_offset - L)
+    """Return position in [lo, hi] whose len(ref) samples best match `ref` (zero-mean NCC)."""
+    L = len(ref)
+    hi = min(hi, len(buf) - L)
     if lo > hi:
-        return 0
-
-    # Evaluate every 2 samples first, then refine around peak for speed + precision.
+        return min(max(start, 0), max(0, len(buf) - L))
+    r0 = ref - ref.mean()
+    rn = float(np.linalg.norm(r0)) + 1e-8
+    best_p, best_c = min(max(start, lo), hi), -1e9
     for step in (2, 1):
         if step == 2:
-            shifts = range(lo, hi + 1, 2)
+            cands = range(lo, hi + 1, 2)
         else:
-            shifts = range(max(lo, best_shift - 2), min(hi, best_shift + 2) + 1)
-        for sh in shifts:
-            pos = center_offset + sh
-            cand = search_buf[pos : pos + L]
-            cand_zero = cand - np.mean(cand)
-            denom = ref_norm * (float(np.linalg.norm(cand_zero)) + 1e-8)
-            corr = float(np.dot(ref_zero, cand_zero)) / denom
-            if corr > best_corr:
-                best_corr = corr
-                best_shift = sh
-    return best_shift
+            cands = range(max(lo, best_p - 2), min(hi, best_p + 2) + 1)
+        for p in cands:
+            s = buf[p : p + L]
+            s0 = s - s.mean()
+            c = float(np.dot(r0, s0)) / (rn * (float(np.linalg.norm(s0)) + 1e-8))
+            if c > best_c:
+                best_c, best_p = c, p
+    return best_p
 
 
 def synthesize_ghunnah_variant(
@@ -392,14 +383,15 @@ def synthesize_ghunnah_variant(
     n_repeats_first_half: int,
     sr: int = SAMPLE_RATE,
 ) -> tuple[np.ndarray, int, int]:
-    """Divide ghunnah [g_start:g_end] into 4 parts [p1,p2,p3,p4] and repeat (p1+p2).
+    """Lengthen the ghunnah by 0.5*L*(n_repeats-1) using steady-core pitch-synchronous WSOLA.
+
+    The vowel->nasal onset [g_start:c0] and release [c1:g_end] are played exactly once;
+    only the steady nasal core [c0:c1] (18%..82%) is stretched. This gives
+    first_parts = 2 * n_repeats (4 / 6 / 8) without any thump or noise at the joins.
 
     Returns (clip_wav, clip_g_start, clip_g_end) in sample indices relative to clip.
     """
     L = g_end - g_start
-    quarter = L // 4
-    half = 2 * quarter  # p1 + p2
-
     prefix = wav[win_start:g_start]
     suffix = wav[g_end:win_end]
 
@@ -407,49 +399,55 @@ def synthesize_ghunnah_variant(
         clip = wav[win_start:win_end].astype(np.float32, copy=True)
         return clip, g_start - win_start, g_end - win_start
 
-    # Pitch-synchronous Hann crossfade between consecutive copies of first_half.
-    # Copy 1 starts seamlessly from prefix at g_start.
-    # Final copy ends seamlessly into second_half at g_start + half.
-    xf = min(int(0.015 * sr), max(32, half // 4))  # 15 ms crossfade
-    max_shift = min(int(0.008 * sr), max(16, half // 6))  # +/- 8 ms pitch alignment
+    scale_extra = 0.5 * (n_repeats_first_half - 1)
+    c0 = g_start + int(0.18 * L)
+    c1 = g_start + int(0.82 * L)
+    src_len = c1 - c0
+    win_len = min(int(0.044 * sr), max(256, src_len // 2))
+    win_len -= win_len % 2
+    hs = win_len // 2
+    a_end = max(c0, c1 - win_len)
+    max_delta = min(int(0.010 * sr), max(0, (a_end - c0) // 2))
+    target_core_len = src_len + int(round(scale_extra * L))
 
-    # Ensure we have room in wav to read xf samples past g_start + half.
-    xf = min(xf, len(wav) - (g_start + half))
-    if xf < 16:
-        # Fallback simple repeat if near EOF (should not happen due to window bounds).
-        first_half = wav[g_start : g_start + half]
-        second_half = wav[g_start + half : g_end]
-        gh = np.concatenate([first_half] * n_repeats_first_half + [second_half])
-        clip = np.concatenate([prefix, gh, suffix]).astype(np.float32)
-        return clip, len(prefix), len(prefix) + len(gh)
+    if a_end <= c0 or c1 + 1 > len(wav):
+        raise ValueError("Ghunnah too short for WSOLA stretching")
 
-    t = np.linspace(0.0, np.pi * 0.5, xf, dtype=np.float32)
-    fade_out = np.cos(t) ** 2
-    fade_in = np.sin(t) ** 2
+    n_frames = max(3, int(round((target_core_len - win_len) / hs)) + 1)
+    out_len = (n_frames - 1) * hs + win_len
+    hann = np.hanning(win_len).astype(np.float32)
+    out = np.zeros(out_len, dtype=np.float32)
+    wsum = np.zeros(out_len, dtype=np.float32)
 
-    # Outgoing tail immediately after first_half (continuous with first_half end).
-    out_tail = wav[g_start + half : g_start + half + xf]
-    # Search for best phase-matched entry near g_start.
-    shift = find_best_pitch_lag(out_tail, wav, g_start, max_shift)
-    in_start = g_start + shift
-    in_head = wav[in_start : in_start + xf]
-    blended_join = out_tail * fade_out + in_head * fade_in
+    out[:win_len] += wav[c0 : c0 + win_len] * hann
+    wsum[:win_len] += hann
+    prev_a = c0
 
-    # Copy 1 body: wav[g_start : g_start + half]
-    # For each extra copy (n_repeats_first_half - 1 times):
-    #   blended_join (length xf) + wav[in_start + xf : g_start + half]
-    # Notice total length added per repeat is: xf + (half - shift - xf) = half - shift
-    # (within +/- 8 ms of exact half, with 100% phase continuity!).
-    pieces = [wav[g_start : g_start + half]]
-    loop_body = wav[in_start + xf : g_start + half]
-    for _ in range(n_repeats_first_half - 1):
-        pieces.append(blended_join)
-        if len(loop_body) > 0:
-            pieces.append(loop_body)
+    for k in range(1, n_frames):
+        syn_pos = k * hs
+        ideal_a = int(round(c0 + (k / (n_frames - 1)) * (a_end - c0)))
+        nat_pos = prev_a + hs
+        lo = max(c0, ideal_a - max_delta)
+        hi = min(a_end, ideal_a + max_delta)
+        if nat_pos + hs <= len(wav):
+            best_a = _best_aligned_pos(wav[nat_pos : nat_pos + hs], wav, lo, hi, ideal_a)
+        else:
+            best_a = min(max(ideal_a, lo), hi)
+        out[syn_pos : syn_pos + win_len] += wav[best_a : best_a + win_len] * hann
+        wsum[syn_pos : syn_pos + win_len] += hann
+        prev_a = best_a
 
-    # Seamless continuation into second_half (p3 + p4) and suffix!
-    second_half = wav[g_start + half : g_end]
-    gh = np.concatenate(pieces + [second_half])
+    # Complete the two Hann ramp tails with the exact original audio so that the
+    # first/last hs samples reproduce the source (zero discontinuity at both joins).
+    last_a = prev_a
+    out[:hs] += wav[c0 : c0 + hs] * (1.0 - hann[:hs])
+    wsum[:hs] += 1.0 - hann[:hs]
+    out[-hs:] += wav[last_a + hs : last_a + win_len] * (1.0 - hann[hs:])
+    wsum[-hs:] += 1.0 - hann[hs:]
+    core_full = out / np.maximum(wsum, 1e-6)
+
+    tail_start = last_a + win_len
+    gh = np.concatenate([wav[g_start:c0], core_full, wav[tail_start:g_end]])
     clip = np.concatenate([prefix, gh, suffix]).astype(np.float32)
     return clip, len(prefix), len(prefix) + len(gh)
 
@@ -795,7 +793,9 @@ def write_manifests_and_summary(
     print(f"Summary written to: {summary_path}")
 
 
-def add_missing_variants_to_existing(output_dir: Path, context_sec: float) -> None:
+def add_missing_variants_to_existing(
+    output_dir: Path, context_sec: float, overwrite: bool = False
+) -> None:
     """Synthesize any missing variants (e.g. first_6) directly from existing normal WAVs."""
     t0 = time.time()
     csv_path = output_dir / "metadata.csv"
@@ -852,7 +852,8 @@ def add_missing_variants_to_existing(output_dir: Path, context_sec: float) -> No
         cg_end = int(round(float(normal_row["clip_ghunnah_end_sec"]) * SAMPLE_RATE))
 
         for label_id, label_name, n_rep, first_parts, total_parts in VARIANTS:
-            if label_name in variants_map and (output_dir / variants_map[label_name]["rel_path"]).exists():
+            keep_existing = (not overwrite) or label_name == "normal"
+            if keep_existing and label_name in variants_map and (output_dir / variants_map[label_name]["rel_path"]).exists():
                 new_rows.append(normalize_row(variants_map[label_name], label_id))
                 continue
 
@@ -913,6 +914,11 @@ def main():
         description="Build Quranic Ghunnah duration dataset (normal / double_1 / first_6 / double_2)."
     )
     parser.add_argument(
+        "--overwrite-variants",
+        action="store_true",
+        help="With --add-missing-variants: re-synthesize all non-normal variants from normal WAVs.",
+    )
+    parser.add_argument(
         "--add-missing-variants",
         action="store_true",
         help="Synthesize missing variants directly from existing normal WAVs in --output-dir.",
@@ -961,7 +967,9 @@ def main():
     args = parser.parse_args()
 
     if args.add_missing_variants:
-        add_missing_variants_to_existing(args.output_dir, args.context_sec)
+        add_missing_variants_to_existing(
+            args.output_dir, args.context_sec, overwrite=args.overwrite_variants
+        )
         return
 
     t0 = time.time()
