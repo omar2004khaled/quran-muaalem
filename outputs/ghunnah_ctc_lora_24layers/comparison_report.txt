@@ -1,0 +1,38 @@
+================================================================================================
+BASE MODEL vs. 24-LAYER LoRA FINE-TUNED MODEL (VALIDATION SET)
+================================================================================================
+
+1) Mean Predicted Ghunnah Symbol Count vs. Target Symbol Count (Overall)
+  Metric                             |     Base Model |     LoRA Model |      Delta
+  ----------------------------------------------------------------------------------
+  normal_spliced  (target avg)       |          3.466 |          3.466 |          —
+  normal_spliced  (pred avg)         |          2.446 |          3.358 |     +0.912
+  extended_plus2  (target avg)       |          5.466 |          5.466 |          —
+  extended_plus2  (pred avg)         |          2.483 |          5.053 |     +2.570
+  Pred separation (ext - norm)       |         +0.037 |         +1.695 |     +1.658
+  Overall Binary Det. Acc (%)        |         52.36% |         95.09% |    +42.73%
+  Overall Exact Count Acc (%)        |         35.27% |         88.90% |    +53.63%
+  Overall Pair Ranking Acc (%)       |          5.50% |         90.57% |    +85.07%
+  Macro-Balanced Score (%)           |         46.51% |         93.24% |    +46.73%
+
+2) Breakdown by Context Level
+  Context Level        |    N | Base Bin% | LoRA Bin% | Base Exact% | LoRA Exact% | Base Gap | LoRA Gap
+  --------------------------------------------------------------------------------------------
+  isolated_ghunnah     |  300 |    50.00% |    89.00% |       0.00% |      79.00% |   +0.027 |   +1.367
+  window_2_words       |  300 |    54.00% |    98.00% |      50.00% |      94.00% |   +0.020 |   +1.833
+  full_ayah            |  300 |    52.67% |    96.67% |      50.00% |      92.00% |   +0.060 |   +1.813
+  multi_ayah_original  |  118 |    53.39% |    99.15% |      50.00% |      93.22% |   +0.051 |   +1.881
+
+3) Breakdown by Ghunnah Consonant (ن vs. م)
+  Consonant            |    N | Base Bin% | LoRA Bin% | Base Exact% | LoRA Exact% | Base Gap | LoRA Gap
+  --------------------------------------------------------------------------------------------
+  ن                    |  728 |    51.65% |    95.33% |      35.99% |      88.19% |   +0.011 |   +1.692
+  م                    |  290 |    54.14% |    94.48% |      33.45% |      90.69% |   +0.103 |   +1.703
+
+4) Overall Transcript CER (Catastrophic Forgetting Check)
+  Subset                             |       Base CER |       LoRA CER |      Delta
+  ----------------------------------------------------------------------------------
+  full_ayah                          |          1.50% |          0.31% |     -1.19%
+  multi_ayah_original                |          1.41% |          0.16% |     -1.25%
+  full_ayah + multi_ayah_original    |          1.47% |          0.27% |     -1.20%
+================================================================================================

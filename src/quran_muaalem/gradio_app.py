@@ -1,7 +1,16 @@
 import logging
+import os
+from pathlib import Path
+import sys
 from dataclasses import asdict
 import json
 from typing import Literal, Optional, Any, get_origin, get_args
+
+# Avoid loading mismatched torchvision wheels unrelated to audio inference
+sys.modules.setdefault("torchvision", None)  # type: ignore[arg-type]
+# Ensure Gradio localhost startup healthcheck bypasses any system HTTP proxy
+os.environ.setdefault("NO_PROXY", "127.0.0.1,localhost")
+os.environ.setdefault("no_proxy", "127.0.0.1,localhost")
 
 from quran_transcript import Aya, quran_phonetizer, MoshafAttributes
 from quran_transcript.utils import PartOfUthmaniWord
@@ -18,7 +27,12 @@ from quran_muaalem.inference import Muaalem
 from quran_muaalem.muaalem_typing import MuaalemOutput
 from quran_muaalem.noise_reduction import noise_reduction_enabled_from_env
 from quran_muaalem.explain import explain_for_terminal
-from quran_muaalem.explain_gradio import explain_for_gradio
+from quran_muaalem.explain_gradio import (
+    analyze_ghunnah_durations,
+    explain_for_gradio,
+    render_ghunnah_detection_html,
+    render_side_by_side_ghunnah_html,
+)
 
 # Initialize components
 REQUIRED_MOSHAF_FIELDS = [
@@ -60,11 +74,29 @@ REQUIRED_MOSHAF_FIELDS = [
     "raa_yasr",
     "meem_mokhfah",
 ]
-model_id = "obadx/muaalem-model-v3_2"
+model_id = os.environ.get("QURAN_MUAALEM_MODEL_PATH", "obadx/muaalem-model-v3_2")
+_REPO_ROOT = Path(__file__).resolve().parents[2]
+_DEFAULT_LORA_DIR = _REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers" / "best_checkpoint"
+lora_adapter_path = Path(os.environ.get("QURAN_MUAALEM_LORA_PATH", str(_DEFAULT_LORA_DIR)))
+
 logging.basicConfig(level=logging.INFO)
 device = "cuda" if torch.cuda.is_available() else "cpu"
 noise_reduction_default = noise_reduction_enabled_from_env()
 muaalem = Muaalem(model_name_or_path=model_id, device=device)
+has_lora_adapter = False
+
+if lora_adapter_path.exists():
+    try:
+        from peft import PeftModel
+
+        logging.info("Attaching 24-layer LoRA ghunnah adapter from %s", lora_adapter_path)
+        muaalem.model = PeftModel.from_pretrained(muaalem.model, str(lora_adapter_path))
+        muaalem.model.to(device, dtype=muaalem.dtype)
+        muaalem.model.eval()
+        has_lora_adapter = True
+    except Exception as exc:
+        logging.warning("Could not load LoRA adapter from %s: %s", lora_adapter_path, exc)
+
 sampling_rate = 16000
 
 # Load Sura information
@@ -189,6 +221,28 @@ def update_uthmani_ref(sura_idx, aya_idx, start_idx, num_words):
         return f"Error: {str(e)}"
 
 
+def _run_muaalem_variant(
+    wave,
+    phonetizer_out,
+    enable_noise_reduction: bool,
+    use_lora: bool,
+) -> MuaalemOutput:
+    if has_lora_adapter and not use_lora:
+        with muaalem.model.disable_adapter():
+            return muaalem(
+                [wave],
+                [phonetizer_out],
+                sampling_rate=sampling_rate,
+                noise_reduction=enable_noise_reduction,
+            )[0]
+    return muaalem(
+        [wave],
+        [phonetizer_out],
+        sampling_rate=sampling_rate,
+        noise_reduction=enable_noise_reduction,
+    )[0]
+
+
 def process_audio(
     audio,
     sura_idx,
@@ -196,6 +250,7 @@ def process_audio(
     start_idx,
     num_words,
     enable_noise_reduction=False,
+    model_choice="trained_lora",
 ):
     global current_moshaf
 
@@ -215,30 +270,70 @@ def process_audio(
 
         # Process audio
         wave, _ = load(audio, sr=sampling_rate, mono=True)
-        outs = muaalem(
-            [wave],
-            [phonetizer_out],
-            sampling_rate=sampling_rate,
-            noise_reduction=enable_noise_reduction,
+
+        if model_choice == "both" and has_lora_adapter:
+            base_out = _run_muaalem_variant(
+                wave, phonetizer_out, enable_noise_reduction, use_lora=False
+            )
+            lora_out = _run_muaalem_variant(
+                wave, phonetizer_out, enable_noise_reduction, use_lora=True
+            )
+            base_findings = analyze_ghunnah_durations(
+                base_out.phonemes.text, phonetizer_out.phonemes
+            )
+            lora_findings = analyze_ghunnah_durations(
+                lora_out.phonemes.text, phonetizer_out.phonemes
+            )
+            compare_html = render_side_by_side_ghunnah_html(base_findings, lora_findings)
+            lora_explain = explain_for_gradio(
+                lora_out.phonemes.text,
+                phonetizer_out.phonemes,
+                lora_out.sifat,
+                phonetizer_out.sifat,
+                lang="arabic",
+            )
+            base_explain = explain_for_gradio(
+                base_out.phonemes.text,
+                phonetizer_out.phonemes,
+                base_out.sifat,
+                phonetizer_out.sifat,
+                lang="arabic",
+            )
+            return (
+                compare_html
+                + '<h2 style="direction:rtl;color:#38bdf8;margin-top:14px;">النموذج المدرب (Trained 24-Layer LoRA)</h2>'
+                + lora_explain
+                + '<hr style="border-color:#374151;margin:22px 0;" />'
+                + '<h2 style="direction:rtl;color:#94a3b8;">النموذج الأساسي (Base Model)</h2>'
+                + base_explain
+            )
+
+        use_lora = (model_choice == "trained_lora") and has_lora_adapter
+        out = _run_muaalem_variant(
+            wave, phonetizer_out, enable_noise_reduction, use_lora=use_lora
+        )
+        findings = analyze_ghunnah_durations(out.phonemes.text, phonetizer_out.phonemes)
+        model_label = (
+            "النموذج المدرب — Trained 24-Layer LoRA (Ghunnah Duration)"
+            if use_lora
+            else "النموذج الأساسي — Base Model (obadx/muaalem-model-v3_2)"
+        )
+        ghunnah_html = render_ghunnah_detection_html(
+            findings,
+            model_label=model_label,
+            show_extended_banner=use_lora,
         )
 
-        # # Prepare output
-        # output_text = f"Phonemes: {outs[0].phonemes}\n\n"
-        # for sifa in outs[0].sifat:
-        #     output_text += json.dumps(asdict(sifa), indent=2, ensure_ascii=False) + "\n"
-        #     output_text += "*" * 30 + "\n"
-        # output_text += "-" * 40 + "\n\n"
-
-        # Add explanation
+        # Standard phoneme diff + sifat explanation
         explanation_html = explain_for_gradio(
-            outs[0].phonemes.text,
+            out.phonemes.text,
             phonetizer_out.phonemes,
-            outs[0].sifat,
+            out.sifat,
             phonetizer_out.sifat,
             lang="arabic",
         )
 
-        return explanation_html
+        return ghunnah_html + explanation_html
 
     except PartOfUthmaniWord as e:
         return f"⚠️ Error: The selected word range includes partial Uthmani words. Please adjust the number of words to include complete words only.\n\nError details: {str(e)}"
@@ -346,6 +441,24 @@ with gr.Blocks(title="المعلم القرآني") as app:
 
             with gr.Column(scale=2):
                 gr.Markdown("### فحص التلاوة القرآنية")
+                model_choices = (
+                    [
+                        ("النموذج المدرب — Trained 24-Layer LoRA (Extended Ghunnah)", "trained_lora"),
+                        ("النموذج الأساسي — Base Model (obadx/muaalem-model-v3_2)", "base"),
+                        ("مقارنة الاثنين معاً — Compare Both (Base vs. Trained LoRA)", "both"),
+                    ]
+                    if has_lora_adapter
+                    else [
+                        ("النموذج الأساسي — Base Model (obadx/muaalem-model-v3_2)", "base"),
+                    ]
+                )
+                model_dropdown = gr.Dropdown(
+                    choices=model_choices,
+                    value="trained_lora" if has_lora_adapter else "base",
+                    label="اختيار النموذج / Select Model",
+                    info="بدّل بين النموذج الأساسي والنموذج المدرب لكشف تطويل الغنة (أو قارن بينهما معاً).",
+                    elem_id="model_dropdown",
+                )
                 audio_input = gr.Audio(
                     sources=["upload", "microphone"],
                     label="Upload or Record Audio",
@@ -402,6 +515,7 @@ with gr.Blocks(title="المعلم القرآني") as app:
                 start_idx,
                 num_words,
                 noise_reduction_checkbox,
+                model_dropdown,
             ],
             outputs=output_html,
         )
@@ -452,7 +566,10 @@ with gr.Blocks(title="المعلم القرآني") as app:
 
 
 def main(app=app):
-    app.launch(server_name="0.0.0.0", share=True)
+    server_name = os.environ.get("QURAN_MUAALEM_HOST", "127.0.0.1")
+    server_port = int(os.environ.get("QURAN_MUAALEM_PORT", "7860"))
+    share = os.environ.get("QURAN_MUAALEM_SHARE", "false").lower() in ("1", "true", "yes")
+    app.launch(server_name=server_name, server_port=server_port, share=share)
 
 
 if __name__ == "__main__":

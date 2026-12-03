@@ -1,0 +1,122 @@
+{
+  "overall": {
+    "count": 1018,
+    "binary_acc": 0.5236,
+    "exact_count_acc": 0.3527,
+    "normal_mean_pred": 2.446,
+    "normal_mean_target": 3.466,
+    "extended_mean_pred": 2.483,
+    "extended_mean_target": 5.466,
+    "mean_pred_gap": 0.037,
+    "normal_specificity": 1.0,
+    "extended_recall": 0.0472,
+    "pair_ranking_acc": 0.055,
+    "cer": 0.054
+  },
+  "by_context": {
+    "isolated_ghunnah": {
+      "count": 300,
+      "binary_acc": 0.5,
+      "exact_count_acc": 0.0,
+      "normal_mean_pred": 0.007,
+      "normal_mean_target": 3.467,
+      "extended_mean_pred": 0.033,
+      "extended_mean_target": 5.467,
+      "mean_pred_gap": 0.027,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.0,
+      "pair_ranking_acc": 0.0267,
+      "cer": 0.9955
+    },
+    "window_2_words": {
+      "count": 300,
+      "binary_acc": 0.54,
+      "exact_count_acc": 0.5,
+      "normal_mean_pred": 3.44,
+      "normal_mean_target": 3.44,
+      "extended_mean_pred": 3.46,
+      "extended_mean_target": 5.44,
+      "mean_pred_gap": 0.02,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.08,
+      "pair_ranking_acc": 0.08,
+      "cer": 0.0544
+    },
+    "full_ayah": {
+      "count": 300,
+      "binary_acc": 0.5267,
+      "exact_count_acc": 0.5,
+      "normal_mean_pred": 3.453,
+      "normal_mean_target": 3.453,
+      "extended_mean_pred": 3.513,
+      "extended_mean_target": 5.453,
+      "mean_pred_gap": 0.06,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.0533,
+      "pair_ranking_acc": 0.0533,
+      "cer": 0.015
+    },
+    "multi_ayah_original": {
+      "count": 118,
+      "binary_acc": 0.5339,
+      "exact_count_acc": 0.5,
+      "normal_mean_pred": 3.559,
+      "normal_mean_target": 3.559,
+      "extended_mean_pred": 3.61,
+      "extended_mean_target": 5.559,
+      "mean_pred_gap": 0.051,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.0678,
+      "pair_ranking_acc": 0.0678,
+      "cer": 0.0141
+    }
+  },
+  "by_consonant": {
+    "ن": {
+      "count": 728,
+      "binary_acc": 0.5165,
+      "exact_count_acc": 0.3599,
+      "normal_mean_pred": 2.398,
+      "normal_mean_target": 3.321,
+      "extended_mean_pred": 2.409,
+      "extended_mean_target": 5.321,
+      "mean_pred_gap": 0.011,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.033,
+      "pair_ranking_acc": 0.033,
+      "cer": 0.0528
+    },
+    "م": {
+      "count": 290,
+      "binary_acc": 0.5414,
+      "exact_count_acc": 0.3345,
+      "normal_mean_pred": 2.566,
+      "normal_mean_target": 3.828,
+      "extended_mean_pred": 2.669,
+      "extended_mean_target": 5.828,
+      "mean_pred_gap": 0.103,
+      "normal_specificity": 1.0,
+      "extended_recall": 0.0828,
+      "pair_ranking_acc": 0.1103,
+      "cer": 0.057
+    }
+  },
+  "full_and_multi_ayah": {
+    "count": 418,
+    "binary_acc": 0.5287,
+    "exact_count_acc": 0.5,
+    "normal_mean_pred": 3.483,
+    "normal_mean_target": 3.483,
+    "extended_mean_pred": 3.541,
+    "extended_mean_target": 5.483,
+    "mean_pred_gap": 0.057,
+    "normal_specificity": 1.0,
+    "extended_recall": 0.0574,
+    "pair_ranking_acc": 0.0574,
+    "cer": 0.0147
+  },
+  "macro_binary_acc": 0.5252,
+  "macro_exact_acc": 0.375,
+  "macro_pair_ranking_acc": 0.057,
+  "selection_score": 0.4651
+}

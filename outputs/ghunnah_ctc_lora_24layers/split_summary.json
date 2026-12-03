@@ -1,0 +1,38 @@
+{
+  "train_reciters": [
+    0,
+    3,
+    6,
+    11,
+    25,
+    28
+  ],
+  "val_reciters": [
+    30
+  ],
+  "test_reciters": [
+    29
+  ],
+  "train_clips": 5644,
+  "val_clips": 1018,
+  "test_clips": 1008,
+  "train_by_context": {
+    "isolated_ghunnah": 1800,
+    "window_2_words": 1800,
+    "multi_ayah_original": 244,
+    "full_ayah": 1800
+  },
+  "val_by_context": {
+    "isolated_ghunnah": 300,
+    "multi_ayah_original": 118,
+    "window_2_words": 300,
+    "full_ayah": 300
+  },
+  "val_by_consonant": {
+    "م": 290,
+    "ن": 728
+  },
+  "zero_source_overlap": true,
+  "zero_reciter_overlap": true,
+  "zero_donor_leakage": true
+}

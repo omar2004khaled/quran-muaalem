@@ -1,0 +1,50 @@
+{
+  "base_model": "obadx/muaalem-model-v3_2",
+  "num_encoder_layers_with_lora": 24,
+  "lora_layers": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23
+  ],
+  "target_modules": [
+    "self_attn.linear_q",
+    "self_attn.linear_k",
+    "self_attn.linear_v",
+    "self_attn.linear_out",
+    "ffn1.intermediate_dense",
+    "ffn1.output_dense",
+    "ffn2.intermediate_dense",
+    "ffn2.output_dense"
+  ],
+  "modules_to_save": [
+    "level_to_lm_head.phonemes"
+  ],
+  "r": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "trainable_params": 11185195,
+  "trainable_ctc_head_params": 44075,
+  "total_params": 616939446,
+  "trainable_pct": 1.813
+}

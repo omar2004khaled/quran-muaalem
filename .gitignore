@@ -22,3 +22,9 @@
 docs/.vitepress/cache/
 docs/.vitepress/dist/
 docs/.vitepress/temp/
+
+# local generated audio datasets, archives, and bulky merged/intermediate checkpoints
+outputs.zip
+outputs/ghunnah_duration_dataset/
+outputs/ghunnah_ctc_lora_24layers/merged_model/
+outputs/ghunnah_ctc_lora_24layers/latest_checkpoint/
