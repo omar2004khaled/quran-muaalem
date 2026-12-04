@@ -1,0 +1,2712 @@
+{
+  "adapter_dir": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\adapters\\best_lora",
+  "baseline_v3_2": {
+    "syn_test": {
+      "n_samples": 120,
+      "n_pairs": 60,
+      "correct_izhar_specificity": 1.0,
+      "correct_izhar_fpr": 0.0,
+      "incorrect_strict_recall": 0.0333,
+      "incorrect_strict_precision": 1.0,
+      "incorrect_strict_f1": 0.0645,
+      "strict_vs_broad_fp": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 58,
+        "precision": 1.0,
+        "recall": 0.0333,
+        "f1": 0.0645
+      },
+      "strict_class_only": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 58,
+        "precision": 1.0,
+        "recall": 0.0333,
+        "f1": 0.0645
+      },
+      "broad_detection": {
+        "tp": 58,
+        "fp": 0,
+        "fn": 2,
+        "precision": 1.0,
+        "recall": 0.9667,
+        "f1": 0.9831
+      },
+      "pair_strict_consistency": 0.0333,
+      "pair_broad_consistency": 0.9667,
+      "phoneme_per": 0.0516,
+      "context_per": 0.0215,
+      "incorrect_categories": {
+        "geminated_meem_مم": 28,
+        "deleted": 7,
+        "noon_ikhfa_ں": 18,
+        "meem_ikhfa_۾": 2,
+        "other": 3,
+        "izhar_m": 2
+      },
+      "correct_categories": {
+        "izhar_m": 60
+      },
+      "confusion_matrix_binary": {
+        "Correct": {
+          "pred_izhar_m_between": 60,
+          "pred_non_izhar_error_flag": 0
+        },
+        "Incorrect": {
+          "pred_strict_meem_ikhfa_rikhw": 2,
+          "pred_other_non_izhar_shift": 56,
+          "pred_izhar_false_negative": 2
+        }
+      },
+      "confusion_matrix_multiclass": {
+        "Correct": {
+          "izhar_m": 60,
+          "meem_ikhfa_۾": 0,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        },
+        "Incorrect": {
+          "izhar_m": 2,
+          "meem_ikhfa_۾": 2,
+          "noon_ikhfa_ں": 18,
+          "geminated_meem_مم": 28,
+          "glide_وو_يي": 0,
+          "other": 3,
+          "deleted": 7
+        }
+      },
+      "target_shidda_distribution": {
+        "Correct": {
+          "between": 60
+        },
+        "Incorrect": {
+          "between": 30,
+          "none": 7,
+          "rikhw": 23
+        }
+      },
+      "by_sample_type": {
+        "word_level": {
+          "n_samples": 22,
+          "n_pairs": 11,
+          "n_correct": 11,
+          "n_incorrect": 11,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9091,
+            "f1": 0.9524
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.9091,
+          "mean_per": 0.1018
+        },
+        "phrase_level": {
+          "n_samples": 78,
+          "n_pairs": 39,
+          "n_correct": 39,
+          "n_incorrect": 39,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0256,
+            "f1": 0.05
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9744,
+            "f1": 0.987
+          },
+          "pair_strict_consistency": 0.0256,
+          "pair_broad_consistency": 0.9744,
+          "mean_per": 0.0673
+        },
+        "ayah_level": {
+          "n_samples": 20,
+          "n_pairs": 10,
+          "n_correct": 10,
+          "n_incorrect": 10,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.1,
+            "f1": 0.1818
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.1,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0171
+        }
+      },
+      "by_next_letter": {
+        "ء": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0454
+        },
+        "أ": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0914
+        },
+        "إ": {
+          "n_samples": 12,
+          "n_pairs": 6,
+          "n_correct": 6,
+          "n_incorrect": 6,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0643
+        },
+        "ت": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0576
+        },
+        "ج": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ر": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.0,
+          "mean_per": 0.0923
+        },
+        "س": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0367
+        },
+        "ش": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0484
+        },
+        "ظ": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0791
+        },
+        "ع": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0305
+        },
+        "ف": {
+          "n_samples": 18,
+          "n_pairs": 9,
+          "n_correct": 9,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0568
+        },
+        "ك": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0238
+        },
+        "ل": {
+          "n_samples": 10,
+          "n_pairs": 5,
+          "n_correct": 5,
+          "n_incorrect": 5,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.2,
+            "f1": 0.3333
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.2,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0678
+        },
+        "ن": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0454
+        },
+        "و": {
+          "n_samples": 34,
+          "n_pairs": 17,
+          "n_correct": 17,
+          "n_incorrect": 17,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9412,
+            "f1": 0.9697
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.9412,
+          "mean_per": 0.092
+        },
+        "ي": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.023
+        }
+      },
+      "by_prev_vowel": {
+        "damma": {
+          "n_samples": 112,
+          "n_pairs": 56,
+          "n_correct": 56,
+          "n_incorrect": 56,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0357,
+            "f1": 0.069
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9643,
+            "f1": 0.9818
+          },
+          "pair_strict_consistency": 0.0357,
+          "pair_broad_consistency": 0.9643,
+          "mean_per": 0.066
+        },
+        "kasra": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0548
+        }
+      },
+      "by_reader_moshaf": {
+        "reader=7_moshaf=7.0": {
+          "n_samples": 38,
+          "n_pairs": 19,
+          "n_correct": 19,
+          "n_incorrect": 19,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0526,
+            "f1": 0.1
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0526,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.065
+        },
+        "reader=8_moshaf=8.0": {
+          "n_samples": 82,
+          "n_pairs": 41,
+          "n_correct": 41,
+          "n_incorrect": 41,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0244,
+            "f1": 0.0476
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9512,
+            "f1": 0.975
+          },
+          "pair_strict_consistency": 0.0244,
+          "pair_broad_consistency": 0.9512,
+          "mean_per": 0.0654
+        }
+      },
+      "by_duration_bin": {
+        "<5s": {
+          "n_samples": 39,
+          "n_pairs": 18,
+          "n_correct": 21,
+          "n_incorrect": 18,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9444,
+            "f1": 0.9714
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.9444,
+          "mean_per": 0.0882
+        },
+        "5-12s": {
+          "n_samples": 65,
+          "n_pairs": 31,
+          "n_correct": 31,
+          "n_incorrect": 34,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0294,
+            "f1": 0.0571
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9706,
+            "f1": 0.9851
+          },
+          "pair_strict_consistency": 0.0323,
+          "pair_broad_consistency": 0.9677,
+          "mean_per": 0.0639
+        },
+        "12-20s": {
+          "n_samples": 14,
+          "n_pairs": 7,
+          "n_correct": 7,
+          "n_incorrect": 7,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.1429,
+            "f1": 0.25
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.1429,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0145
+        },
+        ">20s": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0157
+        }
+      }
+    },
+    "syn_val": {
+      "n_samples": 120,
+      "n_pairs": 60,
+      "correct_izhar_specificity": 1.0,
+      "correct_izhar_fpr": 0.0,
+      "incorrect_strict_recall": 0.0167,
+      "incorrect_strict_precision": 1.0,
+      "incorrect_strict_f1": 0.0328,
+      "strict_vs_broad_fp": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 59,
+        "precision": 1.0,
+        "recall": 0.0167,
+        "f1": 0.0328
+      },
+      "strict_class_only": {
+        "tp": 1,
+        "fp": 0,
+        "fn": 59,
+        "precision": 1.0,
+        "recall": 0.0167,
+        "f1": 0.0328
+      },
+      "broad_detection": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9833,
+        "f1": 0.9916
+      },
+      "pair_strict_consistency": 0.0167,
+      "pair_broad_consistency": 0.9833,
+      "phoneme_per": 0.0362,
+      "context_per": 0.0145,
+      "incorrect_categories": {
+        "geminated_meem_مم": 18,
+        "noon_ikhfa_ں": 29,
+        "other": 4,
+        "meem_ikhfa_۾": 1,
+        "deleted": 7,
+        "izhar_m": 1
+      },
+      "correct_categories": {
+        "izhar_m": 60
+      },
+      "confusion_matrix_binary": {
+        "Correct": {
+          "pred_izhar_m_between": 60,
+          "pred_non_izhar_error_flag": 0
+        },
+        "Incorrect": {
+          "pred_strict_meem_ikhfa_rikhw": 1,
+          "pred_other_non_izhar_shift": 58,
+          "pred_izhar_false_negative": 1
+        }
+      },
+      "confusion_matrix_multiclass": {
+        "Correct": {
+          "izhar_m": 60,
+          "meem_ikhfa_۾": 0,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        },
+        "Incorrect": {
+          "izhar_m": 1,
+          "meem_ikhfa_۾": 1,
+          "noon_ikhfa_ں": 29,
+          "geminated_meem_مم": 18,
+          "glide_وو_يي": 0,
+          "other": 4,
+          "deleted": 7
+        }
+      },
+      "target_shidda_distribution": {
+        "Correct": {
+          "between": 60
+        },
+        "Incorrect": {
+          "rikhw": 36,
+          "between": 16,
+          "none": 7,
+          "shadeed": 1
+        }
+      },
+      "by_sample_type": {
+        "word_level": {
+          "n_samples": 16,
+          "n_pairs": 8,
+          "n_correct": 8,
+          "n_incorrect": 8,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0992
+        },
+        "phrase_level": {
+          "n_samples": 64,
+          "n_pairs": 32,
+          "n_correct": 32,
+          "n_incorrect": 32,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0312,
+            "f1": 0.0606
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0312,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0602
+        },
+        "ayah_level": {
+          "n_samples": 40,
+          "n_pairs": 20,
+          "n_correct": 20,
+          "n_incorrect": 20,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.95,
+          "mean_per": 0.019
+        }
+      },
+      "by_next_letter": {
+        "أ": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0412
+        },
+        "ت": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0202
+        },
+        "ج": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0442
+        },
+        "ذ": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0484
+        },
+        "س": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.1099
+        },
+        "ش": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0485
+        },
+        "ط": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0825
+        },
+        "ع": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.75,
+          "mean_per": 0.044
+        },
+        "ف": {
+          "n_samples": 32,
+          "n_pairs": 16,
+          "n_correct": 16,
+          "n_incorrect": 16,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0593
+        },
+        "ك": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0253
+        },
+        "ل": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6667
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.5,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0206
+        },
+        "و": {
+          "n_samples": 24,
+          "n_pairs": 12,
+          "n_correct": 12,
+          "n_incorrect": 12,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0628
+        },
+        "ي": {
+          "n_samples": 18,
+          "n_pairs": 9,
+          "n_correct": 9,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0456
+        }
+      },
+      "by_prev_vowel": {
+        "damma": {
+          "n_samples": 112,
+          "n_pairs": 56,
+          "n_correct": 56,
+          "n_incorrect": 56,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0179,
+            "f1": 0.0351
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9821,
+            "f1": 0.991
+          },
+          "pair_strict_consistency": 0.0179,
+          "pair_broad_consistency": 0.9821,
+          "mean_per": 0.0504
+        },
+        "kasra": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0693
+        }
+      },
+      "by_reader_moshaf": {
+        "reader=24_moshaf=24.0": {
+          "n_samples": 78,
+          "n_pairs": 39,
+          "n_correct": 39,
+          "n_incorrect": 39,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0256,
+            "f1": 0.05
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9744,
+            "f1": 0.987
+          },
+          "pair_strict_consistency": 0.0256,
+          "pair_broad_consistency": 0.9744,
+          "mean_per": 0.0533
+        },
+        "reader=4_moshaf=4.0": {
+          "n_samples": 42,
+          "n_pairs": 21,
+          "n_correct": 21,
+          "n_incorrect": 21,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0487
+        }
+      },
+      "by_duration_bin": {
+        "<5s": {
+          "n_samples": 34,
+          "n_pairs": 15,
+          "n_correct": 19,
+          "n_incorrect": 15,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.0667,
+            "f1": 0.125
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0667,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0826
+        },
+        "5-12s": {
+          "n_samples": 61,
+          "n_pairs": 28,
+          "n_correct": 29,
+          "n_incorrect": 32,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.05
+        },
+        "12-20s": {
+          "n_samples": 17,
+          "n_pairs": 8,
+          "n_correct": 8,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0164
+        },
+        ">20s": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.75,
+            "f1": 0.8571
+          },
+          "pair_strict_consistency": 0.0,
+          "pair_broad_consistency": 0.75,
+          "mean_per": 0.0083
+        }
+      }
+    },
+    "nat_eval": {
+      "n_clips": 500,
+      "overall_per": 0.0021,
+      "macro_sifa_accuracy": 0.9998,
+      "per_sifa_accuracy": {
+        "hams_or_jahr": 0.9995,
+        "shidda_or_rakhawa": 0.9994,
+        "tafkheem_or_taqeeq": 0.9997,
+        "itbaq": 0.9998,
+        "safeer": 0.9998,
+        "qalqla": 0.9998,
+        "tikraar": 1.0,
+        "tafashie": 0.9997,
+        "istitala": 0.9999,
+        "ghonna": 0.9999
+      },
+      "buckets": {
+        "canonical_ikhfa_shafawi": {
+          "clips": 100,
+          "per": 0.0016,
+          "targets": 101,
+          "preserved": 101,
+          "preservation_rate": 1.0
+        },
+        "general_non_meem_quran": {
+          "clips": 100,
+          "per": 0.0017,
+          "targets": 0,
+          "preserved": 0,
+          "preservation_rate": null
+        },
+        "idgham_and_iqlab": {
+          "clips": 75,
+          "per": 0.0043,
+          "targets": 87,
+          "preserved": 84,
+          "preservation_rate": 0.9655
+        },
+        "izhar_clean": {
+          "clips": 150,
+          "per": 0.0013,
+          "targets": 269,
+          "preserved": 269,
+          "preservation_rate": 1.0
+        },
+        "noon_ikhfa_haqiqi": {
+          "clips": 75,
+          "per": 0.0028,
+          "targets": 98,
+          "preserved": 98,
+          "preservation_rate": 1.0
+        }
+      },
+      "canonical_ikhfa_shafawi_detail": {
+        "targets": 101,
+        "preserved_strict": 101,
+        "flagged_izhar": 0,
+        "shifted_noon": 0,
+        "other": 0
+      },
+      "natural_izhar_by_subtype": {
+        "izhar_fatha": {
+          "targets": 169,
+          "preserved": 169,
+          "flagged_concealed": 0,
+          "specificity": 1.0
+        },
+        "izhar_kasra": {
+          "targets": 100,
+          "preserved": 100,
+          "flagged_concealed": 0,
+          "specificity": 1.0
+        }
+      },
+      "natural_per_by_duration": {
+        "12-20s": {
+          "clips": 166,
+          "per": 0.0021
+        },
+        "5-12s": {
+          "clips": 295,
+          "per": 0.0016
+        },
+        "<5s": {
+          "clips": 39,
+          "per": 0.0075
+        }
+      }
+    }
+  },
+  "finetuned_best_lora": {
+    "syn_test": {
+      "n_samples": 120,
+      "n_pairs": 60,
+      "correct_izhar_specificity": 1.0,
+      "correct_izhar_fpr": 0.0,
+      "incorrect_strict_recall": 1.0,
+      "incorrect_strict_precision": 1.0,
+      "incorrect_strict_f1": 1.0,
+      "strict_vs_broad_fp": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "strict_class_only": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "broad_detection": {
+        "tp": 60,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "pair_strict_consistency": 1.0,
+      "pair_broad_consistency": 1.0,
+      "phoneme_per": 0.0021,
+      "context_per": 0.0015,
+      "incorrect_categories": {
+        "meem_ikhfa_۾": 60
+      },
+      "correct_categories": {
+        "izhar_m": 60
+      },
+      "confusion_matrix_binary": {
+        "Correct": {
+          "pred_izhar_m_between": 60,
+          "pred_non_izhar_error_flag": 0
+        },
+        "Incorrect": {
+          "pred_strict_meem_ikhfa_rikhw": 60,
+          "pred_other_non_izhar_shift": 0,
+          "pred_izhar_false_negative": 0
+        }
+      },
+      "confusion_matrix_multiclass": {
+        "Correct": {
+          "izhar_m": 60,
+          "meem_ikhfa_۾": 0,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        },
+        "Incorrect": {
+          "izhar_m": 0,
+          "meem_ikhfa_۾": 60,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        }
+      },
+      "target_shidda_distribution": {
+        "Correct": {
+          "between": 60
+        },
+        "Incorrect": {
+          "rikhw": 60
+        }
+      },
+      "by_sample_type": {
+        "word_level": {
+          "n_samples": 22,
+          "n_pairs": 11,
+          "n_correct": 11,
+          "n_incorrect": 11,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "phrase_level": {
+          "n_samples": 78,
+          "n_pairs": 39,
+          "n_correct": 39,
+          "n_incorrect": 39,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0037
+        },
+        "ayah_level": {
+          "n_samples": 20,
+          "n_pairs": 10,
+          "n_correct": 10,
+          "n_incorrect": 10,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      },
+      "by_next_letter": {
+        "ء": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "أ": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0056
+        },
+        "إ": {
+          "n_samples": 12,
+          "n_pairs": 6,
+          "n_correct": 6,
+          "n_incorrect": 6,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ت": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ج": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ر": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0091
+        },
+        "س": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0144
+        },
+        "ش": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ظ": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ع": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ف": {
+          "n_samples": 18,
+          "n_pairs": 9,
+          "n_correct": 9,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0019
+        },
+        "ك": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ل": {
+          "n_samples": 10,
+          "n_pairs": 5,
+          "n_correct": 5,
+          "n_incorrect": 5,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ن": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "و": {
+          "n_samples": 34,
+          "n_pairs": 17,
+          "n_correct": 17,
+          "n_incorrect": 17,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0026
+        },
+        "ي": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      },
+      "by_prev_vowel": {
+        "damma": {
+          "n_samples": 112,
+          "n_pairs": 56,
+          "n_correct": 56,
+          "n_incorrect": 56,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0026
+        },
+        "kasra": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      },
+      "by_reader_moshaf": {
+        "reader=7_moshaf=7.0": {
+          "n_samples": 38,
+          "n_pairs": 19,
+          "n_correct": 19,
+          "n_incorrect": 19,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "reader=8_moshaf=8.0": {
+          "n_samples": 82,
+          "n_pairs": 41,
+          "n_correct": 41,
+          "n_incorrect": 41,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0035
+        }
+      },
+      "by_duration_bin": {
+        "<5s": {
+          "n_samples": 39,
+          "n_pairs": 18,
+          "n_correct": 21,
+          "n_incorrect": 18,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0017
+        },
+        "5-12s": {
+          "n_samples": 65,
+          "n_pairs": 31,
+          "n_correct": 31,
+          "n_incorrect": 34,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0034
+        },
+        "12-20s": {
+          "n_samples": 14,
+          "n_pairs": 7,
+          "n_correct": 7,
+          "n_incorrect": 7,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        ">20s": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      }
+    },
+    "syn_val": {
+      "n_samples": 120,
+      "n_pairs": 60,
+      "correct_izhar_specificity": 1.0,
+      "correct_izhar_fpr": 0.0,
+      "incorrect_strict_recall": 0.9833,
+      "incorrect_strict_precision": 1.0,
+      "incorrect_strict_f1": 0.9916,
+      "strict_vs_broad_fp": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9833,
+        "f1": 0.9916
+      },
+      "strict_class_only": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9833,
+        "f1": 0.9916
+      },
+      "broad_detection": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9833,
+        "f1": 0.9916
+      },
+      "pair_strict_consistency": 0.9833,
+      "pair_broad_consistency": 0.9833,
+      "phoneme_per": 0.0006,
+      "context_per": 0.0008,
+      "incorrect_categories": {
+        "meem_ikhfa_۾": 59,
+        "izhar_m": 1
+      },
+      "correct_categories": {
+        "izhar_m": 60
+      },
+      "confusion_matrix_binary": {
+        "Correct": {
+          "pred_izhar_m_between": 60,
+          "pred_non_izhar_error_flag": 0
+        },
+        "Incorrect": {
+          "pred_strict_meem_ikhfa_rikhw": 59,
+          "pred_other_non_izhar_shift": 0,
+          "pred_izhar_false_negative": 1
+        }
+      },
+      "confusion_matrix_multiclass": {
+        "Correct": {
+          "izhar_m": 60,
+          "meem_ikhfa_۾": 0,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        },
+        "Incorrect": {
+          "izhar_m": 1,
+          "meem_ikhfa_۾": 59,
+          "noon_ikhfa_ں": 0,
+          "geminated_meem_مم": 0,
+          "glide_وو_يي": 0,
+          "other": 0,
+          "deleted": 0
+        }
+      },
+      "target_shidda_distribution": {
+        "Correct": {
+          "between": 60
+        },
+        "Incorrect": {
+          "rikhw": 59,
+          "between": 1
+        }
+      },
+      "by_sample_type": {
+        "word_level": {
+          "n_samples": 16,
+          "n_pairs": 8,
+          "n_correct": 8,
+          "n_incorrect": 8,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "phrase_level": {
+          "n_samples": 64,
+          "n_pairs": 32,
+          "n_correct": 32,
+          "n_incorrect": 32,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0012
+        },
+        "ayah_level": {
+          "n_samples": 40,
+          "n_pairs": 20,
+          "n_correct": 20,
+          "n_incorrect": 20,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744
+          },
+          "pair_strict_consistency": 0.95,
+          "pair_broad_consistency": 0.95,
+          "mean_per": 0.0004
+        }
+      },
+      "by_next_letter": {
+        "أ": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ت": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ج": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ذ": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "س": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ش": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ط": {
+          "n_samples": 2,
+          "n_pairs": 1,
+          "n_correct": 1,
+          "n_incorrect": 1,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ع": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ف": {
+          "n_samples": 32,
+          "n_pairs": 16,
+          "n_correct": 16,
+          "n_incorrect": 16,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0016
+        },
+        "ك": {
+          "n_samples": 6,
+          "n_pairs": 3,
+          "n_correct": 3,
+          "n_incorrect": 3,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "ل": {
+          "n_samples": 4,
+          "n_pairs": 2,
+          "n_correct": 2,
+          "n_incorrect": 2,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        "و": {
+          "n_samples": 24,
+          "n_pairs": 12,
+          "n_correct": 12,
+          "n_incorrect": 12,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0011
+        },
+        "ي": {
+          "n_samples": 18,
+          "n_pairs": 9,
+          "n_correct": 9,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.8889,
+            "f1": 0.9412
+          },
+          "pair_strict_consistency": 0.8889,
+          "pair_broad_consistency": 0.8889,
+          "mean_per": 0.0008
+        }
+      },
+      "by_prev_vowel": {
+        "damma": {
+          "n_samples": 112,
+          "n_pairs": 56,
+          "n_correct": 56,
+          "n_incorrect": 56,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.9821,
+            "f1": 0.991
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9821,
+            "f1": 0.991
+          },
+          "pair_strict_consistency": 0.9821,
+          "pair_broad_consistency": 0.9821,
+          "mean_per": 0.0008
+        },
+        "kasra": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      },
+      "by_reader_moshaf": {
+        "reader=24_moshaf=24.0": {
+          "n_samples": 78,
+          "n_pairs": 39,
+          "n_correct": 39,
+          "n_incorrect": 39,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.9744,
+            "f1": 0.987
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9744,
+            "f1": 0.987
+          },
+          "pair_strict_consistency": 0.9744,
+          "pair_broad_consistency": 0.9744,
+          "mean_per": 0.0012
+        },
+        "reader=4_moshaf=4.0": {
+          "n_samples": 42,
+          "n_pairs": 21,
+          "n_correct": 21,
+          "n_incorrect": 21,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      },
+      "by_duration_bin": {
+        "<5s": {
+          "n_samples": 34,
+          "n_pairs": 15,
+          "n_correct": 19,
+          "n_incorrect": 15,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0015
+        },
+        "5-12s": {
+          "n_samples": 61,
+          "n_pairs": 28,
+          "n_correct": 29,
+          "n_incorrect": 32,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 0.9688,
+            "f1": 0.9841
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 0.9688,
+            "f1": 0.9841
+          },
+          "pair_strict_consistency": 0.9643,
+          "pair_broad_consistency": 0.9643,
+          "mean_per": 0.0006
+        },
+        "12-20s": {
+          "n_samples": 17,
+          "n_pairs": 8,
+          "n_correct": 8,
+          "n_incorrect": 9,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        },
+        ">20s": {
+          "n_samples": 8,
+          "n_pairs": 4,
+          "n_correct": 4,
+          "n_incorrect": 4,
+          "correct_specificity": 1.0,
+          "correct_fpr": 0.0,
+          "strict": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "broad": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "pair_strict_consistency": 1.0,
+          "pair_broad_consistency": 1.0,
+          "mean_per": 0.0
+        }
+      }
+    },
+    "nat_eval": {
+      "n_clips": 500,
+      "overall_per": 0.0011,
+      "macro_sifa_accuracy": 0.9993,
+      "per_sifa_accuracy": {
+        "hams_or_jahr": 0.9987,
+        "shidda_or_rakhawa": 0.9979,
+        "tafkheem_or_taqeeq": 0.9992,
+        "itbaq": 0.9996,
+        "safeer": 0.9996,
+        "qalqla": 0.9998,
+        "tikraar": 0.9998,
+        "tafashie": 0.9999,
+        "istitala": 0.9997,
+        "ghonna": 0.9991
+      },
+      "buckets": {
+        "canonical_ikhfa_shafawi": {
+          "clips": 100,
+          "per": 0.0007,
+          "targets": 101,
+          "preserved": 101,
+          "preservation_rate": 1.0
+        },
+        "general_non_meem_quran": {
+          "clips": 100,
+          "per": 0.0014,
+          "targets": 0,
+          "preserved": 0,
+          "preservation_rate": null
+        },
+        "idgham_and_iqlab": {
+          "clips": 75,
+          "per": 0.0013,
+          "targets": 87,
+          "preserved": 86,
+          "preservation_rate": 0.9885
+        },
+        "izhar_clean": {
+          "clips": 150,
+          "per": 0.0007,
+          "targets": 269,
+          "preserved": 269,
+          "preservation_rate": 1.0
+        },
+        "noon_ikhfa_haqiqi": {
+          "clips": 75,
+          "per": 0.0024,
+          "targets": 98,
+          "preserved": 98,
+          "preservation_rate": 1.0
+        }
+      },
+      "canonical_ikhfa_shafawi_detail": {
+        "targets": 101,
+        "preserved_strict": 101,
+        "flagged_izhar": 0,
+        "shifted_noon": 0,
+        "other": 0
+      },
+      "natural_izhar_by_subtype": {
+        "izhar_fatha": {
+          "targets": 169,
+          "preserved": 169,
+          "flagged_concealed": 0,
+          "specificity": 1.0
+        },
+        "izhar_kasra": {
+          "targets": 100,
+          "preserved": 100,
+          "flagged_concealed": 0,
+          "specificity": 1.0
+        }
+      },
+      "natural_per_by_duration": {
+        "12-20s": {
+          "clips": 166,
+          "per": 0.0008
+        },
+        "5-12s": {
+          "clips": 295,
+          "per": 0.0011
+        },
+        "<5s": {
+          "clips": 39,
+          "per": 0.0066
+        }
+      }
+    }
+  }
+}

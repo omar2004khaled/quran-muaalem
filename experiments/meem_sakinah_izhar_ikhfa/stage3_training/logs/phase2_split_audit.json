@@ -1,0 +1,128 @@
+{
+  "counts": {
+    "total_stage4_samples": 4000,
+    "final_included_pairs": 614,
+    "final_included_samples": 1228,
+    "excluded_total_samples": 2772,
+    "excluded_by_stage": {
+      "phase1_quality_gate": 1272,
+      "phase2_proto_overlap": 326,
+      "phase2_ayah_isolation": 1174
+    },
+    "extended_unseen_reciter_pairs": 60
+  },
+  "splits": {
+    "train": {
+      "pairs": 494,
+      "samples": 988,
+      "readers": [
+        "0",
+        "1",
+        "11",
+        "12",
+        "13",
+        "19",
+        "2",
+        "22",
+        "25",
+        "27",
+        "29",
+        "3",
+        "30",
+        "5",
+        "9"
+      ],
+      "moshafs": [
+        "0.0",
+        "0.1",
+        "0.2",
+        "0.3",
+        "1.0",
+        "11.0",
+        "12.0",
+        "13.0",
+        "19.0",
+        "2.0",
+        "2.1",
+        "22.0",
+        "25.0",
+        "27.0",
+        "29.0",
+        "3.0",
+        "30.0",
+        "5.0",
+        "9.0"
+      ],
+      "sample_types": {
+        "ayah_level": 101,
+        "phrase_level": 301,
+        "word_level": 92
+      },
+      "prev_vowels": {
+        "damma": 466,
+        "kasra": 27,
+        "fatha": 1
+      },
+      "unique_src_ayahs": 386,
+      "unique_don_ayahs": 379,
+      "unique_all_ayahs": 571
+    },
+    "val": {
+      "pairs": 60,
+      "samples": 120,
+      "readers": [
+        "24",
+        "4"
+      ],
+      "moshafs": [
+        "24.0",
+        "4.0"
+      ],
+      "sample_types": {
+        "phrase_level": 32,
+        "ayah_level": 20,
+        "word_level": 8
+      },
+      "prev_vowels": {
+        "damma": 56,
+        "kasra": 4
+      },
+      "unique_src_ayahs": 60,
+      "unique_don_ayahs": 100,
+      "unique_all_ayahs": 151
+    },
+    "test": {
+      "pairs": 60,
+      "samples": 120,
+      "readers": [
+        "7",
+        "8"
+      ],
+      "moshafs": [
+        "7.0",
+        "8.0"
+      ],
+      "sample_types": {
+        "phrase_level": 39,
+        "ayah_level": 10,
+        "word_level": 11
+      },
+      "prev_vowels": {
+        "damma": 56,
+        "kasra": 4
+      },
+      "unique_src_ayahs": 60,
+      "unique_don_ayahs": 103,
+      "unique_all_ayahs": 158
+    }
+  },
+  "leakage_checks": {
+    "cross_split_reciter_overlap": 0,
+    "cross_split_moshaf_overlap": 0,
+    "cross_split_all_ayah_overlap": 0,
+    "cross_split_recording_overlap": 0,
+    "cross_split_occurrence_overlap": 0,
+    "stage3_prototype_ayah_overlap": 0,
+    "all_assertions_passed": true
+  }
+}

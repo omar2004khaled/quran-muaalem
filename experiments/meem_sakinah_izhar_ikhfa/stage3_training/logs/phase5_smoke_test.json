@@ -1,0 +1,133 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "total_vram_mib": 6143.5,
+  "n_lora_params": 3276800,
+  "n_head_params": 76875,
+  "n_trainable_params": 3353675,
+  "n_total_params": 609031051,
+  "two_sample_head_losses": {
+    "phonemes": 0.3468,
+    "hams_or_jahr": 0.0541,
+    "shidda_or_rakhawa": 0.06,
+    "tafkheem_or_taqeeq": 0.0506,
+    "itbaq": 0.0564,
+    "safeer": 0.0491,
+    "qalqla": 0.0603,
+    "tikraar": 0.077,
+    "tafashie": 0.0482,
+    "istitala": 0.0413,
+    "ghonna": 0.0544
+  },
+  "head_grad_l1_sums": {
+    "ghonna": 2.2344,
+    "hams_or_jahr": 2.6406,
+    "istitala": 2.0625,
+    "itbaq": 3.0312,
+    "phonemes": 47.25,
+    "qalqla": 3.0156,
+    "safeer": 2.75,
+    "shidda_or_rakhawa": 2.2812,
+    "tafashie": 2.4375,
+    "tafkheem_or_taqeeq": 1.6562,
+    "tikraar": 3.8125
+  },
+  "two_sample_peak_alloc_mib": 1353.1,
+  "vram_profile": [
+    {
+      "target_s": 8.0,
+      "actual_s": 8.0008,
+      "mbs": 1,
+      "status": "PASS",
+      "peak_alloc_mib": 1299.9,
+      "peak_reserved_mib": 1330.0
+    },
+    {
+      "target_s": 14.0,
+      "actual_s": 13.9509,
+      "mbs": 1,
+      "status": "PASS",
+      "peak_alloc_mib": 1403.9,
+      "peak_reserved_mib": 1466.0
+    },
+    {
+      "target_s": 19.5,
+      "actual_s": 19.4279,
+      "mbs": 1,
+      "status": "PASS",
+      "peak_alloc_mib": 1545.1,
+      "peak_reserved_mib": 1622.0
+    },
+    {
+      "target_s": 23.5,
+      "actual_s": 24.1112,
+      "mbs": 1,
+      "status": "PASS",
+      "peak_alloc_mib": 1702.3,
+      "peak_reserved_mib": 1796.0
+    },
+    {
+      "target_s": 28.5,
+      "actual_s": 28.0448,
+      "mbs": 1,
+      "status": "PASS",
+      "peak_alloc_mib": 1860.7,
+      "peak_reserved_mib": 1968.0
+    },
+    {
+      "target_s": 10.0,
+      "actual_s": 10.0539,
+      "mbs": 2,
+      "status": "PASS",
+      "peak_alloc_mib": 1412.3,
+      "peak_reserved_mib": 1456.0
+    },
+    {
+      "target_s": 15.0,
+      "actual_s": 15.1277,
+      "mbs": 2,
+      "status": "PASS",
+      "peak_alloc_mib": 1568.4,
+      "peak_reserved_mib": 1632.0
+    },
+    {
+      "target_s": 20.0,
+      "actual_s": 20.2244,
+      "mbs": 2,
+      "status": "PASS",
+      "peak_alloc_mib": 1785.1,
+      "peak_reserved_mib": 1886.0
+    },
+    {
+      "target_s": 28.0,
+      "actual_s": 27.5223,
+      "mbs": 2,
+      "status": "PASS",
+      "peak_alloc_mib": 2209.4,
+      "peak_reserved_mib": 2378.0
+    },
+    {
+      "target_s": 10.0,
+      "actual_s": 10.078,
+      "mbs": 4,
+      "status": "PASS",
+      "peak_alloc_mib": 1567.2,
+      "peak_reserved_mib": 1654.0
+    },
+    {
+      "target_s": 15.0,
+      "actual_s": 15.215,
+      "mbs": 4,
+      "status": "PASS",
+      "peak_alloc_mib": 1840.6,
+      "peak_reserved_mib": 1988.0
+    }
+  ],
+  "recommended_micro_batch_size": 1,
+  "recommended_max_train_duration_sec": 28.5,
+  "reload_lora_weight_max_diff": 0.0,
+  "reload_head_weight_max_diff": 0.0,
+  "reload_logits_max_abs_diff": 0.0,
+  "reload_logits_mean_abs_diff": 0.0,
+  "reload_logits_cosine_sim": 1.0000039339065552,
+  "all_smoke_tests_passed": true
+}

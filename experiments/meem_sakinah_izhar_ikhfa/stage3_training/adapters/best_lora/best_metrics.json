@@ -1,0 +1,108 @@
+{
+  "event": "val",
+  "epoch": 2.0,
+  "global_step": 248,
+  "train_avg_loss": 0.01,
+  "eval_sec": 62.54,
+  "val_score": 0.98869,
+  "guardrail_ok": true,
+  "nat_per_delta": 0.0,
+  "synthetic_val": {
+    "n_samples": 120,
+    "n_pairs": 60,
+    "correct_izhar_specificity": 1.0,
+    "correct_izhar_fpr": 0.0,
+    "incorrect_strict_recall": 0.9833,
+    "incorrect_strict_precision": 1.0,
+    "incorrect_strict_f1": 0.9916,
+    "strict_vs_broad_fp": {
+      "tp": 59,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9833,
+      "f1": 0.9916
+    },
+    "strict_class_only": {
+      "tp": 59,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9833,
+      "f1": 0.9916
+    },
+    "broad_detection": {
+      "tp": 59,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1.0,
+      "recall": 0.9833,
+      "f1": 0.9916
+    },
+    "pair_strict_consistency": 0.9833,
+    "pair_broad_consistency": 0.9833,
+    "phoneme_per": 0.0006,
+    "context_per": 0.0008,
+    "incorrect_categories": {
+      "meem_ikhfa_۾": 59,
+      "izhar_m": 1
+    },
+    "correct_categories": {
+      "izhar_m": 60
+    }
+  },
+  "natural_val": {
+    "n_clips": 150,
+    "overall_per": 0.0008,
+    "macro_sifa_accuracy": 0.9999,
+    "per_sifa_accuracy": {
+      "hams_or_jahr": 1.0,
+      "shidda_or_rakhawa": 0.9998,
+      "tafkheem_or_taqeeq": 1.0,
+      "itbaq": 1.0,
+      "safeer": 0.9998,
+      "qalqla": 1.0,
+      "tikraar": 1.0,
+      "tafashie": 0.9998,
+      "istitala": 1.0,
+      "ghonna": 0.9996
+    },
+    "buckets": {
+      "canonical_ikhfa_shafawi": {
+        "clips": 30,
+        "per": 0.0004,
+        "targets": 35,
+        "preserved": 35,
+        "preservation_rate": 1.0
+      },
+      "general_non_meem_quran": {
+        "clips": 30,
+        "per": 0.0,
+        "targets": 0,
+        "preserved": 0,
+        "preservation_rate": null
+      },
+      "idgham_and_iqlab": {
+        "clips": 20,
+        "per": 0.0,
+        "targets": 28,
+        "preserved": 28,
+        "preservation_rate": 1.0
+      },
+      "izhar_clean": {
+        "clips": 45,
+        "per": 0.0019,
+        "targets": 81,
+        "preserved": 81,
+        "preservation_rate": 1.0
+      },
+      "noon_ikhfa_haqiqi": {
+        "clips": 25,
+        "per": 0.0,
+        "targets": 28,
+        "preserved": 28,
+        "preservation_rate": 1.0
+      }
+    }
+  }
+}

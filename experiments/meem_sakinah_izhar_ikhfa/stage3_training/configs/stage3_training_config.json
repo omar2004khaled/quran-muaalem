@@ -1,0 +1,73 @@
+{
+  "experiment_name": "stage3_meem_sakinah_lora_v1",
+  "base_model_snapshot": "D:\\.cache\\huggingface\\hub\\models--obadx--muaalem-model-v3_2\\snapshots\\01a1ef9fbe40d144ef845101e89ff924aed3fef5",
+  "seed": 42,
+  "paths": {
+    "train_val_test_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_final_training_manifest.csv",
+    "resolved_targets_jsonl": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_all4000_resolved_targets.jsonl",
+    "split_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_split_manifest.csv",
+    "extended_test_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_extended_unseen_reciter_test.csv",
+    "golden_replay_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_golden_replay_manifest.csv",
+    "natural_val_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_natural_val_manifest.csv",
+    "natural_eval_manifest": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\metadata\\stage3_natural_eval_manifest.csv",
+    "replay_targets_jsonl": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\golden_replay_cache\\replay_targets.jsonl",
+    "checkpoints_dir": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\checkpoints",
+    "adapters_dir": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\adapters",
+    "logs_dir": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\logs",
+    "evaluation_dir": "E:\\Muaalem_Tajweed_Dataset\\stage3_training\\evaluation"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "task_type": null,
+    "target_modules": [
+      "linear_q",
+      "linear_k",
+      "linear_v",
+      "linear_out"
+    ],
+    "unfreeze_all_11_ctc_heads": true
+  },
+  "model_overrides": {
+    "ctc_zero_infinity": true,
+    "ctc_loss_reduction": "mean",
+    "layerdrop": 0.0,
+    "apply_spec_augment": false,
+    "mask_time_prob": 0.0,
+    "mask_feature_prob": 0.0,
+    "dtype": "bfloat16",
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_use_reentrant": false
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr_lora": 0.0001,
+    "lr_heads": 0.0003,
+    "weight_decay": 0.01,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "eps": 1e-08,
+    "grad_clip_norm": 1.0
+  },
+  "scheduler": {
+    "type": "cosine",
+    "warmup_ratio": 0.1
+  },
+  "training": {
+    "max_epochs": 5,
+    "eval_every_half_epoch": true,
+    "early_stopping_patience_evals": 4,
+    "synthetic_pairs_per_step": 4,
+    "replay_clips_per_step": 8,
+    "micro_batch_size": 2,
+    "max_train_duration_sec": 28.5,
+    "nat_val_per_max_regression": 0.015,
+    "nat_val_izhar_min_acc": 0.95,
+    "nat_val_ikhfa_min_recall": 0.92,
+    "nat_val_noon_min_acc": 0.92
+  }
+}

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stage 3 V2 — Full Muaalem v3.2 Model Evaluation Dashboard (10 Pairs / 20 Samples)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; background: #f8fafc; color: #0f172a; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; vertical-align: top; text-align: left; }
+  th { background: #0f172a; color: #fff; position: sticky; top: 0; z-index: 2; }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 11px; font-weight: 600; margin: 4px 0; }
+  .ok { background: #dcfce7; color: #166534; }
+  .shift { background: #dbeafe; color: #1e40af; }
+  .warn { background: #fef3c7; color: #92400e; }
+  .bad { background: #fee2e2; color: #991b1b; }
+  .diffbox { background: #0f172a; padding: 6px 10px; border-radius: 4px; font-size: 18px; margin: 6px 0; line-height: 1.5; }
+  .d-eq { color: #f8fafc; }
+  .d-ins { color: #4ade80; font-weight: 700; }
+  .d-del { color: #f87171; text-decoration: line-through; }
+  .ar-ctx { font-size: 1.15em; margin: 4px 0; }
+  .sifa-list { margin: 4px 0 0 0; padding-left: 16px; columns: 2; font-size: 12px; }
+  audio { width: 235px; height: 28px; margin-top: 2px; }
+</style>
+</head>
+<body>
+<h1>Stage 3 V2 — Full Muaalem v3.2 Model Evaluation (All 20 Samples)</h1>
+<p>Unmodified <code>obadx/muaalem-model-v3_2</code> via <code>quran_muaalem.Muaalem</code> (connected-speech <code>quran_phonetizer</code> reference, default preprocessing, batched per pair).<br>
+Diff colors: <span style="background:#0f172a;color:#f8fafc;padding:1px 4px">white=match</span>, <span style="background:#0f172a;color:#4ade80;padding:1px 4px">green=inserted by model</span>, <span style="background:#0f172a;color:#f87171;text-decoration:line-through;padding:1px 4px">red=deleted from ref</span>.</p>
+<table>
+  <thead>
+    <tr>
+      <th style="width:22%">Pair &amp; Audio</th>
+      <th style="width:39%">Correct Member (Expected: Izhar Shafawi)</th>
+      <th style="width:39%">Incorrect Member (Target Test: Ikhfa Shafawi in Izhar Context)</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+            <tr>
+              <td>
+                <strong>pair_01_0_0</strong><br>
+                <small>word_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Mahmoud Khalil Al-Husari (moshaf 0.0)</small><br>
+                <small>Ayah: 23:60 | Next letter: <b>و</b></small><br>
+                <div dir="rtl" class="ar-ctx">وَّقُلُوبُهُمْ وَجِلَةٌ</div>
+                <small>Ref junction: <code dir="rtl">هُموَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/word_level/pair_01_0_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/word_level/pair_01_0_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 262.4 ms | <b>Warn:</b> 4</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُموَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0345 | <b>Mean P:</b> 0.92181</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ءَاات</span><span class="d-del">َ</span><span class="d-eq">ووَقُلُۥۥبُهُموَجِلَتُن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.795)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.998)</li><li><code>itbaq</code>: <b>monfateh</b> (0.996)</li><li><code>safeer</code>: <b>no_safeer</b> (0.996)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.971)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.982)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.991)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.998)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 262.4 ms | <b>Warn:</b> 4</div>
+                <div><b>Recognition:</b> <code>prolonged_nasal_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمموَ</code> | <b>Group:</b> <code>مم</code> (<code>partial</code>)</div>
+                <div><b>Phoneme CER:</b> 0.069 | <b>Mean P:</b> 0.92915</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ءَاات</span><span class="d-del">َ</span><span class="d-eq">ووَقُلُۥۥبُهُ</span><span class="d-ins">م</span><span class="d-eq">موَجِلَتُن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.508)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (0.570)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.789)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.919)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.977)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.715)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_02_0_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Mahmoud Khalil Al-Husari (moshaf 0.0)</small><br>
+                <small>Ayah: 24:12 | Next letter: <b>خ</b></small><br>
+                <div dir="rtl" class="ar-ctx">بِأَنفُسِهِمْ خَيْرًۭا</div>
+                <small>Ref junction: <code dir="rtl">هِمخَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_02_0_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_02_0_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 139.75 ms | <b>Warn:</b> 3</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِمخَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0189 | <b>Mean P:</b> 0.91863</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَلمُءمِنَااتُبِءَںںںفُسِهِمخَيرَوووَقَاالُۥۥهَااذَا</span><span class="d-del">ا</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (2.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (0.955)</li><li><code>safeer</code>: <b>no_safeer</b> (0.990)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.994)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.984)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.904)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.992)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 139.75 ms | <b>Warn:</b> 3</div>
+                <div><b>Recognition:</b> <code>concealed_nasal_ikhfa_haqiqi_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِںںںخَ</code> | <b>Group:</b> <code>ںںں</code> (<code>replaced_by_insert</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0755 | <b>Mean P:</b> 0.93036</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَلمُءمِنَااتُبِءَںںںفُسِهِ</span><span class="d-del">م</span><span class="d-ins">ںںں</span><span class="d-eq">خَيرَوووَقَاالُۥۥهَااذَا</span><span class="d-del">ا</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.770)</li><li><code>shidda_or_rakhawa</code>: <b>rikhw</b> (3.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>mofakham</b> (0.822)</li><li><code>itbaq</code>: <b>monfateh</b> (0.898)</li><li><code>safeer</code>: <b>no_safeer</b> (0.902)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.900)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.982)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.883)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.898)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.996)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_03_1_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge warn">ambiguous_divergence</span><br>
+                <small>Mohammed Sidiq Al-Minshawi (moshaf 1.0)</small><br>
+                <small>Ayah: 7:85 | Next letter: <b>و</b></small><br>
+                <div dir="rtl" class="ar-ctx">أَشْيَآءَهُمْ وَلَا</div>
+                <small>Ref junction: <code dir="rtl">هُموَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_03_1_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_03_1_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 107.98 ms | <b>Warn:</b> 11</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُموَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.1053 | <b>Mean P:</b> 0.92281</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ننن</span><span class="d-del">ن</span><span class="d-eq">َااسَءَشيَااااءَهُموَلَااتُفسِد</span><span class="d-del">ُۥۥ</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (2.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.934)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (2.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 107.98 ms | <b>Warn:</b> 11</div>
+                <div><b>Recognition:</b> <code>ambiguous_or_other</code> (Strict: <b>False</b> | Broad non-Izhar: <b>False</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُوووَ</code> | <b>Group:</b> <code>&lt;merged:وووَ&gt;</code> (<code>deleted_and_merged_next</code>)</div>
+                <div><b>Phoneme CER:</b> 0.1579 | <b>Mean P:</b> 0.93984</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ننن</span><span class="d-del">ن</span><span class="d-eq">َااسَءَشيَااااءَهُ</span><span class="d-del">م</span><span class="d-ins">وو</span><span class="d-eq">وَلَااتُفسِد</span><span class="d-del">ُۥۥ</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>rikhw</b> (0.996)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (0.891)</li><li><code>safeer</code>: <b>no_safeer</b> (0.994)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.957)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (2.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.986)</li><li><code>ghonna</code>: <b>not_maghnoon</b> (1.000)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_04_1_0</strong><br>
+                <small>ayah_level</small><br>
+                <span class="badge ok">explicit_ikhfa_discrimination</span><br>
+                <small>Mohammed Sidiq Al-Minshawi (moshaf 1.0)</small><br>
+                <small>Ayah: 23:61 | Next letter: <b>ل</b></small><br>
+                <div dir="rtl" class="ar-ctx">وَهُمْ لَهَا</div>
+                <small>Ref junction: <code dir="rtl">هُملَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/ayah_level/pair_04_1_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/ayah_level/pair_04_1_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 141.75 ms | <b>Warn:</b> 1</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُملَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0 | <b>Mean P:</b> 0.96738</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ءُلَااااءِكَيُسَاارِعُۥۥنَفِلخَيرَااتِوَهُملَهَااسَاابِقُۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (1.000)</li><li><code>itbaq</code>: <b>monfateh</b> (0.943)</li><li><code>safeer</code>: <b>no_safeer</b> (0.979)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (1.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.934)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.892)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.988)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 141.75 ms | <b>Warn:</b> 1</div>
+                <div><b>Recognition:</b> <code>ikhfa_explicit</code> (Strict: <b>True</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُ۾۾۾لَ</code> | <b>Group:</b> <code>۾۾۾</code> (<code>replaced_by_insert</code>)</div>
+                <div><b>Phoneme CER:</b> 0.05 | <b>Mean P:</b> 0.96604</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">ءُلَااااءِكَيُسَاارِعُۥۥنَفِلخَيرَااتِوَهُ</span><span class="d-del">م</span><span class="d-ins">۾۾۾</span><span class="d-eq">لَهَااسَاابِقُۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>rikhw</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (0.996)</li><li><code>safeer</code>: <b>no_safeer</b> (0.996)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.932)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.997)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.999)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.996)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_05_8_0</strong><br>
+                <small>word_level</small><br>
+                <span class="badge warn">ambiguous_divergence</span><br>
+                <small>Ali Al-Hudhaify (moshaf 8.0)</small><br>
+                <small>Ayah: 23:73 | Next letter: <b>إ</b></small><br>
+                <div dir="rtl" class="ar-ctx">لَتَدْعُوهُمْ إِلَىٰ</div>
+                <small>Ref junction: <code dir="rtl">هُمءِ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/word_level/pair_05_8_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/word_level/pair_05_8_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 50.56 ms | <b>Warn:</b> 4</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمءِ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0526 | <b>Mean P:</b> 0.8627</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-ins">َ</span><span class="d-eq">لَتَدڇعُۥۥهُمءِلَاا</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.871)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (0.891)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.562)</li><li><code>itbaq</code>: <b>monfateh</b> (0.906)</li><li><code>safeer</code>: <b>no_safeer</b> (0.824)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.838)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.900)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.887)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.938)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 50.56 ms | <b>Warn:</b> 4</div>
+                <div><b>Recognition:</b> <code>ambiguous_or_other</code> (Strict: <b>False</b> | Broad non-Izhar: <b>False</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُننِ</code> | <b>Group:</b> <code>ننِ</code> (<code>replaced_by_insert</code>)</div>
+                <div><b>Phoneme CER:</b> 0.2105 | <b>Mean P:</b> 0.82689</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-ins">َ</span><span class="d-eq">لَتَدڇعُۥۥهُ</span><span class="d-del">مء</span><span class="d-ins">نن</span><span class="d-eq">ِلَا</span><span class="d-del">ا</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.586)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (0.486)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.896)</li><li><code>itbaq</code>: <b>monfateh</b> (0.621)</li><li><code>safeer</code>: <b>no_safeer</b> (0.586)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.942)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.570)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_06_8_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Ali Al-Hudhaify (moshaf 8.0)</small><br>
+                <small>Ayah: 23:59 | Next letter: <b>ل</b></small><br>
+                <div dir="rtl" class="ar-ctx">بِرَبِّهِمْ لَا</div>
+                <small>Ref junction: <code dir="rtl">هِملَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_06_8_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_06_8_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 105.84 ms | <b>Warn:</b> 2</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِملَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0238 | <b>Mean P:</b> 0.95597</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَللَذِۦۦنَهُ۾۾۾بِرَببِهِملَاايُشرِكُۥۥۥ</span><span class="d-del">ۥ</span><span class="d-eq">ن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.781)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (1.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.994)</li><li><code>tikraar</code>: <b>not_mokarar</b> (1.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (1.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.799)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 105.84 ms | <b>Warn:</b> 2</div>
+                <div><b>Recognition:</b> <code>prolonged_nasal_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِمملَ</code> | <b>Group:</b> <code>مم</code> (<code>partial</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0476 | <b>Mean P:</b> 0.95787</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَللَذِۦۦنَهُ۾۾۾بِرَببِهِم</span><span class="d-ins">م</span><span class="d-eq">لَاايُشرِكُ</span><span class="d-del">ۥ</span><span class="d-eq">ۥۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.980)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (0.467)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.599)</li><li><code>itbaq</code>: <b>monfateh</b> (0.961)</li><li><code>safeer</code>: <b>no_safeer</b> (0.949)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.869)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (2.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.945)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.957)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_07_12_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Mohammed Ayoub (moshaf 12.0)</small><br>
+                <small>Ayah: 10:10 | Next letter: <b>ف</b></small><br>
+                <div dir="rtl" class="ar-ctx">دَعْوَىٰهُمْ فِيهَا</div>
+                <small>Ref junction: <code dir="rtl">هُمفِ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_07_12_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_07_12_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 113.43 ms | <b>Warn:</b> 13</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمفِ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0476 | <b>Mean P:</b> 0.96055</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">دَعوَااهُمفِۦۦهَااسُبڇحَاانَكَللَااهُممم</span><span class="d-del">مَ</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (2.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (1.000)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.973)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.992)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 113.43 ms | <b>Warn:</b> 13</div>
+                <div><b>Recognition:</b> <code>concealed_nasal_ikhfa_haqiqi_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُںںںفِ</code> | <b>Group:</b> <code>ںںں</code> (<code>replaced_by_insert</code>)</div>
+                <div><b>Phoneme CER:</b> 0.119 | <b>Mean P:</b> 0.94473</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">دَعوَااهُ</span><span class="d-del">م</span><span class="d-ins">ںںں</span><span class="d-eq">فِۦۦهَااسُبڇحَاانَكَللَااهُممم</span><span class="d-del">مَ</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (2.000)</li><li><code>shidda_or_rakhawa</code>: <b>rikhw</b> (3.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.996)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.915)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.983)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_08_12_0</strong><br>
+                <small>ayah_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Mohammed Ayoub (moshaf 12.0)</small><br>
+                <small>Ayah: 10:46 | Next letter: <b>أ</b></small><br>
+                <div dir="rtl" class="ar-ctx">نَعِدُهُمْ أَوْ</div>
+                <small>Ref junction: <code dir="rtl">هُمءَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/ayah_level/pair_08_12_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/ayah_level/pair_08_12_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 470.3 ms | <b>Warn:</b> 0</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمءَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0 | <b>Mean P:</b> 0.97495</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَءِممممَاانُرِيَننننَكَبَعضَللَذِۦۦنَعِدُهُمءَونَتَوَففَيَننننَكَفَءِلَينَاامَرجِعُهُمثُممممَللَااهُشَهِۦۦدُنعَلَاامَاايَفعَلُۥۥۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.854)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (1.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (1.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.999)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.861)</li><li><code>istitala</code>: <b>not_mostateel</b> (1.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 470.3 ms | <b>Warn:</b> 0</div>
+                <div><b>Recognition:</b> <code>prolonged_nasal_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمممءَ</code> | <b>Group:</b> <code>ممم</code> (<code>partial</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0152 | <b>Mean P:</b> 0.97454</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">وَءِممممَاانُرِيَننننَكَبَعضَللَذِۦۦنَعِدُهُم</span><span class="d-ins">مم</span><span class="d-eq">ءَونَتَوَففَيَننننَكَفَءِلَينَاامَرجِعُهُمثُممممَللَااهُشَهِۦۦدُنعَلَاامَاايَفعَلُۥۥۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.980)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (0.961)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (1.000)</li><li><code>itbaq</code>: <b>monfateh</b> (0.801)</li><li><code>safeer</code>: <b>no_safeer</b> (0.822)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.941)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.997)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.983)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.838)</li><li><code>ghonna</code>: <b>maghnoon</b> (0.980)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_09_19_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge shift">non_izhar_nasal_shift_discrimination</span><br>
+                <small>Mishary Rashid Al-Fasi (moshaf 19.0)</small><br>
+                <small>Ayah: 21:40 | Next letter: <b>ف</b></small><br>
+                <div dir="rtl" class="ar-ctx">فَتَبْهَتُهُمْ فَلَا</div>
+                <small>Ref junction: <code dir="rtl">هُمفَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_09_19_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_09_19_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 161.62 ms | <b>Warn:</b> 10</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُمفَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0678 | <b>Mean P:</b> 0.97085</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">بَلتَءتِۦۦهِ۾۾۾بَغتَتَںںںفَتَبڇهَتُهُمفَلَاايَستَطِۦۦعُ</span><span class="d-del">ۥۥنَ</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (2.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (2.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (2.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 161.62 ms | <b>Warn:</b> 10</div>
+                <div><b>Recognition:</b> <code>concealed_nasal_ikhfa_haqiqi_shift</code> (Strict: <b>False</b> | Broad non-Izhar: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هُںںںفَ</code> | <b>Group:</b> <code>ںںں</code> (<code>replaced_by_insert</code>)</div>
+                <div><b>Phoneme CER:</b> 0.1186 | <b>Mean P:</b> 0.95419</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">بَلتَءتِۦۦهِ۾۾۾بَغتَتَںںںفَتَبڇهَتُهُ</span><span class="d-del">م</span><span class="d-ins">ںںں</span><span class="d-eq">فَلَاايَستَطِۦۦعُ</span><span class="d-del">ۥۥنَ</span><span class="d-ins">م</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (0.799)</li><li><code>shidda_or_rakhawa</code>: <b>rikhw</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (0.956)</li><li><code>itbaq</code>: <b>monfateh</b> (0.879)</li><li><code>safeer</code>: <b>no_safeer</b> (0.934)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.998)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.982)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.992)</li><li><code>istitala</code>: <b>not_mostateel</b> (0.965)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+            </tr>
+            
+            <tr>
+              <td>
+                <strong>pair_10_19_0</strong><br>
+                <small>phrase_level</small><br>
+                <span class="badge warn">ambiguous_divergence</span><br>
+                <small>Mishary Rashid Al-Fasi (moshaf 19.0)</small><br>
+                <small>Ayah: 23:75 | Next letter: <b>ي</b></small><br>
+                <div dir="rtl" class="ar-ctx">طُغْيَـٰنِهِمْ يَعْمَهُونَ</div>
+                <small>Ref junction: <code dir="rtl">هِميَ</code></small><br>
+                <b>Correct Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_10_19_0_correct.wav"></audio><br>
+                <b>Incorrect Audio:</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_10_19_0_incorrect.wav"></audio>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 176.09 ms | <b>Warn:</b> 10</div>
+                <div><b>Recognition:</b> <code>izhar_consistent</code> (Strict match: <b>True</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِميَ</code> | <b>Group:</b> <code>م</code> (<code>exact</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0364 | <b>Mean P:</b> 0.94126</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">بِهِممممِںںںضُررِللَلَججُۥۥفِۦۦطُغيَاانِهِميَعمَهُۥۥ</span><span class="d-del">ۥۥ</span><span class="d-eq">ن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>jahr</b> (1.000)</li><li><code>shidda_or_rakhawa</code>: <b>between</b> (1.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (1.000)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (1.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (0.891)</li><li><code>tikraar</code>: <b>not_mokarar</b> (0.897)</li><li><code>tafashie</code>: <b>not_motafashie</b> (0.997)</li><li><code>istitala</code>: <b>not_mostateel</b> (1.000)</li><li><code>ghonna</code>: <b>maghnoon</b> (1.000)</li></ul>
+              </td>
+              <td>
+                <div><b>Status:</b> success | <b>Time:</b> 176.09 ms | <b>Warn:</b> 10</div>
+                <div><b>Recognition:</b> <code>ambiguous_or_other</code> (Strict: <b>False</b> | Broad non-Izhar: <b>False</b>)</div>
+                <div><b>Target Junction:</b> <code dir="rtl">هِممي</code> | <b>Group:</b> <code>مم</code> (<code>partial</code>)</div>
+                <div><b>Phoneme CER:</b> 0.0727 | <b>Mean P:</b> 0.9129</div>
+                <b>Phoneme Diff vs Reference:</b>
+                <div dir="rtl" class="diffbox"><span class="d-eq">بِهِممممِںںںضُررِللَلَججُۥۥفِۦۦطُغيَاانِهِم</span><span class="d-ins">م</span><span class="d-eq">ي</span><span class="d-del">َ</span><span class="d-eq">عمَهُ</span><span class="d-del">ۥۥ</span><span class="d-eq">ۥۥن</span></div>
+                <b>Predicted Target Sifat (all 10):</b>
+                <ul class='sifa-list'><li><code>hams_or_jahr</code>: <b>[PAD]</b> (0.000)</li><li><code>shidda_or_rakhawa</code>: <b>[PAD]</b> (0.000)</li><li><code>tafkheem_or_taqeeq</code>: <b>moraqaq</b> (2.000)</li><li><code>itbaq</code>: <b>monfateh</b> (1.000)</li><li><code>safeer</code>: <b>no_safeer</b> (2.000)</li><li><code>qalqla</code>: <b>not_moqalqal</b> (2.000)</li><li><code>tikraar</code>: <b>not_mokarar</b> (2.000)</li><li><code>tafashie</code>: <b>not_motafashie</b> (2.000)</li><li><code>istitala</code>: <b>not_mostateel</b> (2.000)</li><li><code>ghonna</code>: <b>[PAD]</b> (0.000)</li></ul>
+              </td>
+            </tr>
+            
+  </tbody>
+</table>
+</body>
+</html>

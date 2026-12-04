@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Muaalem Stage 3 Matched-Pair Listening Review (10 Pairs / 20 Samples)</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; margin: 20px; background: #fafafa; color: #222; }
+  table { border-collapse: collapse; width: 100%; background: #fff; font-size: 13px; }
+  th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left; }
+  th { background: #1e293b; color: #fff; position: sticky; top: 0; }
+  .badge { display: inline-block; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-bottom: 4px; }
+  .ok { background: #dcfce7; color: #166534; }
+  .warn { background: #fef3c7; color: #92400e; }
+  audio { width: 245px; height: 28px; margin: 2px 0; }
+</style>
+</head>
+<body>
+<h1>Muaalem Synthetic Tajweed Dataset — Stage 3 Matched-Pair Listening Review</h1>
+<p>Every row is one strictly matched minimal pair (same reciter, moshaf, source Ayah, crop, and triple-way bitwise-identical prefix/suffix vs Original outside the 20 ms centered Meem crossfades).<br>
+<b>A/B/C Compare WAV order:</b> <code>[Original Unedited] &rarr; 0.5s &rarr; [Correct Cross-Ayah Izhar] &rarr; 0.5s &rarr; [Incorrect Cross-Ayah Ikhfa]</code>.</p>
+<table>
+  <thead>
+    <tr>
+      <th>Pair ID &amp; Exactness</th>
+      <th>Reciter</th>
+      <th>Target Context</th>
+      <th>Correct Member (Cross-Ayah Izhar)</th>
+      <th>Incorrect Member (Cross-Ayah Ikhfa)</th>
+      <th>Listening Players</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+            <tr>
+              <td><strong>pair_01_0_0</strong><br><small>word_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 40553+20915 smp</small></td>
+              <td>Mahmoud Khalil Al-Husari<br><small>moshaf 0.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">وَّقُلُوبُهُمْ وَجِلَةٌ<br>
+                  <small>Target: 23:60 | prev2=<code>هُ</code> | next=و</small><br>
+                  <small>Tgt Izhar: 163.88 ms (6.541 ph/s) | Orig cent=395.3 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:104 (next=ف)<br>
+                  Dur: 191.25 ms | &Delta;F0: 0.413 st | &Delta;rate: -0.466 ph/s<br>
+                  Phase corr: 0.5637/0.6025 | Gain: 0.9891<br>
+                  Jump: 0.303 | FluxP95: 0.873 | FluxOrig: 1.434<br>
+                  Cent: 395.3 &rarr; 377.9 Hz<br>
+                  Muaalem: <code>هُموَ</code> &rarr; <code>هُموَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 5:32 (Baa margin: 136.0 ms)<br>
+                  Dur: 435.19 ms (2.656&times;) | &Delta;F0: -0.516 st | &Delta;rate: 0.31 ph/s<br>
+                  Phase corr: 0.848/0.7767 | Gain: 1.0156<br>
+                  Jump: 0.379 | FluxP95: 0.667 | FluxOrig: 1.064<br>
+                  Cent: 395.3 &rarr; 326.1 Hz<br>
+                  Muaalem: <code>هُموَ</code> &rarr; <code>هُمموَ</code> (p_م=0.9818, p_۾=0.0175, p_ب=0.0026)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_01_0_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_01_0_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/word_level/pair_01_0_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/word_level/pair_01_0_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_01_0_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_01_0_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_02_0_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 64242+63444 smp</small></td>
+              <td>Mahmoud Khalil Al-Husari<br><small>moshaf 0.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">بِأَنفُسِهِمْ خَيْرًۭا<br>
+                  <small>Target: 24:12 | prev2=<code>هِ</code> | next=خ</small><br>
+                  <small>Tgt Izhar: 179.5 ms (6.044 ph/s) | Orig cent=322.6 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:59 (next=ل)<br>
+                  Dur: 171.69 ms | &Delta;F0: -0.665 st | &Delta;rate: -0.39 ph/s<br>
+                  Phase corr: 0.6005/0.4713 | Gain: 1.131<br>
+                  Jump: 0.181 | FluxP95: 0.939 | FluxOrig: 1.109<br>
+                  Cent: 322.6 &rarr; 338.2 Hz<br>
+                  Muaalem: <code>هِمخَ</code> &rarr; <code>هِمخَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:64 (Baa margin: 318.2 ms)<br>
+                  Dur: 579.25 ms (3.227&times;) | &Delta;F0: 0.963 st | &Delta;rate: 0.117 ph/s<br>
+                  Phase corr: 0.6616/0.6114 | Gain: 0.9151<br>
+                  Jump: 0.364 | FluxP95: 0.896 | FluxOrig: 1.42<br>
+                  Cent: 322.6 &rarr; 483.6 Hz<br>
+                  Muaalem: <code>هِمخَ</code> &rarr; <code>هِںںںخَ</code> (p_م=0.2413, p_۾=0.0204, p_ب=0.0019)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_02_0_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_02_0_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_02_0_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_02_0_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_02_0_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_02_0_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_03_1_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 62756+29863 smp</small></td>
+              <td>Mohammed Sidiq Al-Minshawi<br><small>moshaf 1.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">أَشْيَآءَهُمْ وَلَا<br>
+                  <small>Target: 7:85 | prev2=<code>هُ</code> | next=و</small><br>
+                  <small>Tgt Izhar: 169.94 ms (6.936 ph/s) | Orig cent=319.4 Hz</small></td>
+              <td><span class="badge warn">manual_review_borderline_acoustics</span><br>
+                  Donor: 7:130 (next=ي)<br>
+                  Dur: 170.31 ms | &Delta;F0: 0.126 st | &Delta;rate: -0.226 ph/s<br>
+                  Phase corr: 0.6814/0.6854 | Gain: 1.116<br>
+                  Jump: 0.258 | FluxP95: 0.768 | FluxOrig: 3.071<br>
+                  Cent: 319.4 &rarr; 248.0 Hz<br>
+                  Muaalem: <code>هُموَ</code> &rarr; <code>هُموَ</code> (p_م=0.9999)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 7:101 (Baa margin: 367.53 ms)<br>
+                  Dur: 504.88 ms (2.971&times;) | &Delta;F0: 0.091 st | &Delta;rate: -0.262 ph/s<br>
+                  Phase corr: 0.8715/0.8501 | Gain: 0.9984<br>
+                  Jump: 0.327 | FluxP95: 0.441 | FluxOrig: 1.906<br>
+                  Cent: 319.4 &rarr; 463.4 Hz<br>
+                  Muaalem: <code>هُموَ</code> &rarr; <code>هُوووَ</code> (p_م=0.0016, p_۾=0.0001, p_ب=0.0002)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_03_1_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_03_1_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_03_1_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_03_1_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_03_1_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_03_1_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_04_1_0</strong><br><small>ayah_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 95284+40556 smp</small></td>
+              <td>Mohammed Sidiq Al-Minshawi<br><small>moshaf 1.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">وَهُمْ لَهَا<br>
+                  <small>Target: 23:61 | prev2=<code>هُ</code> | next=ل</small><br>
+                  <small>Tgt Izhar: 210.0 ms (6.881 ph/s) | Orig cent=300.6 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:56 (next=ف)<br>
+                  Dur: 190.62 ms | &Delta;F0: 0.176 st | &Delta;rate: -0.778 ph/s<br>
+                  Phase corr: 0.7146/0.8977 | Gain: 1.0692<br>
+                  Jump: 0.208 | FluxP95: 0.575 | FluxOrig: 1.113<br>
+                  Cent: 300.6 &rarr; 298.4 Hz<br>
+                  Muaalem: <code>هُملَ</code> &rarr; <code>هُملَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:55 (Baa margin: 293.35 ms)<br>
+                  Dur: 508.0 ms (2.419&times;) | &Delta;F0: 0.028 st | &Delta;rate: -0.256 ph/s<br>
+                  Phase corr: 0.9584/0.9046 | Gain: 1.1141<br>
+                  Jump: 0.258 | FluxP95: 0.374 | FluxOrig: 1.062<br>
+                  Cent: 300.6 &rarr; 346.4 Hz<br>
+                  Muaalem: <code>هُملَ</code> &rarr; <code>هُ۾۾۾لَ</code> (p_م=0.034, p_۾=0.9985, p_ب=0.0014)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_04_1_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_04_1_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/ayah_level/pair_04_1_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/ayah_level/pair_04_1_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_04_1_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_04_1_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_05_8_0</strong><br><small>word_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 18180+9887 smp</small></td>
+              <td>Ali Al-Hudhaify<br><small>moshaf 8.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">لَتَدْعُوهُمْ إِلَىٰ<br>
+                  <small>Target: 23:73 | prev2=<code>هُ</code> | next=إ</small><br>
+                  <small>Tgt Izhar: 164.88 ms (5.972 ph/s) | Orig cent=323.4 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:64 (next=ي)<br>
+                  Dur: 165.12 ms | &Delta;F0: 0.282 st | &Delta;rate: -0.38 ph/s<br>
+                  Phase corr: 0.5911/0.6939 | Gain: 1.1094<br>
+                  Jump: 0.302 | FluxP95: 0.993 | FluxOrig: 1.547<br>
+                  Cent: 323.4 &rarr; 391.7 Hz<br>
+                  Muaalem: <code>هُمِ</code> &rarr; <code>هُمءِ</code> (p_م=0.8895)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:55 (Baa margin: 136.54 ms)<br>
+                  Dur: 586.56 ms (3.557&times;) | &Delta;F0: 0.088 st | &Delta;rate: 0.097 ph/s<br>
+                  Phase corr: 0.907/0.7086 | Gain: 0.7573<br>
+                  Jump: 0.415 | FluxP95: 1.075 | FluxOrig: 1.086<br>
+                  Cent: 323.4 &rarr; 369.0 Hz<br>
+                  Muaalem: <code>هُمِ</code> &rarr; <code>هُننِ</code> (p_م=0.1691, p_۾=0.006, p_ب=0.0013)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_05_8_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_05_8_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/word_level/pair_05_8_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/word_level/pair_05_8_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_05_8_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_05_8_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_06_8_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 51420+39562 smp</small></td>
+              <td>Ali Al-Hudhaify<br><small>moshaf 8.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">بِرَبِّهِمْ لَا<br>
+                  <small>Target: 23:59 | prev2=<code>هِ</code> | next=ل</small><br>
+                  <small>Tgt Izhar: 169.31 ms (5.753 ph/s) | Orig cent=312.5 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:58 (next=ي)<br>
+                  Dur: 174.25 ms | &Delta;F0: -0.359 st | &Delta;rate: 0.323 ph/s<br>
+                  Phase corr: 0.9296/0.9436 | Gain: 0.9762<br>
+                  Jump: 0.651 | FluxP95: 0.609 | FluxOrig: 1.854<br>
+                  Cent: 312.5 &rarr; 301.7 Hz<br>
+                  Muaalem: <code>هِملَ</code> &rarr; <code>هِملَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:64 (Baa margin: 584.1 ms)<br>
+                  Dur: 380.56 ms (2.248&times;) | &Delta;F0: 0.06 st | &Delta;rate: -0.161 ph/s<br>
+                  Phase corr: 0.9198/0.6993 | Gain: 0.7688<br>
+                  Jump: 0.916 | FluxP95: 0.482 | FluxOrig: 1.976<br>
+                  Cent: 312.5 &rarr; 485.9 Hz<br>
+                  Muaalem: <code>هِملَ</code> &rarr; <code>هِمملَ</code> (p_م=0.7619, p_۾=0.1754, p_ب=0.004)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_06_8_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_06_8_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_06_8_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_06_8_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_06_8_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_06_8_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_07_12_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 16234+58930 smp</small></td>
+              <td>Mohammed Ayoub<br><small>moshaf 12.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">دَعْوَىٰهُمْ فِيهَا<br>
+                  <small>Target: 10:10 | prev2=<code>هُ</code> | next=ف</small><br>
+                  <small>Tgt Izhar: 100.44 ms (6.568 ph/s) | Orig cent=392.8 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 10:46 (next=أ)<br>
+                  Dur: 106.0 ms | &Delta;F0: -0.064 st | &Delta;rate: 0.094 ph/s<br>
+                  Phase corr: 0.8984/0.908 | Gain: 0.9386<br>
+                  Jump: 0.573 | FluxP95: 0.893 | FluxOrig: 0.965<br>
+                  Cent: 392.8 &rarr; 330.8 Hz<br>
+                  Muaalem: <code>هُمفِ</code> &rarr; <code>هُمفِ</code> (p_م=0.9997)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 10:47 (Baa margin: 421.79 ms)<br>
+                  Dur: 533.31 ms (5.31&times;) | &Delta;F0: -0.043 st | &Delta;rate: -0.657 ph/s<br>
+                  Phase corr: 0.6903/0.81 | Gain: 0.9796<br>
+                  Jump: 1.043 | FluxP95: 1.13 | FluxOrig: 1.197<br>
+                  Cent: 392.8 &rarr; 548.7 Hz<br>
+                  Muaalem: <code>هُمفِ</code> &rarr; <code>هُںںںفِ</code> (p_م=0.0035, p_۾=0.0047, p_ب=0.0003)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_07_12_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_07_12_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_07_12_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_07_12_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_07_12_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_07_12_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_08_12_0</strong><br><small>ayah_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 102875+212149 smp</small></td>
+              <td>Mohammed Ayoub<br><small>moshaf 12.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">نَعِدُهُمْ أَوْ<br>
+                  <small>Target: 10:46 | prev2=<code>هُ</code> | next=أ</small><br>
+                  <small>Tgt Izhar: 106.0 ms (6.662 ph/s) | Orig cent=337.8 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 10:10 (next=ف)<br>
+                  Dur: 100.44 ms | &Delta;F0: 0.064 st | &Delta;rate: -0.094 ph/s<br>
+                  Phase corr: 0.8024/0.8035 | Gain: 1.066<br>
+                  Jump: 0.889 | FluxP95: 1.418 | FluxOrig: 1.563<br>
+                  Cent: 337.8 &rarr; 399.3 Hz<br>
+                  Muaalem: <code>هُمءَ</code> &rarr; <code>هُمءَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 10:54 (Baa margin: 511.75 ms)<br>
+                  Dur: 525.44 ms (4.957&times;) | &Delta;F0: -0.018 st | &Delta;rate: -0.487 ph/s<br>
+                  Phase corr: 0.7156/0.5782 | Gain: 0.9865<br>
+                  Jump: 0.986 | FluxP95: 1.284 | FluxOrig: 2.415<br>
+                  Cent: 337.8 &rarr; 515.9 Hz<br>
+                  Muaalem: <code>هُمءَ</code> &rarr; <code>هُمممءَ</code> (p_م=0.9988, p_۾=0.0025, p_ب=0.0008)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_08_12_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_08_12_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/ayah_level/pair_08_12_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/ayah_level/pair_08_12_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_08_12_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_08_12_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_09_19_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 82009+38045 smp</small></td>
+              <td>Mishary Rashid Al-Fasi<br><small>moshaf 19.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">فَتَبْهَتُهُمْ فَلَا<br>
+                  <small>Target: 21:40 | prev2=<code>هُ</code> | next=ف</small><br>
+                  <small>Tgt Izhar: 174.06 ms (6.411 ph/s) | Orig cent=277.9 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:77 (next=ف)<br>
+                  Dur: 185.44 ms | &Delta;F0: -0.088 st | &Delta;rate: -0.226 ph/s<br>
+                  Phase corr: 0.6671/0.9276 | Gain: 1.0318<br>
+                  Jump: 0.595 | FluxP95: 1.1 | FluxOrig: 1.231<br>
+                  Cent: 277.9 &rarr; 274.8 Hz<br>
+                  Muaalem: <code>هُمفَ</code> &rarr; <code>هُمفَ</code> (p_م=1.0)</td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 23:90 (Baa margin: 144.75 ms)<br>
+                  Dur: 546.31 ms (3.139&times;) | &Delta;F0: 0.058 st | &Delta;rate: -0.293 ph/s<br>
+                  Phase corr: 0.8668/0.5139 | Gain: 1.3915<br>
+                  Jump: 0.739 | FluxP95: 1.035 | FluxOrig: 1.147<br>
+                  Cent: 277.9 &rarr; 446.1 Hz<br>
+                  Muaalem: <code>هُمفَ</code> &rarr; <code>هُںںںفَ</code> (p_م=0.0001, p_۾=0.0003, p_ب=0.0)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_09_19_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_09_19_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_09_19_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_09_19_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_09_19_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_09_19_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+            <tr>
+              <td><strong>pair_10_19_0</strong><br><small>phrase_level</small><br>
+                  <small>C&harr;I Pref/Suff diff: <code>0/0</code></small><br>
+                  <small>vs Orig diff: <code>0/0</code></small><br>
+                  <small>Exact: 96017+43275 smp</small></td>
+              <td>Mishary Rashid Al-Fasi<br><small>moshaf 19.0</small></td>
+              <td dir="rtl" style="font-size:1.1em">طُغْيَـٰنِهِمْ يَعْمَهُونَ<br>
+                  <small>Target: 23:75 | prev2=<code>هِ</code> | next=ي</small><br>
+                  <small>Tgt Izhar: 170.12 ms (6.695 ph/s) | Orig cent=304.7 Hz</small></td>
+              <td><span class="badge ok">screen_pass_pending_human_listen</span><br>
+                  Donor: 21:43 (next=و)<br>
+                  Dur: 140.31 ms | &Delta;F0: 0.159 st | &Delta;rate: -0.364 ph/s<br>
+                  Phase corr: 0.8694/0.6424 | Gain: 1.0373<br>
+                  Jump: 0.743 | FluxP95: 1.098 | FluxOrig: 2.504<br>
+                  Cent: 304.7 &rarr; 278.4 Hz<br>
+                  Muaalem: <code>هِميَ</code> &rarr; <code>هِميَ</code> (p_م=0.9997)</td>
+              <td><span class="badge warn">manual_review_borderline_acoustics</span><br>
+                  Donor: 20:133 (Baa margin: 190.81 ms)<br>
+                  Dur: 522.25 ms (3.07&times;) | &Delta;F0: 0.207 st | &Delta;rate: 0.496 ph/s<br>
+                  Phase corr: 0.8307/0.4088 | Gain: 0.8849<br>
+                  Jump: 0.999 | FluxP95: 1.342 | FluxOrig: 3.022<br>
+                  Cent: 304.7 &rarr; 533.3 Hz<br>
+                  Muaalem: <code>هِميَ</code> &rarr; <code>هِممي</code> (p_م=0.6903, p_۾=0.0125, p_ب=0.0042)</td>
+              <td><b>A/B/C Compare (Orig &rarr; Correct &rarr; Incorrect):</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_10_19_0_compare.wav"></audio><br>
+                  <b>Original Crop:</b><br><audio controls preload="none" src="../manual_review/prototype_comparisons/pair_10_19_0_orig_crop.wav"></audio><br>
+                  <b>Correct (Cross-Ayah Izhar):</b><br><audio controls preload="none" src="../synthetic_dataset/correct/phrase_level/pair_10_19_0_correct.wav"></audio><br>
+                  <b>Incorrect (Cross-Ayah Ikhfa):</b><br><audio controls preload="none" src="../synthetic_dataset/incorrect/phrase_level/pair_10_19_0_incorrect.wav"></audio><br>
+                  <b>Izhar / Ikhfa Donors:</b><br><audio controls preload="none" src="../extracted_segments/izhar/pair_10_19_0_correct_donor_izhar.wav"></audio><br><audio controls preload="none" src="../extracted_segments/ikhfa/pair_10_19_0_incorrect_donor_ikhfa.wav"></audio></td>
+            </tr>
+            
+  </tbody>
+</table>
+</body>
+</html>

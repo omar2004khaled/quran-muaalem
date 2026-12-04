@@ -1,0 +1,92 @@
+{
+  "scanned_shards": 185,
+  "audio_row_groups_fetched": 0,
+  "total_transfer_mb": 0.0,
+  "counts": {
+    "train": 2800,
+    "val": 150,
+    "test": 500
+  },
+  "buckets": {
+    "train": {
+      "canonical_ikhfa_shafawi": 700,
+      "idgham_and_iqlab": 350,
+      "izhar_clean": 840,
+      "noon_ikhfa_haqiqi": 350,
+      "general_non_meem_quran": 560
+    },
+    "val": {
+      "canonical_ikhfa_shafawi": 30,
+      "idgham_and_iqlab": 20,
+      "izhar_clean": 45,
+      "noon_ikhfa_haqiqi": 25,
+      "general_non_meem_quran": 30
+    },
+    "test": {
+      "canonical_ikhfa_shafawi": 100,
+      "idgham_and_iqlab": 75,
+      "izhar_clean": 150,
+      "noon_ikhfa_haqiqi": 75,
+      "general_non_meem_quran": 100
+    }
+  },
+  "subtypes": {
+    "train": {
+      "canonical_ikhfa_shafawi": 700,
+      "iqlab": 146,
+      "idgham": 204,
+      "izhar_fatha": 840,
+      "noon_ikhfa_haqiqi": 350,
+      "general_quran": 560
+    },
+    "val": {
+      "canonical_ikhfa_shafawi": 30,
+      "iqlab": 10,
+      "idgham": 10,
+      "izhar_fatha": 16,
+      "izhar_kasra": 14,
+      "izhar_labial_next": 12,
+      "izhar_other": 3,
+      "noon_ikhfa_haqiqi": 25,
+      "general_quran": 30
+    },
+    "test": {
+      "canonical_ikhfa_shafawi": 100,
+      "iqlab": 53,
+      "idgham": 22,
+      "izhar_fatha": 93,
+      "izhar_kasra": 57,
+      "noon_ikhfa_haqiqi": 75,
+      "general_quran": 100
+    }
+  },
+  "reciters": {
+    "train": [
+      "0",
+      "1",
+      "11",
+      "12",
+      "13",
+      "19",
+      "2",
+      "22",
+      "25",
+      "27",
+      "28",
+      "29",
+      "3",
+      "30",
+      "5",
+      "9"
+    ],
+    "val": [
+      "24",
+      "4"
+    ],
+    "test": [
+      "7",
+      "8"
+    ]
+  },
+  "leakage_assertions_passed": true
+}

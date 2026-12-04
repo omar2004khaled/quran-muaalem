@@ -1,0 +1,238 @@
+{
+  "total_stage4_samples": 4000,
+  "total_stage4_pairs": 2000,
+  "resolved_locally_quran_phonetizer": 3962,
+  "resolved_authoritative_parquet_sifat": 38,
+  "parquet_metadata_bytes_transferred": 2699524,
+  "chunk_parity_ok_count": 4000,
+  "ctc_length_ok_count": 4000,
+  "ctc_min_headroom_frames": 16,
+  "eligible_pairs_count": 1364,
+  "eligible_samples_count": 2728,
+  "excluded_pairs_phase1_count": 636,
+  "excluded_samples_phase1_count": 1272,
+  "incorrect_cohort_investigation": {
+    "shifted_pass": {
+      "count": 1455,
+      "donor_meem_dur_ms_median": 523.69,
+      "nasal_ratio_median": 0.9095,
+      "donor_orig_p_ikhfa_max_median": 0.9998,
+      "proc_p_meem_max_median": 0.2118,
+      "proc_p_ikhfa_max_median": 0.0111,
+      "proc_shidda_rikhw_median": 0.0391,
+      "proc_shidda_between_median": 0.0093,
+      "top_next_letters": [
+        [
+          "ف",
+          281
+        ],
+        [
+          "و",
+          262
+        ],
+        [
+          "ل",
+          118
+        ],
+        [
+          "ي",
+          103
+        ],
+        [
+          "أ",
+          96
+        ],
+        [
+          "ت",
+          94
+        ]
+      ],
+      "sample_types": {
+        "phrase_level": 867,
+        "word_level": 267,
+        "ayah_level": 321
+      }
+    },
+    "shifted_borderline": {
+      "count": 325,
+      "donor_meem_dur_ms_median": 517.62,
+      "nasal_ratio_median": 0.8932,
+      "donor_orig_p_ikhfa_max_median": 0.9999,
+      "proc_p_meem_max_median": 0.2964,
+      "proc_p_ikhfa_max_median": 0.0147,
+      "proc_shidda_rikhw_median": 0.0358,
+      "proc_shidda_between_median": 0.0126,
+      "top_next_letters": [
+        [
+          "و",
+          59
+        ],
+        [
+          "ف",
+          54
+        ],
+        [
+          "ي",
+          51
+        ],
+        [
+          "ل",
+          27
+        ],
+        [
+          "ع",
+          23
+        ],
+        [
+          "ت",
+          15
+        ]
+      ],
+      "sample_types": {
+        "phrase_level": 208,
+        "word_level": 60,
+        "ayah_level": 57
+      }
+    },
+    "unshifted_explicit_172": {
+      "count": 172,
+      "donor_meem_dur_ms_median": 454.78,
+      "nasal_ratio_median": 0.9005,
+      "donor_orig_p_ikhfa_max_median": 0.9998,
+      "proc_p_meem_max_median": 0.9443,
+      "proc_p_ikhfa_max_median": 0.0089,
+      "proc_shidda_rikhw_median": 0.0092,
+      "proc_shidda_between_median": 0.0716,
+      "top_next_letters": [
+        [
+          "و",
+          28
+        ],
+        [
+          "ف",
+          27
+        ],
+        [
+          "ل",
+          20
+        ],
+        [
+          "ع",
+          16
+        ],
+        [
+          "أ",
+          16
+        ],
+        [
+          "إ",
+          12
+        ]
+      ],
+      "sample_types": {
+        "phrase_level": 96,
+        "ayah_level": 19,
+        "word_level": 57
+      }
+    },
+    "unshifted_masked_in_borderline_48": {
+      "count": 48,
+      "donor_meem_dur_ms_median": 420.09,
+      "nasal_ratio_median": 0.9005,
+      "donor_orig_p_ikhfa_max_median": 0.9998,
+      "proc_p_meem_max_median": 0.9223,
+      "proc_p_ikhfa_max_median": 0.0105,
+      "proc_shidda_rikhw_median": 0.0138,
+      "proc_shidda_between_median": 0.0738,
+      "top_next_letters": [
+        [
+          "ف",
+          9
+        ],
+        [
+          "ل",
+          9
+        ],
+        [
+          "و",
+          8
+        ],
+        [
+          "ع",
+          4
+        ],
+        [
+          "أ",
+          3
+        ],
+        [
+          "إ",
+          3
+        ]
+      ],
+      "sample_types": {
+        "word_level": 16,
+        "phrase_level": 29,
+        "ayah_level": 3
+      }
+    },
+    "unshifted_all_220": {
+      "count": 220,
+      "donor_meem_dur_ms_median": 439.94,
+      "nasal_ratio_median": 0.9005,
+      "donor_orig_p_ikhfa_max_median": 0.9998,
+      "proc_p_meem_max_median": 0.9414,
+      "proc_p_ikhfa_max_median": 0.0095,
+      "proc_shidda_rikhw_median": 0.0105,
+      "proc_shidda_between_median": 0.0718,
+      "top_next_letters": [
+        [
+          "ف",
+          36
+        ],
+        [
+          "و",
+          36
+        ],
+        [
+          "ل",
+          29
+        ],
+        [
+          "ع",
+          20
+        ],
+        [
+          "أ",
+          19
+        ],
+        [
+          "إ",
+          15
+        ]
+      ],
+      "sample_types": {
+        "phrase_level": 125,
+        "ayah_level": 22,
+        "word_level": 73
+      }
+    }
+  },
+  "top_phase1_exclusion_reasons": {
+    "incorrect_status:manual_review_borderline_acoustics": 247,
+    "incorrect_status:manual_review_muaalem_still_heard_izhar;incorrect_unshifted_baseline_still_heard_izhar": 163,
+    "correct_status:manual_review_borderline_acoustics": 84,
+    "correct_status:manual_review_borderline_acoustics;incorrect_status:manual_review_borderline_acoustics": 78,
+    "incorrect_status:manual_review_borderline_acoustics;incorrect_unshifted_baseline_still_heard_izhar": 40,
+    "correct_status:manual_review_borderline_acoustics;incorrect_status:manual_review_muaalem_still_heard_izhar;incorrect_unshifted_baseline_still_heard_izhar": 8,
+    "correct_status:manual_review_borderline_acoustics;incorrect_status:manual_review_borderline_acoustics;incorrect_unshifted_baseline_still_heard_izhar": 5,
+    "correct_low_p_meem_max:0.552<0.85;incorrect_status:manual_review_borderline_acoustics;incorrect_unshifted_baseline_still_heard_izhar": 1,
+    "correct_low_p_meem_max:0.615<0.85": 1,
+    "correct_low_p_meem_max:0.729<0.85": 1,
+    "correct_low_p_meem_max:0.686<0.85": 1,
+    "correct_low_p_meem_max:0.831<0.85;incorrect_status:manual_review_muaalem_still_heard_izhar;incorrect_unshifted_baseline_still_heard_izhar": 1,
+    "correct_low_p_meem_max:0.678<0.85;incorrect_status:manual_review_borderline_acoustics;incorrect_unshifted_baseline_still_heard_izhar": 1,
+    "correct_low_p_meem_max:0.836<0.85": 1,
+    "correct_low_p_meem_max:0.576<0.85": 1
+  }
+}
