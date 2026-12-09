@@ -190,12 +190,16 @@ class Muaalem:
         )
 
         outs = []
+        frame_argmax = torch.argmax(probs["phonemes"], dim=-1)
         # looping over the batch
         for idx in range(len(level_to_units["phonemes"])):
+            dur_sec = float(len(waves[idx])) / float(sampling_rate)
             outs.append(
                 MuaalemOutput(
                     phonemes=level_to_units["phonemes"][idx],
                     sifat=sifat_batch[idx],
+                    phonemes_frame_ids=frame_argmax[idx].tolist(),
+                    audio_duration_sec=dur_sec,
                 )
             )
         return outs

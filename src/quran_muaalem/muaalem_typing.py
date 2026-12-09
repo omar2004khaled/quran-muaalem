@@ -76,3 +76,5 @@ class MuaalemOutput:
 
     phonemes: Unit
     sifat: list[Sifa]
+    phonemes_frame_ids: list[int] | None = None
+    audio_duration_sec: float | None = None
