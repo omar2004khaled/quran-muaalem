@@ -305,6 +305,11 @@ def analyze_ghunnah_durations(
         if ctc_extended and acoustic_extended:
             status = "extended"
             detection_source = "ctc+acoustic"
+            # If CTC partially detected the extension (e.g. +2) on a very long real hold
+            # (e.g. 3–5s), keep the larger proportional delta from the voiced duration span.
+            if estimated_harakat is not None:
+                acoustic_delta = max(2, min(14, round(estimated_harakat - 2.0)))
+                delta = max(delta, acoustic_delta)
         elif ctc_extended:
             status = "extended"
             detection_source = "ctc"
@@ -368,10 +373,16 @@ def apply_acoustic_ghunnah_to_phonemes(
     """
     to_expand: dict[int, tuple[str, int]] = {}
     for f in findings:
-        if f.get("status") != "extended" or f.get("detection_source") != "acoustic":
+        if f.get("status") != "extended" or f.get("detection_source") not in (
+            "acoustic",
+            "ctc+acoustic",
+        ):
             continue
         c_idx = f.get("pred_chunk_idx")
-        extra = int(f.get("delta", 0))
+        ctc_delta = max(
+            0, int(f.get("predicted_count", 0)) - int(f.get("expected_count", 0))
+        )
+        extra = int(f.get("delta", 0)) - ctc_delta
         if c_idx is not None and extra > 0:
             to_expand[int(c_idx)] = (f["symbol"], extra)
 

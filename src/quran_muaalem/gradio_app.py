@@ -24,10 +24,15 @@ import gradio as gr
 
 from quran_muaalem.inference import Muaalem
 from quran_muaalem.muaalem_typing import MuaalemOutput
-from quran_muaalem.noise_reduction import noise_reduction_enabled_from_env
+from quran_muaalem.noise_reduction import (
+    noise_reduction_enabled_from_env,
+    preprocess_waveform,
+)
 from quran_muaalem.explain_gradio import (
     analyze_ghunnah_durations,
+    apply_acoustic_ghunnah_to_phonemes,
     explain_for_gradio,
+    extract_acoustic_ghunnah_spans,
     render_side_by_side_ghunnah_html,
     render_simple_ghunnah_message_html,
 )
@@ -309,6 +314,10 @@ def _analyze_audio_for_uthmani(
         uthmani_ref.strip(), current_moshaf, remove_spaces=True
     )
     wave, _ = load(audio_path, sr=sampling_rate, mono=True)
+    eval_wave = preprocess_waveform(
+        wave, enabled=enable_noise_reduction, sample_rate=sampling_rate
+    )
+    ph_id_to_tok = muaalem.multi_level_tokenizer.id_to_vocab["phonemes"]
 
     if model_choice == "both" and has_lora_adapter:
         base_out = _run_muaalem_variant(
@@ -317,12 +326,23 @@ def _analyze_audio_for_uthmani(
         lora_out = _run_muaalem_variant(
             wave, phonetizer_out, enable_noise_reduction, use_lora=True
         )
-        # Pure raw CTC evaluation (no post-hoc acoustic estimator)
+        lora_spans = extract_acoustic_ghunnah_spans(
+            lora_out.phonemes_frame_ids,
+            ph_id_to_tok,
+            lora_out.audio_duration_sec,
+            wave=eval_wave,
+            sample_rate=sampling_rate,
+        )
         base_findings = analyze_ghunnah_durations(
             base_out.phonemes.text, phonetizer_out.phonemes
         )
         lora_findings = analyze_ghunnah_durations(
-            lora_out.phonemes.text, phonetizer_out.phonemes
+            lora_out.phonemes.text,
+            phonetizer_out.phonemes,
+            acoustic_spans=lora_spans,
+        )
+        lora_phonemes, lora_sifat = apply_acoustic_ghunnah_to_phonemes(
+            lora_out.phonemes.text, lora_out.sifat, lora_findings
         )
         ghunnah_msg_html = render_simple_ghunnah_message_html(
             lora_findings,
@@ -331,9 +351,9 @@ def _analyze_audio_for_uthmani(
         )
         compare_html = render_side_by_side_ghunnah_html(base_findings, lora_findings)
         lora_explain = explain_for_gradio(
-            lora_out.phonemes.text,
+            lora_phonemes,
             phonetizer_out.phonemes,
-            lora_out.sifat,
+            lora_sifat,
             phonetizer_out.sifat,
             lang="arabic",
         )
@@ -358,17 +378,36 @@ def _analyze_audio_for_uthmani(
     out = _run_muaalem_variant(
         wave, phonetizer_out, enable_noise_reduction, use_lora=use_lora
     )
-    # Pure raw CTC evaluation (no post-hoc acoustic estimator)
-    findings = analyze_ghunnah_durations(out.phonemes.text, phonetizer_out.phonemes)
+    acoustic_spans = (
+        extract_acoustic_ghunnah_spans(
+            out.phonemes_frame_ids,
+            ph_id_to_tok,
+            out.audio_duration_sec,
+            wave=eval_wave,
+            sample_rate=sampling_rate,
+        )
+        if use_lora
+        else None
+    )
+    findings = analyze_ghunnah_durations(
+        out.phonemes.text,
+        phonetizer_out.phonemes,
+        acoustic_spans=acoustic_spans,
+    )
+    display_phonemes, display_sifat = (
+        apply_acoustic_ghunnah_to_phonemes(out.phonemes.text, out.sifat, findings)
+        if use_lora
+        else (out.phonemes.text, out.sifat)
+    )
     ghunnah_msg_html = render_simple_ghunnah_message_html(
         findings,
         uthmani_text=uthmani_ref.strip(),
         mappings=phonetizer_out.mappings,
     )
     explanation_html = explain_for_gradio(
-        out.phonemes.text,
+        display_phonemes,
         phonetizer_out.phonemes,
-        out.sifat,
+        display_sifat,
         phonetizer_out.sifat,
         lang="arabic",
     )
