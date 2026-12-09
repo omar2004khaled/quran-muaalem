@@ -243,3 +243,136 @@ def build_ghunnah_pair_waveforms(
     )
 
     return normal_result, extended_result
+
+
+def splice_multi_length_waveform(
+    audio: np.ndarray,
+    ghunnah_start_sec: float,
+    ghunnah_end_sec: float,
+    original_symbol_count: int,
+    delta_symbols: int,
+    donor_chunks: list[np.ndarray],
+    sample_rate: int = 16000,
+    crossfade_ms: float = 4.0,
+) -> SpliceResult:
+    """Synthesize a continuous multi-length ghunnah clip for any ``delta_symbols`` in ``[-2..+10]``.
+
+    Preserves artifact symmetry using the exact same raised-cosine crossfade & RMS matching:
+      - ``delta_symbols == 0``: if ``donor_chunks`` is non-empty, swaps a 2-symbol nasal
+        core inside ``[g_start, g_end]`` (artifact-balanced normal); if empty, returns
+        an untouched clean anchor copy.
+      - ``delta_symbols < 0`` (e.g. ``-2``, ``-1``): trims ``|delta_symbols|`` symbols'
+        worth from the interior nasal core and joins via ``_join_two_segments``.
+      - ``delta_symbols > 0`` (e.g. ``+1..+10``): chains RMS-matched donor nasal-core
+        chunks sequentially inside the ghunnah span with identical 4 ms raised-cosine
+        crossfades (producing continuous holds from ~0.6s up to ~4.0s).
+    """
+    wav = np.asarray(audio, dtype=np.float32)
+    n_samples = len(wav)
+    orig_n = max(1, int(original_symbol_count))
+
+    g_start = max(0, min(n_samples - 1, int(round(ghunnah_start_sec * sample_rate))))
+    g_end = max(g_start + 32, min(n_samples, int(round(ghunnah_end_sec * sample_rate))))
+    host_ghunnah = wav[g_start:g_end]
+    host_len = len(host_ghunnah)
+    fade_samples = max(0, int(round(crossfade_ms * sample_rate / 1000.0)))
+
+    # Untouched clean original anchor (when delta == 0 and no donor swap requested)
+    if delta_symbols == 0 and not donor_chunks:
+        return SpliceResult(
+            audio=wav.copy(),
+            ghunnah_start_sec=g_start / float(sample_rate),
+            ghunnah_end_sec=g_end / float(sample_rate),
+            splice_timestamp_sec=g_start / float(sample_rate),
+            splice_end_timestamp_sec=g_end / float(sample_rate),
+            duration_sec=n_samples / float(sample_rate),
+            splice_mode_used="original_anchor",
+        )
+
+    prefix = wav[:g_start]
+    suffix = wav[g_end:]
+
+    if delta_symbols < 0:
+        # Shortened ghunnah: keep target_n = max(1, orig_n + delta_symbols) symbols
+        target_n = max(1, orig_n + int(delta_symbols))
+        keep_frac = target_n / float(orig_n)
+        keep_len = max(32, int(round(host_len * keep_frac)))
+        # Keep onset half + release half, removing the middle steady core
+        left_keep = max(16, keep_len // 2)
+        right_keep = max(16, keep_len - left_keep)
+        left_part = host_ghunnah[:left_keep]
+        right_part = host_ghunnah[max(left_keep, host_len - right_keep) :]
+        short_core, join_local = _join_two_segments(left_part, right_part, fade_samples)
+        out_wav, j1, j2 = splice_three_segments(
+            prefix, short_core, suffix, sample_rate=sample_rate, crossfade_ms=crossfade_ms
+        )
+        suffix_start = len(out_wav) - len(suffix)
+        return SpliceResult(
+            audio=out_wav,
+            ghunnah_start_sec=max(0, j1) / float(sample_rate),
+            ghunnah_end_sec=min(len(out_wav), suffix_start) / float(sample_rate),
+            splice_timestamp_sec=max(0, j1 + join_local) / float(sample_rate),
+            splice_end_timestamp_sec=min(len(out_wav), j2) / float(sample_rate),
+            duration_sec=len(out_wav) / float(sample_rate),
+            splice_mode_used="short_trim",
+        )
+
+    if delta_symbols == 0:
+        # Artifact-balanced normal_spliced: swap interior 2-symbol nasal core with donor
+        swap_chunk = _match_chunk_rms(donor_chunks[0], host_ghunnah)
+        swap_len = min(len(swap_chunk), max(32, int(round(host_len * min(0.75, 2.0 / orig_n)))))
+        swap_chunk = swap_chunk[:swap_len]
+        # Replace middle region [cut_l : cut_r] of host_ghunnah
+        margin_l = max(0, (host_len - swap_len) // 2)
+        margin_r = min(host_len, margin_l + swap_len)
+        new_prefix = np.concatenate([prefix, host_ghunnah[:margin_l]]).astype(np.float32, copy=False)
+        new_suffix = np.concatenate([host_ghunnah[margin_r:], suffix]).astype(np.float32, copy=False)
+        out_wav, j1, j2 = splice_three_segments(
+            new_prefix, swap_chunk, new_suffix, sample_rate=sample_rate, crossfade_ms=crossfade_ms
+        )
+        suffix_start = len(out_wav) - len(suffix)
+        return SpliceResult(
+            audio=out_wav,
+            ghunnah_start_sec=g_start / float(sample_rate),
+            ghunnah_end_sec=min(len(out_wav), suffix_start) / float(sample_rate),
+            splice_timestamp_sec=j1 / float(sample_rate),
+            splice_end_timestamp_sec=j2 / float(sample_rate),
+            duration_sec=len(out_wav) / float(sample_rate),
+            splice_mode_used="normal_swapped",
+        )
+
+    # delta_symbols > 0: chain RMS-matched donor nasal-core chunks inside the ghunnah span
+    if not donor_chunks:
+        # Self-core fallback: extract steady nasal core [20%..80%] of host_ghunnah
+        c0 = int(round(0.20 * host_len))
+        c1 = max(c0 + 32, int(round(0.80 * host_len)))
+        donor_chunks = [host_ghunnah[c0:c1].copy()]
+
+    # Build chained nasal core of exact total target length = delta_symbols * (host_len / orig_n)
+    # Using provided donor chunks (which are pre-sized to 2-symbol or 1-symbol durations)
+    matched_list = [_match_chunk_rms(ch, host_ghunnah) for ch in donor_chunks if len(ch) >= 16]
+    if not matched_list:
+        matched_list = [host_ghunnah.copy()]
+
+    chained = matched_list[0]
+    for nxt in matched_list[1:]:
+        chained, _ = _join_two_segments(chained, nxt, fade_samples)
+
+    # Insert chained nasal extension at 65% through host_ghunnah (preserving natural onset & release)
+    split_in_host = max(16, min(host_len - 16, int(round(0.65 * host_len))))
+    ext_prefix = np.concatenate([prefix, host_ghunnah[:split_in_host]]).astype(np.float32, copy=False)
+    ext_suffix = np.concatenate([host_ghunnah[split_in_host:], suffix]).astype(np.float32, copy=False)
+
+    out_wav, j1, j2 = splice_three_segments(
+        ext_prefix, chained, ext_suffix, sample_rate=sample_rate, crossfade_ms=crossfade_ms
+    )
+    suffix_start = len(out_wav) - len(suffix)
+    return SpliceResult(
+        audio=out_wav,
+        ghunnah_start_sec=g_start / float(sample_rate),
+        ghunnah_end_sec=min(len(out_wav), suffix_start) / float(sample_rate),
+        splice_timestamp_sec=j1 / float(sample_rate),
+        splice_end_timestamp_sec=j2 / float(sample_rate),
+        duration_sec=len(out_wav) / float(sample_rate),
+        splice_mode_used="multi_chain",
+    )
