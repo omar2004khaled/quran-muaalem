@@ -31,3 +31,5 @@ outputs/ghunnah_ctc_lora_24layers/latest_checkpoint/
 outputs/ghunnah_ctc_lora_24layers/val_predictions_base.csv
 outputs/ghunnah_ctc_lora_24layers/val_predictions_lora.csv
 outputs/ghunnah_ctc_lora_24layers/val_predictions_lora_best.csv
+outputs/ghunnah_ctc_lora_24layers_multilen/merged_model/
+outputs/ghunnah_ctc_lora_24layers_multilen/latest_checkpoint/

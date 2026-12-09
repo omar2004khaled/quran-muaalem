@@ -86,6 +86,7 @@ class MultiLenTrainConfig:
     probe_audio: Path | None = None
     probe_sura: int = 114
     probe_aya: int = 1
+    resume_from: Path | None = None
 
 
 def _seed_everything(seed: int) -> None:
@@ -551,7 +552,7 @@ def train_and_evaluate_multilen(cfg: MultiLenTrainConfig) -> dict[str, Any]:
     if device.startswith("cuda"):
         torch.cuda.empty_cache()
 
-    # 4. Build 24-layer LoRA model + trainable CTC phoneme head
+    # 4. Build 24-layer LoRA model + trainable CTC phoneme head (optionally warm-starting from checkpoint)
     peft_model, lora_info = build_ghunnah_lora_model(
         base_model_name_or_path=cfg.base_model,
         r=cfg.lora_r,
@@ -561,6 +562,17 @@ def train_and_evaluate_multilen(cfg: MultiLenTrainConfig) -> dict[str, Any]:
         gradient_checkpointing=cfg.gradient_checkpointing,
         base_dtype=amp_dtype,
     )
+    if cfg.resume_from and (Path(cfg.resume_from) / "adapter_model.safetensors").exists():
+        from safetensors.torch import load_file as _st_load
+        from peft import set_peft_model_state_dict
+
+        logger.info("Warm-starting 24-layer LoRA weights from %s", cfg.resume_from)
+        ckpt_sd = _st_load(str(Path(cfg.resume_from) / "adapter_model.safetensors"))
+        set_peft_model_state_dict(peft_model, ckpt_sd)
+        # Keep trainable parameters in fp32 for stable AdamW updates
+        for p in peft_model.parameters():
+            if p.requires_grad:
+                p.data = p.data.float()
     peft_model.to(device)
     (out_dir / "lora_config_summary.json").write_text(
         json.dumps(lora_info, ensure_ascii=False, indent=2), encoding="utf-8"

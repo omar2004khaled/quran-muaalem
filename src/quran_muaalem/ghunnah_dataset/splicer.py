@@ -354,9 +354,12 @@ def splice_multi_length_waveform(
     if not matched_list:
         matched_list = [host_ghunnah.copy()]
 
+    # Use slightly wider internal crossfade (18 ms) between chained chunks so steady
+    # nasal holds sound smooth and continuous (matching real human long ghunnahs)
+    chain_fade = max(fade_samples, int(round(0.018 * sample_rate)))
     chained = matched_list[0]
     for nxt in matched_list[1:]:
-        chained, _ = _join_two_segments(chained, nxt, fade_samples)
+        chained, _ = _join_two_segments(chained, nxt, chain_fade)
 
     # Insert chained nasal extension at 65% through host_ghunnah (preserving natural onset & release)
     split_in_host = max(16, min(host_len - 16, int(round(0.65 * host_len))))

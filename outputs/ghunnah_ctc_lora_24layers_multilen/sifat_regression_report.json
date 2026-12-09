@@ -1,0 +1,52 @@
+{
+  "hams_or_jahr": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "shidda_or_rakhawa": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "tafkheem_or_taqeeq": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "itbaq": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "safeer": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "qalqla": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "tikraar": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "tafashie": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "istitala": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  },
+  "ghonna": {
+    "base_acc": 100.0,
+    "lora_acc": 100.0,
+    "agree": 100.0
+  }
+}

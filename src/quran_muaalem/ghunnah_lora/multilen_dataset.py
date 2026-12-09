@@ -155,14 +155,19 @@ class ReciterDonorBank:
         if delta <= 0:
             return []
 
+        # 50% smooth single-donor continuous sustain (matches real steady human holds like Recording (7).mp3)
+        # 50% multi-donor chaining (adds spectral/pitch diversity and prevents single-loop shortcuts)
+        use_smooth_single = bool(rng.random() < 0.50)
+        fixed_pick = pool[int(rng.integers(0, len(pool)))] if use_smooth_single else None
+
         chunks: list[np.ndarray] = []
         rem = int(delta)
         while rem >= 2:
-            pick = pool[int(rng.integers(0, len(pool)))]
+            pick = fixed_pick if fixed_pick is not None else pool[int(rng.integers(0, len(pool)))]
             chunks.append(pick[2])
             rem -= 2
         if rem == 1:
-            pick = pool[int(rng.integers(0, len(pool)))]
+            pick = fixed_pick if fixed_pick is not None else pool[int(rng.integers(0, len(pool)))]
             chunks.append(pick[1])
         return chunks
 

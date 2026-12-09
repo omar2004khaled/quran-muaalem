@@ -46,6 +46,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--probe-audio", type=Path, default=None)
     p.add_argument("--probe-sura", type=int, default=114)
     p.add_argument("--probe-aya", type=int, default=1)
+    p.add_argument("--resume-from", type=Path, default=None)
     return p.parse_args()
 
 
@@ -81,6 +82,7 @@ def main() -> None:
         probe_audio=args.probe_audio,
         probe_sura=args.probe_sura,
         probe_aya=args.probe_aya,
+        resume_from=args.resume_from,
     )
     train_and_evaluate_multilen(cfg)
 

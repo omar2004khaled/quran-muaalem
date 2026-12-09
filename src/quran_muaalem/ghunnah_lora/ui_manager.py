@@ -18,7 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 TRAIN_SCRIPT = REPO_ROOT / "scripts" / "train_ghunnah_lora.py"
 EXPORT_SCRIPT = REPO_ROOT / "scripts" / "export_merged_ghunnah_model.py"
 DEFAULT_DATASET_DIR = REPO_ROOT / "outputs" / "ghunnah_duration_dataset"
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers_multilen"
+_LEGACY_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers"
 DEFAULT_SAMPLE_DIR = DEFAULT_DATASET_DIR / "sample_listening_pairs"
 
 
@@ -30,11 +31,14 @@ def discover_lora_checkpoints(outputs_root: Path | None = None) -> list[str]:
     found: list[str] = []
     for cfg in sorted(root.glob("*/*/adapter_config.json")):
         found.append(str(cfg.parent))
-    # Put default best_checkpoint first if present
-    default_best = str(DEFAULT_OUTPUT_DIR / "best_checkpoint")
-    if default_best in found:
-        found.remove(default_best)
-        found.insert(0, default_best)
+    # Put default multi-length best_checkpoint first if present, else legacy best_checkpoint
+    for preferred in (
+        str(_LEGACY_OUTPUT_DIR / "best_checkpoint"),
+        str(DEFAULT_OUTPUT_DIR / "best_checkpoint"),
+    ):
+        if preferred in found:
+            found.remove(preferred)
+            found.insert(0, preferred)
     return found
 
 
@@ -106,15 +110,22 @@ def read_training_artifacts(output_dir: str | Path) -> dict[str, Any]:
                 continue
             try:
                 rec = json.loads(line)
+                bin_or_3way = rec.get("val_overall_binary_acc", rec.get("val_clean_3way", 0.0))
+                exact_or_w1 = rec.get("val_overall_exact_acc", rec.get("val_clean_within1", 0.0))
+                gap_or_mae = (
+                    f"{float(rec['val_pred_gap']):+.3f}"
+                    if "val_pred_gap" in rec
+                    else f"MAE {float(rec.get('val_clean_mae', 0.0)):.3f}"
+                )
                 history_rows.append(
                     [
                         rec.get("epoch"),
                         rec.get("global_step"),
                         round(float(rec.get("train_loss", 0.0)), 4),
                         f"{100.0 * float(rec.get('val_selection_score', 0.0)):.2f}%",
-                        f"{100.0 * float(rec.get('val_overall_binary_acc', 0.0)):.2f}%",
-                        f"{100.0 * float(rec.get('val_overall_exact_acc', 0.0)):.2f}%",
-                        f"{float(rec.get('val_pred_gap', 0.0)):+.3f}",
+                        f"{100.0 * float(bin_or_3way):.2f}%",
+                        f"{100.0 * float(exact_or_w1):.2f}%",
+                        gap_or_mae,
                         f"{100.0 * float(rec.get('val_full_multi_cer', 0.0)):.2f}%",
                         f"{float(rec.get('peak_vram_gb', 0.0)):.2f} GB",
                         "Best" if rec.get("is_best") else "",
