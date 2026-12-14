@@ -236,15 +236,9 @@ def assign_splits(
 
 
 def _download_shards(repo_id: str, shards: Sequence[str]) -> list[Path]:
-    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
-    from huggingface_hub import hf_hub_download
+    from ..data_paths import resolve_moshaf_shards
 
-    paths: list[Path] = []
-    for rel in shards:
-        logger.info("Fetching shard %s from %s ...", rel, repo_id)
-        local_p = hf_hub_download(repo_id, rel, repo_type="dataset")
-        paths.append(Path(local_p))
-    return paths
+    return resolve_moshaf_shards(repo_id, shards)
 
 
 def _extract_contexts_for_occurrence(

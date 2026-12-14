@@ -22,6 +22,7 @@ from pydantic.fields import FieldInfo, PydanticUndefined
 import torch
 import gradio as gr
 
+from quran_muaalem.data_paths import get_default_model_path
 from quran_muaalem.inference import Muaalem
 from quran_muaalem.muaalem_typing import MuaalemOutput
 from quran_muaalem.noise_reduction import (
@@ -89,7 +90,7 @@ REQUIRED_MOSHAF_FIELDS = [
     "raa_yasr",
     "meem_mokhfah",
 ]
-model_id = os.environ.get("QURAN_MUAALEM_MODEL_PATH", "obadx/muaalem-model-v3_2")
+model_id = get_default_model_path()
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_LORA_DIR = DEFAULT_OUTPUT_DIR / "best_checkpoint"
 if not (_DEFAULT_LORA_DIR / "adapter_config.json").exists():

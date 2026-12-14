@@ -11,6 +11,7 @@ sys.modules.setdefault("torchvision", None)  # type: ignore[arg-type]
 REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
+from quran_muaalem.data_paths import get_default_generated_dataset_dir, get_default_model_path
 from quran_muaalem.madd_lora.joint_trainer import (
     JointGhunnahMaddTrainConfig,
     train_joint_ghunnah_madd_lora,
@@ -24,12 +25,16 @@ def main() -> None:
     parser.add_argument(
         "--ghunnah-dataset-dir",
         type=Path,
-        default=REPO_ROOT / "outputs" / "ghunnah_duration_dataset",
+        default=get_default_generated_dataset_dir(
+            "ghunnah_duration_dataset", REPO_ROOT / "outputs" / "ghunnah_duration_dataset"
+        ),
     )
     parser.add_argument(
         "--madd-dataset-dir",
         type=Path,
-        default=REPO_ROOT / "outputs" / "madd_duration_dataset",
+        default=get_default_generated_dataset_dir(
+            "madd_duration_dataset", REPO_ROOT / "outputs" / "madd_duration_dataset"
+        ),
     )
     parser.add_argument(
         "--output-dir",
@@ -62,6 +67,7 @@ def main() -> None:
         ghunnah_dataset_dir=args.ghunnah_dataset_dir,
         madd_dataset_dir=args.madd_dataset_dir,
         output_dir=args.output_dir,
+        model_name_or_path=get_default_model_path(),
         init_adapter_dir=args.init_adapter_dir if args.init_adapter_dir.exists() else None,
         epochs=args.epochs,
         samples_per_epoch=args.samples_per_epoch,

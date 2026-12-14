@@ -14,10 +14,14 @@ import time
 from typing import Any
 
 
+from ..data_paths import get_default_generated_dataset_dir
+
 REPO_ROOT = Path(__file__).resolve().parents[3]
 TRAIN_SCRIPT = REPO_ROOT / "scripts" / "train_ghunnah_lora.py"
 EXPORT_SCRIPT = REPO_ROOT / "scripts" / "export_merged_ghunnah_model.py"
-DEFAULT_DATASET_DIR = REPO_ROOT / "outputs" / "ghunnah_duration_dataset"
+DEFAULT_DATASET_DIR = get_default_generated_dataset_dir(
+    "ghunnah_duration_dataset", REPO_ROOT / "outputs" / "ghunnah_duration_dataset"
+)
 DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "joint_ghunnah_madd_lora_24layers"
 _MULTILEN_GHUNNAH_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers_multilen"
 _LEGACY_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers"

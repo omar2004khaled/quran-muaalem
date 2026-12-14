@@ -13,6 +13,7 @@ from .decode import (
 )
 from .muaalem_typing import Unit, SingleUnit, Sifa, MuaalemOutput
 from .noise_reduction import preprocess_waveform
+from .data_paths import get_default_model_path
 
 
 def format_sifat(
@@ -54,7 +55,7 @@ def format_sifat(
 class Muaalem:
     def __init__(
         self,
-        model_name_or_path: str = "obadx/muaalem-model-v3_2",
+        model_name_or_path: str | None = None,
         device: str = "cpu",
         dtype=torch.bfloat16,
     ):
@@ -62,10 +63,12 @@ class Muaalem:
         Initializing Muallem Model
 
         Args:
-            model_name_or_path: the huggingface model name or path
+            model_name_or_path: the huggingface model name or local path (defaults to local D:\\mosahf versions cache if present)
             device: the device to run model on
             dtype: the torch dtype. Default is `torch.bfloat16` as the model was trained on
         """
+        if model_name_or_path is None or model_name_or_path == "obadx/muaalem-model-v3_2":
+            model_name_or_path = get_default_model_path()
         self.device = device
         self.dtype = dtype
 
