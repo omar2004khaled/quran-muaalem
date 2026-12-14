@@ -30,10 +30,14 @@ from quran_muaalem.noise_reduction import (
 )
 from quran_muaalem.explain_gradio import (
     analyze_ghunnah_durations,
+    analyze_madd_durations,
     apply_acoustic_ghunnah_to_phonemes,
+    apply_acoustic_madd_to_phonemes,
     explain_for_gradio,
     extract_acoustic_ghunnah_spans,
+    extract_acoustic_madd_spans,
     render_side_by_side_ghunnah_html,
+    render_simple_ghunnah_and_madd_message_html,
     render_simple_ghunnah_message_html,
 )
 from quran_muaalem.ghunnah_lora.ui_manager import (
@@ -88,6 +92,10 @@ REQUIRED_MOSHAF_FIELDS = [
 model_id = os.environ.get("QURAN_MUAALEM_MODEL_PATH", "obadx/muaalem-model-v3_2")
 _REPO_ROOT = Path(__file__).resolve().parents[2]
 _DEFAULT_LORA_DIR = DEFAULT_OUTPUT_DIR / "best_checkpoint"
+if not (_DEFAULT_LORA_DIR / "adapter_config.json").exists():
+    _DEFAULT_LORA_DIR = (
+        _REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers_multilen" / "best_checkpoint"
+    )
 if not (_DEFAULT_LORA_DIR / "adapter_config.json").exists():
     _DEFAULT_LORA_DIR = _REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers" / "best_checkpoint"
 lora_adapter_path = Path(os.environ.get("QURAN_MUAALEM_LORA_PATH", str(_DEFAULT_LORA_DIR)))
@@ -333,6 +341,13 @@ def _analyze_audio_for_uthmani(
             wave=eval_wave,
             sample_rate=sampling_rate,
         )
+        lora_madd_spans = extract_acoustic_madd_spans(
+            lora_out.phonemes_frame_ids,
+            ph_id_to_tok,
+            lora_out.audio_duration_sec,
+            wave=eval_wave,
+            sample_rate=sampling_rate,
+        )
         base_findings = analyze_ghunnah_durations(
             base_out.phonemes.text, phonetizer_out.phonemes
         )
@@ -341,11 +356,22 @@ def _analyze_audio_for_uthmani(
             phonetizer_out.phonemes,
             acoustic_spans=lora_spans,
         )
+        lora_madd_findings = analyze_madd_durations(
+            lora_out.phonemes.text,
+            phonetizer_out.phonemes,
+            uthmani_text=uthmani_ref.strip(),
+            mappings=phonetizer_out.mappings,
+            acoustic_spans=lora_madd_spans,
+        )
         lora_phonemes, lora_sifat = apply_acoustic_ghunnah_to_phonemes(
             lora_out.phonemes.text, lora_out.sifat, lora_findings
         )
-        ghunnah_msg_html = render_simple_ghunnah_message_html(
+        lora_phonemes, lora_sifat = apply_acoustic_madd_to_phonemes(
+            lora_phonemes, lora_sifat, lora_madd_findings
+        )
+        ghunnah_msg_html = render_simple_ghunnah_and_madd_message_html(
             lora_findings,
+            lora_madd_findings,
             uthmani_text=uthmani_ref.strip(),
             mappings=phonetizer_out.mappings,
         )
@@ -367,7 +393,7 @@ def _analyze_audio_for_uthmani(
         return (
             ghunnah_msg_html
             + compare_html
-            + '<h2 style="direction:rtl;color:#38bdf8;margin-top:14px;">النموذج المدرب (Trained 24-Layer LoRA)</h2>'
+            + '<h2 style="direction:rtl;color:#38bdf8;margin-top:14px;">النموذج المدرب (Trained 24-Layer LoRA — Ghunnah + Madd)</h2>'
             + lora_explain
             + '<hr style="border-color:#374151;margin:22px 0;" />'
             + '<h2 style="direction:rtl;color:#94a3b8;">النموذج الأساسي (Base Model)</h2>'
@@ -389,18 +415,41 @@ def _analyze_audio_for_uthmani(
         if use_lora
         else None
     )
+    madd_acoustic_spans = (
+        extract_acoustic_madd_spans(
+            out.phonemes_frame_ids,
+            ph_id_to_tok,
+            out.audio_duration_sec,
+            wave=eval_wave,
+            sample_rate=sampling_rate,
+        )
+        if use_lora
+        else None
+    )
     findings = analyze_ghunnah_durations(
         out.phonemes.text,
         phonetizer_out.phonemes,
         acoustic_spans=acoustic_spans,
     )
-    display_phonemes, display_sifat = (
-        apply_acoustic_ghunnah_to_phonemes(out.phonemes.text, out.sifat, findings)
-        if use_lora
-        else (out.phonemes.text, out.sifat)
+    madd_findings = analyze_madd_durations(
+        out.phonemes.text,
+        phonetizer_out.phonemes,
+        uthmani_text=uthmani_ref.strip(),
+        mappings=phonetizer_out.mappings,
+        acoustic_spans=madd_acoustic_spans,
     )
-    ghunnah_msg_html = render_simple_ghunnah_message_html(
+    if use_lora:
+        display_phonemes, display_sifat = apply_acoustic_ghunnah_to_phonemes(
+            out.phonemes.text, out.sifat, findings
+        )
+        display_phonemes, display_sifat = apply_acoustic_madd_to_phonemes(
+            display_phonemes, display_sifat, madd_findings
+        )
+    else:
+        display_phonemes, display_sifat = out.phonemes.text, out.sifat
+    ghunnah_msg_html = render_simple_ghunnah_and_madd_message_html(
         findings,
+        madd_findings,
         uthmani_text=uthmani_ref.strip(),
         mappings=phonetizer_out.mappings,
     )

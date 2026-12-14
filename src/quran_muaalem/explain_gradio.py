@@ -1353,3 +1353,506 @@ def render_correction_feedback_html(
       {"".join(cards_html)}
     </div>
     """
+
+
+# ==============================================================================
+# Madd (المد) Duration Analysis & Unified Ghunnah + Madd UI Rendering
+# ==============================================================================
+_PURE_MADD_CHARS = {"ا", "ۥ", "ۦ"}
+_LEEN_MADD_CHARS = {"ي", "و"}
+_ALL_MADD_CHARS = _PURE_MADD_CHARS | _LEEN_MADD_CHARS
+_MADD_RULE_AR_FALLBACK = {
+    "NormalMaddRule": ("المد الطبيعي", "Natural Madd"),
+    "MonfaselMaddRule": ("المد الجائز المنفصل", "Madd Munfasil"),
+    "MottaselMaddRule": ("المد الواجب المتصل", "Madd Muttasil"),
+    "MottaselMaddPauseRule": ("المد المتصل وقفاً", "Madd Muttasil (Waqf)"),
+    "LazemMaddRule": ("المد اللازم", "Madd Lazim"),
+    "AaredMaddRule": ("المد العارض للسكون", "Madd Aared"),
+    "LeenMaddRule": ("مد اللين", "Madd Leen"),
+}
+
+
+def extract_acoustic_madd_spans(
+    frame_ids: Sequence[int] | None,
+    id_to_token: dict[int, str],
+    duration_sec: float | None,
+    wave: Any = None,
+    sample_rate: int = 16000,
+) -> list[dict[str, Any]]:
+    """Extract frame-aligned noise-robust voiced durations for every emitted Madd run."""
+    if not frame_ids or not duration_sec or duration_sec <= 0:
+        return []
+
+    _, emitted = decode_phonemes_with_spans(
+        frame_ids, id_to_token, duration_sec=float(duration_sec), blank_id=0
+    )
+    if not emitted:
+        return []
+
+    noise_floor: float | None = None
+    speech_rms: float | None = None
+    if wave is not None:
+        arr = np.asarray(wave, dtype=np.float32).reshape(-1)
+        all_rms, _ = _frame_rms(arr, sample_rate=sample_rate)
+        if len(all_rms) >= 5:
+            noise_floor = float(np.percentile(all_rms, 10))
+            speech_rms = float(np.percentile(all_rms, 90))
+
+    raw_runs: list[dict[str, Any]] = []
+    non_m_durs: list[float] = []
+    i = 0
+    n = len(emitted)
+    while i < n:
+        ch = emitted[i].char
+        j = i + 1
+        while j < n and emitted[j].char == ch:
+            j += 1
+        cnt = j - i
+        t0 = emitted[i].start_sec
+        t1 = emitted[j].start_sec if j < n else emitted[j - 1].end_sec
+
+        is_pure_madd = ch in _PURE_MADD_CHARS and cnt >= 1
+        is_leen_madd = (
+            ch in _LEEN_MADD_CHARS
+            and i > 0
+            and emitted[i - 1].char == "َ"
+            and j < n
+            and emitted[j].char not in {"َ", "ُ", "ِ"}
+            and (j + 1 >= n)
+        )
+        if is_pure_madd or is_leen_madd:
+            voiced_ms, voiced_frac = _compute_voiced_span_ms(
+                wave,
+                t0,
+                t1,
+                sample_rate=sample_rate,
+                noise_floor=noise_floor,
+                speech_rms=speech_rms,
+            )
+            raw_runs.append(
+                {
+                    "symbol": ch,
+                    "ctc_count": cnt,
+                    "start_sec": round(t0, 3),
+                    "end_sec": round(t1, 3),
+                    "duration_ms": round(max(0.0, (t1 - t0) * 1000.0), 1),
+                    "voiced_duration_ms": voiced_ms,
+                    "voiced_frac": voiced_frac,
+                }
+            )
+        else:
+            dt = (t1 - t0) / max(1, cnt)
+            if 0.02 <= dt <= 0.35:
+                non_m_durs.append(dt)
+        i = j
+
+    med_tok_ms = round(float(np.median(non_m_durs)) * 1000.0, 1) if non_m_durs else 85.0
+    for r in raw_runs:
+        r["med_tok_ms"] = med_tok_ms
+    return raw_runs
+
+
+def _resolve_madd_type_labels(
+    sym: str,
+    exp_cnt: int,
+    exp_ph_span: tuple[int, int] | None,
+    exp_phonemes: str,
+    uthmani_text: str,
+    mappings: Any,
+) -> tuple[str, str, str]:
+    """Return ``(madd_type_key, label_ar, label_en)`` using mappings + Uthmani cues."""
+    from .madd_dataset.madd_detector import (
+        MADD_TYPE_ARABIC_NAME,
+        MADD_TYPE_ENGLISH_NAME,
+        _classify_madd_type,
+    )
+
+    # First check quran_transcript's exact TajweedRule from mappings if available
+    rule_cls_name = ""
+    if mappings is not None and exp_ph_span is not None:
+        ps, pe = exp_ph_span
+        for m in mappings:
+            if m is None or m.pos is None:
+                continue
+            ms, me = m.pos
+            if ms < pe and me > ps and getattr(m, "tajweed_rules", None):
+                for tr in m.tajweed_rules:
+                    cname = type(tr).__name__
+                    if cname in _MADD_RULE_AR_FALLBACK:
+                        rule_cls_name = cname
+                        break
+            if rule_cls_name:
+                break
+
+    # Refine fine-grained subtype (e.g. Badal, Iwad, Silah Sughra/Kubra, Lazim Harfi/Kalimi)
+    if exp_ph_span is not None:
+        ps, pe = exp_ph_span
+        m_type = _classify_madd_type(
+            symbol=sym,
+            run_len=exp_cnt,
+            spaced_phonemes=exp_phonemes,
+            start=ps,
+            end=pe,
+            uthmani_text=uthmani_text,
+            word_idx=0,
+            total_words=max(1, len(uthmani_text.split())),
+        )
+    else:
+        m_type = "madd_leen" if sym in _LEEN_MADD_CHARS else "madd_tabii"
+
+    # Respect explicit quran_transcript rule when it's more specific on boundary cases
+    if rule_cls_name == "MonfaselMaddRule" and m_type not in ("madd_munfasil", "madd_silah_kubra"):
+        m_type = "madd_munfasil"
+    elif rule_cls_name == "MottaselMaddPauseRule":
+        m_type = "madd_muttasil_waqf"
+    elif rule_cls_name == "MottaselMaddRule":
+        m_type = "madd_muttasil"
+    elif rule_cls_name == "AaredMaddRule":
+        m_type = "madd_aared"
+    elif rule_cls_name == "LeenMaddRule":
+        m_type = "madd_leen"
+    elif rule_cls_name == "LazemMaddRule" and m_type not in ("madd_lazim_kalimi", "madd_lazim_harfi"):
+        m_type = "madd_lazim_kalimi"
+
+    return (
+        m_type,
+        MADD_TYPE_ARABIC_NAME.get(m_type, "المد"),
+        MADD_TYPE_ENGLISH_NAME.get(m_type, "Madd"),
+    )
+
+
+def analyze_madd_durations(
+    pred_phonemes: str,
+    exp_phonemes: str,
+    uthmani_text: str = "",
+    mappings: Any = None,
+    acoustic_spans: list[dict[str, Any]] | None = None,
+) -> list[dict[str, Any]]:
+    """Compare every expected Madd run in ``exp_phonemes`` against ``pred_phonemes``.
+
+    Combines:
+      1. Trained Joint 24-layer LoRA CTC vowel symbol count (-4..+10 harakat)
+      2. Optional frame-aligned voiced duration safeguard scaled to the Madd's expected
+         harakah count (2, 4, 5, or 6) so extreme real-mic vowel holds (1.5s–5s) expand
+         accurately without falsely flagging normal 6-harakah Lazim Madd.
+    """
+    dmp_obj = dmp.diff_main if hasattr(dmp, "diff_main") else dmp.diff_match_patch().diff_main
+    diffs = dmp_obj(exp_phonemes, pred_phonemes)
+    exp_chunks = chunck_phonemes(exp_phonemes)
+    pred_chunks = chunck_phonemes(pred_phonemes)
+    if not exp_chunks:
+        return []
+    groups = segment_groups(ref_groups=exp_chunks, groups=pred_chunks, diffs=diffs)
+
+    exp_offsets: list[tuple[int, int]] = []
+    pos = 0
+    for ch_grp in exp_chunks:
+        exp_offsets.append((pos, pos + len(ch_grp)))
+        pos += len(ch_grp)
+
+    spans_by_symbol: dict[str, list[dict[str, Any]]] = {}
+    if acoustic_spans:
+        for sp in acoustic_spans:
+            spans_by_symbol.setdefault(sp["symbol"], []).append(sp)
+
+    findings: list[dict[str, Any]] = []
+    used_neighbor_out: set[int] = set()
+    idx = 0
+    for gi, g in enumerate(groups):
+        if not g.ref:
+            continue
+        sym = g.ref[0]
+        if sym not in _ALL_MADD_CHARS:
+            continue
+        # Must be a pure vowel/glide chunk (automatically excludes Idgham Naqis like `يييَ`!)
+        if set(g.ref) != {sym}:
+            continue
+        exp_cnt = len(g.ref)
+        if sym in _PURE_MADD_CHARS and exp_cnt < 2:
+            continue
+        if sym in _LEEN_MADD_CHARS:
+            # Verify Leen: preceded by fatha and at pause (followed by final consonant chunk)
+            if g.ref_idx is None or g.ref_idx <= 0:
+                continue
+            prev_ch = exp_chunks[g.ref_idx - 1]
+            if not prev_ch.endswith("َ"):
+                continue
+            if g.ref_idx + 1 >= len(exp_chunks) or g.ref_idx + 2 < len(exp_chunks):
+                continue
+
+        matched_out = g.out
+        matched_out_idx = g.out_idx
+        pred_cnt = 0
+        if matched_out:
+            if set(matched_out) == {sym}:
+                pred_cnt = len(matched_out)
+            else:
+                runs = [len(m.group(0)) for m in re.finditer(re.escape(sym) + "+", matched_out)]
+                pred_cnt = max(runs) if runs else 0
+
+        if pred_cnt == 0:
+            for step in (1, -1):
+                nb_i = gi + step
+                while 0 <= nb_i < len(groups):
+                    nb = groups[nb_i]
+                    if nb.ref and nb.out:
+                        break
+                    if (
+                        not nb.ref
+                        and nb.out
+                        and nb_i not in used_neighbor_out
+                        and nb.out[0] == sym
+                        and set(nb.out) == {sym}
+                    ):
+                        matched_out = nb.out
+                        matched_out_idx = nb.out_idx
+                        pred_cnt = len(nb.out)
+                        used_neighbor_out.add(nb_i)
+                        break
+                    nb_i += step
+                if pred_cnt > 0:
+                    break
+
+        span = None
+        if pred_cnt >= 1 and spans_by_symbol.get(sym):
+            span = spans_by_symbol[sym].pop(0)
+
+        duration_ms = span["duration_ms"] if span else None
+        voiced_ms = span["voiced_duration_ms"] if span else None
+        voiced_frac = span["voiced_frac"] if span else None
+        med_tok_ms = span["med_tok_ms"] if span else None
+        start_sec = span["start_sec"] if span else None
+        end_sec = span["end_sec"] if span else None
+
+        # Expected harakat (Leen emits len-1 symbols, so 3 `ي` = 4 harakat)
+        exp_harakat = (exp_cnt + 1) if sym in _LEEN_MADD_CHARS else exp_cnt
+
+        # Adaptive acoustic threshold scaled to expected harakat (2 vs 4 vs 6)
+        acoustic_extended = False
+        estimated_harakat: float | None = None
+        if voiced_ms is not None and voiced_frac is not None:
+            rate_ms = med_tok_ms if (med_tok_ms and med_tok_ms > 0) else 85.0
+            per_harakah_ms = max(145.0, min(260.0, 2.35 * rate_ms))
+            ref_normal_ms = exp_harakat * per_harakah_ms
+            overlong_threshold_ms = max(ref_normal_ms * 1.90, ref_normal_ms + 550.0)
+            estimated_harakat = round(voiced_ms / per_harakah_ms, 1)
+            if voiced_ms >= overlong_threshold_ms and voiced_frac >= 0.70:
+                acoustic_extended = True
+
+        ctc_extended = pred_cnt >= exp_cnt + 1
+        delta = pred_cnt - exp_cnt
+        detection_source = "ctc"
+
+        if ctc_extended and acoustic_extended:
+            status = "extended"
+            detection_source = "ctc+acoustic"
+            if estimated_harakat is not None:
+                acoustic_delta = max(2, min(14, round(estimated_harakat - exp_harakat)))
+                delta = max(delta, acoustic_delta)
+        elif ctc_extended:
+            status = "extended"
+            detection_source = "ctc"
+        elif acoustic_extended:
+            status = "extended"
+            detection_source = "acoustic"
+            if estimated_harakat is not None:
+                delta = max(2, min(14, round(estimated_harakat - exp_harakat)))
+            else:
+                delta = 2
+        elif pred_cnt == exp_cnt:
+            status = "normal"
+        else:
+            status = "short"
+
+        exp_ph_span = (
+            exp_offsets[g.ref_idx]
+            if (g.ref_idx is not None and 0 <= g.ref_idx < len(exp_offsets))
+            else None
+        )
+        madd_type, label_ar, label_en = _resolve_madd_type_labels(
+            sym, exp_cnt, exp_ph_span, exp_phonemes, uthmani_text, mappings
+        )
+
+        idx += 1
+        findings.append(
+            {
+                "index": idx,
+                "symbol": sym,
+                "madd_type": madd_type,
+                "label": label_ar,
+                "label_en": label_en,
+                "expected_count": exp_cnt,
+                "expected_harakat": exp_harakat,
+                "predicted_count": pred_cnt,
+                "delta": delta,
+                "status": status,
+                "detection_source": detection_source,
+                "ref_group": g.ref,
+                "pred_group": matched_out or "—",
+                "pred_chunk_idx": matched_out_idx,
+                "exp_ph_span": exp_ph_span,
+                "start_sec": start_sec,
+                "end_sec": end_sec,
+                "duration_ms": duration_ms,
+                "voiced_duration_ms": voiced_ms,
+                "voiced_frac": voiced_frac,
+                "estimated_harakat": estimated_harakat,
+            }
+        )
+    return findings
+
+
+def apply_acoustic_madd_to_phonemes(
+    pred_phonemes: str,
+    sifat: list | None,
+    madd_findings: list[dict[str, Any]],
+) -> tuple[str, list | None]:
+    """Expand acoustically-detected overlong Madd runs directly in predicted phonemes & sifat."""
+    to_expand: dict[int, tuple[str, int]] = {}
+    for f in madd_findings:
+        if f.get("status") != "extended" or f.get("detection_source") not in (
+            "acoustic",
+            "ctc+acoustic",
+        ):
+            continue
+        c_idx = f.get("pred_chunk_idx")
+        ctc_delta = max(
+            0, int(f.get("predicted_count", 0)) - int(f.get("expected_count", 0))
+        )
+        extra = int(f.get("delta", 0)) - ctc_delta
+        if c_idx is not None and extra > 0:
+            to_expand[int(c_idx)] = (f["symbol"], extra)
+
+    if not to_expand:
+        return pred_phonemes, sifat
+
+    pred_chunks = chunck_phonemes(pred_phonemes)
+    new_chunks: list[str] = []
+    for idx, ch_grp in enumerate(pred_chunks):
+        if idx in to_expand:
+            sym, extra = to_expand[idx]
+            ch_grp = ch_grp + (sym * extra)
+        new_chunks.append(ch_grp)
+
+    new_phonemes = "".join(new_chunks)
+    new_sifat = sifat
+    if sifat:
+        new_sifat = []
+        for idx, s in enumerate(sifat):
+            if idx in to_expand:
+                sym, extra = to_expand[idx]
+                new_sifat.append(_dc_replace(s, phonemes_group=s.phonemes_group + (sym * extra)))
+            else:
+                new_sifat.append(s)
+
+    for f in madd_findings:
+        c_idx = f.get("pred_chunk_idx")
+        if c_idx is not None and int(c_idx) in to_expand:
+            sym, extra = to_expand[int(c_idx)]
+            f["predicted_count"] = int(f["predicted_count"]) + extra
+            f["pred_group"] = f["pred_group"] + (sym * extra)
+
+    return new_phonemes, new_sifat
+
+
+def render_simple_ghunnah_and_madd_message_html(
+    ghunnah_findings: list[dict[str, Any]],
+    madd_findings: list[dict[str, Any]],
+    uthmani_text: str = "",
+    mappings: Any = None,
+) -> str:
+    """Render a clean, concise Arabic + English verdict box covering both Ghunnah and Madd."""
+    if not ghunnah_findings and not madd_findings:
+        return (
+            '<div style="background:#111827;border:1px solid #374151;border-radius:10px;'
+            'padding:12px 14px;margin-bottom:14px;direction:rtl;color:#cbd5e1;font-size:15px;">'
+            'ℹ️ لا توجد غنة أو مد في هذا المقطع — No ghunnah or madd in this ayah.'
+            '</div>'
+        )
+
+    g_issues = [f for f in ghunnah_findings if f["status"] != "normal"]
+    m_issues = [f for f in madd_findings if f["status"] != "normal"]
+    if not g_issues and not m_issues:
+        return (
+            '<div style="background:rgba(34,197,94,0.16);border:1.5px solid #22c55e;border-radius:10px;'
+            'padding:12px 16px;margin-bottom:14px;direction:rtl;color:#dcfce7;font-size:16px;font-weight:700;">'
+            '✅ الغنة والمد صحيحان وطبيعيان — Ghunnah &amp; Madd durations are normal.'
+            '</div>'
+        )
+
+    has_extended = any(f["status"] == "extended" for f in g_issues + m_issues)
+    border = "#ef4444" if has_extended else "#f59e0b"
+    bg = "rgba(239,68,68,0.15)" if has_extended else "rgba(245,158,11,0.15)"
+
+    lines: list[str] = []
+    for f in g_issues:
+        mapped = _lookup_uthmani_word_from_ph_span(uthmani_text, mappings, f.get("exp_ph_span"))
+        word = mapped[0] if mapped else ""
+        word_ar = f" في «{_html_escape(word)}»" if word else ""
+        word_en = f" in «{_html_escape(word)}»" if word else ""
+        dur_ms = f.get("voiced_duration_ms") or f.get("duration_ms")
+        dur_tag = f" ({dur_ms / 1000.0:.2f}s)" if dur_ms is not None else ""
+        target = _html_escape(f["ref_group"])
+        said = _html_escape(f["pred_group"])
+        if f["status"] == "extended":
+            lines.append(
+                f'<div style="margin:6px 0;line-height:1.7;">'
+                f'<b>❌ الغنة طويلة زيادة{word_ar}{dur_tag}:</b> '
+                f'نطقت <b>{said}</b> — '
+                f'<span style="color:#86efac;"><b>التصحيح:</b> قصّرها إلى حركتين فقط (<b>{target}</b>).</span>'
+                f'<div style="direction:ltr;text-align:left;font-size:13.5px;color:#fecaca;opacity:.92;">'
+                f'Overlong ghunnah{word_en}{dur_tag} — shorten to 2 harakat ({target}).'
+                f'</div></div>'
+            )
+        else:
+            lines.append(
+                f'<div style="margin:6px 0;line-height:1.7;">'
+                f'<b>⚠️ الغنة قصيرة{word_ar}{dur_tag}:</b> '
+                f'نطقت <b>{said}</b> — '
+                f'<span style="color:#86efac;"><b>التصحيح:</b> أطِلها إلى حركتين (<b>{target}</b>).</span>'
+                f'<div style="direction:ltr;text-align:left;font-size:13.5px;color:#fde68a;opacity:.92;">'
+                f'Short ghunnah{word_en}{dur_tag} — hold for 2 harakat ({target}).'
+                f'</div></div>'
+            )
+
+    for f in m_issues:
+        mapped = _lookup_uthmani_word_from_ph_span(uthmani_text, mappings, f.get("exp_ph_span"))
+        word = mapped[0] if mapped else ""
+        word_ar = f" في «{_html_escape(word)}»" if word else ""
+        word_en = f" in «{_html_escape(word)}»" if word else ""
+        dur_ms = f.get("voiced_duration_ms") or f.get("duration_ms")
+        dur_tag = f" ({dur_ms / 1000.0:.2f}s)" if dur_ms is not None else ""
+        target = _html_escape(f["ref_group"])
+        said = _html_escape(f["pred_group"])
+        m_ar = _html_escape(f.get("label", "المد"))
+        m_en = _html_escape(f.get("label_en", "Madd"))
+        exp_h = int(f.get("expected_harakat", f["expected_count"]))
+        h_ar = "حركتين" if exp_h == 2 else f"{exp_h} حركات"
+        if f["status"] == "extended":
+            lines.append(
+                f'<div style="margin:6px 0;line-height:1.7;">'
+                f'<b>❌ المد طويل زيادة ({m_ar}){word_ar}{dur_tag}:</b> '
+                f'نطقت <b>{said}</b> — '
+                f'<span style="color:#86efac;"><b>التصحيح:</b> قصّره إلى {h_ar} فقط (<b>{target}</b>).</span>'
+                f'<div style="direction:ltr;text-align:left;font-size:13.5px;color:#fecaca;opacity:.92;">'
+                f'Overlong {m_en}{word_en}{dur_tag} — shorten to {exp_h} harakat ({target}).'
+                f'</div></div>'
+            )
+        else:
+            lines.append(
+                f'<div style="margin:6px 0;line-height:1.7;">'
+                f'<b>⚠️ المد قصير ({m_ar}){word_ar}{dur_tag}:</b> '
+                f'نطقت <b>{said}</b> — '
+                f'<span style="color:#86efac;"><b>التصحيح:</b> أطِله إلى {h_ar} (<b>{target}</b>).</span>'
+                f'<div style="direction:ltr;text-align:left;font-size:13.5px;color:#fde68a;opacity:.92;">'
+                f'Short {m_en}{word_en}{dur_tag} — hold for {exp_h} harakat ({target}).'
+                f'</div></div>'
+            )
+
+    return (
+        f'<div style="background:{bg};border:1.5px solid {border};border-radius:10px;'
+        f'padding:12px 16px;margin-bottom:14px;direction:rtl;color:#f8fafc;font-size:15.5px;">'
+        + "".join(lines)
+        + "</div>"
+    )
+

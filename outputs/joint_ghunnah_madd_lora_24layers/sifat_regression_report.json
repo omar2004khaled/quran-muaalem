@@ -1,0 +1,52 @@
+{
+  "hams_or_jahr": {
+    "lora_acc": 95.89,
+    "matched_frames": 10680,
+    "total_frames": 11138
+  },
+  "shidda_or_rakhawa": {
+    "lora_acc": 95.47,
+    "matched_frames": 10633,
+    "total_frames": 11138
+  },
+  "tafkheem_or_taqeeq": {
+    "lora_acc": 95.55,
+    "matched_frames": 10642,
+    "total_frames": 11138
+  },
+  "itbaq": {
+    "lora_acc": 95.56,
+    "matched_frames": 10643,
+    "total_frames": 11138
+  },
+  "safeer": {
+    "lora_acc": 95.37,
+    "matched_frames": 10622,
+    "total_frames": 11138
+  },
+  "qalqla": {
+    "lora_acc": 95.31,
+    "matched_frames": 10616,
+    "total_frames": 11138
+  },
+  "tikraar": {
+    "lora_acc": 96.18,
+    "matched_frames": 10713,
+    "total_frames": 11138
+  },
+  "tafashie": {
+    "lora_acc": 95.85,
+    "matched_frames": 10676,
+    "total_frames": 11138
+  },
+  "istitala": {
+    "lora_acc": 95.8,
+    "matched_frames": 10670,
+    "total_frames": 11138
+  },
+  "ghonna": {
+    "lora_acc": 95.21,
+    "matched_frames": 10605,
+    "total_frames": 11138
+  }
+}

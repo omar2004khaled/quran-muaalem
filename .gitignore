@@ -33,3 +33,6 @@ outputs/ghunnah_ctc_lora_24layers/val_predictions_lora.csv
 outputs/ghunnah_ctc_lora_24layers/val_predictions_lora_best.csv
 outputs/ghunnah_ctc_lora_24layers_multilen/merged_model/
 outputs/ghunnah_ctc_lora_24layers_multilen/latest_checkpoint/
+outputs/madd_duration_dataset/
+outputs/joint_ghunnah_madd_lora_24layers/merged_model/
+outputs/joint_ghunnah_madd_lora_24layers/latest_checkpoint/

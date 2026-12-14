@@ -1,0 +1,27 @@
+{
+  "train_reciters": [
+    0,
+    3,
+    6,
+    11,
+    25,
+    28
+  ],
+  "val_reciters": [
+    30
+  ],
+  "test_reciters": [
+    29
+  ],
+  "ghunnah_base_clips": {
+    "train": 2808,
+    "val": 509,
+    "test": 504
+  },
+  "madd_base_clips": {
+    "train": 14090,
+    "val": 2345,
+    "test": 2309
+  },
+  "zero_reciter_overlap": true
+}

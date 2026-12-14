@@ -18,7 +18,8 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 TRAIN_SCRIPT = REPO_ROOT / "scripts" / "train_ghunnah_lora.py"
 EXPORT_SCRIPT = REPO_ROOT / "scripts" / "export_merged_ghunnah_model.py"
 DEFAULT_DATASET_DIR = REPO_ROOT / "outputs" / "ghunnah_duration_dataset"
-DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers_multilen"
+DEFAULT_OUTPUT_DIR = REPO_ROOT / "outputs" / "joint_ghunnah_madd_lora_24layers"
+_MULTILEN_GHUNNAH_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers_multilen"
 _LEGACY_OUTPUT_DIR = REPO_ROOT / "outputs" / "ghunnah_ctc_lora_24layers"
 DEFAULT_SAMPLE_DIR = DEFAULT_DATASET_DIR / "sample_listening_pairs"
 
@@ -31,9 +32,10 @@ def discover_lora_checkpoints(outputs_root: Path | None = None) -> list[str]:
     found: list[str] = []
     for cfg in sorted(root.glob("*/*/adapter_config.json")):
         found.append(str(cfg.parent))
-    # Put default multi-length best_checkpoint first if present, else legacy best_checkpoint
+    # Priority order: Joint Ghunnah+Madd -> Multi-Len Ghunnah -> Legacy Binary Ghunnah
     for preferred in (
         str(_LEGACY_OUTPUT_DIR / "best_checkpoint"),
+        str(_MULTILEN_GHUNNAH_DIR / "best_checkpoint"),
         str(DEFAULT_OUTPUT_DIR / "best_checkpoint"),
     ):
         if preferred in found:

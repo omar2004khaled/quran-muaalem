@@ -1,0 +1,9 @@
+{
+  "init_from": "D:\\grad\\quran-muaalem\\outputs\\ghunnah_ctc_lora_24layers_multilen\\best_checkpoint",
+  "lora_r": 16,
+  "lora_alpha": 32,
+  "num_top_layers": 24,
+  "trainable_params": 11185195,
+  "total_params": 616939446,
+  "trainable_pct": 1.813
+}
