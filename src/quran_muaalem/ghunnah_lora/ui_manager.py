@@ -116,23 +116,32 @@ def read_training_artifacts(output_dir: str | Path) -> dict[str, Any]:
                 continue
             try:
                 rec = json.loads(line)
-                bin_or_3way = rec.get("val_overall_binary_acc", rec.get("val_clean_3way", 0.0))
-                exact_or_w1 = rec.get("val_overall_exact_acc", rec.get("val_clean_within1", 0.0))
-                gap_or_mae = (
-                    f"{float(rec['val_pred_gap']):+.3f}"
-                    if "val_pred_gap" in rec
-                    else f"MAE {float(rec.get('val_clean_mae', 0.0)):.3f}"
+                sel_score = rec.get("val_selection_score", rec.get("joint_score", 0.0))
+                bin_or_3way = rec.get(
+                    "val_overall_binary_acc",
+                    rec.get("val_clean_3way", rec.get("madd_clean_3way", 0.0)),
                 )
+                exact_or_w1 = rec.get(
+                    "val_overall_exact_acc",
+                    rec.get("val_clean_within1", rec.get("madd_clean_w1", 0.0)),
+                )
+                if "val_pred_gap" in rec:
+                    gap_or_mae = f"{float(rec['val_pred_gap']):+.3f}"
+                elif "val_clean_mae" in rec:
+                    gap_or_mae = f"MAE {float(rec['val_clean_mae']):.3f}"
+                else:
+                    gap_or_mae = f"MAE {float(rec.get('madd_clean_mae', 0.0)):.3f}"
+                cer_val = rec.get("val_full_multi_cer", rec.get("madd_normal_cer", 0.0))
                 history_rows.append(
                     [
                         rec.get("epoch"),
-                        rec.get("global_step"),
+                        rec.get("global_step", "—"),
                         round(float(rec.get("train_loss", 0.0)), 4),
-                        f"{100.0 * float(rec.get('val_selection_score', 0.0)):.2f}%",
+                        f"{100.0 * float(sel_score):.2f}%",
                         f"{100.0 * float(bin_or_3way):.2f}%",
                         f"{100.0 * float(exact_or_w1):.2f}%",
                         gap_or_mae,
-                        f"{100.0 * float(rec.get('val_full_multi_cer', 0.0)):.2f}%",
+                        f"{100.0 * float(cer_val):.2f}%",
                         f"{float(rec.get('peak_vram_gb', 0.0)):.2f} GB",
                         "Best" if rec.get("is_best") else "",
                     ]

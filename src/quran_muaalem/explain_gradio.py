@@ -1628,13 +1628,15 @@ def analyze_madd_durations(
         exp_harakat = (exp_cnt + 1) if sym in _LEEN_MADD_CHARS else exp_cnt
 
         # Adaptive acoustic threshold scaled to expected harakat (2 vs 4 vs 6)
+        # Generous enough never to false-trigger on slow Murattal/Mujawwad reciters,
+        # while reliably catching extreme real-mic vowel holds (1.3s+ on Tabii, 2.2s+ on Muttasil, 3.0s+ on Lazim).
         acoustic_extended = False
         estimated_harakat: float | None = None
         if voiced_ms is not None and voiced_frac is not None:
             rate_ms = med_tok_ms if (med_tok_ms and med_tok_ms > 0) else 85.0
-            per_harakah_ms = max(145.0, min(260.0, 2.35 * rate_ms))
+            per_harakah_ms = max(200.0, min(320.0, 3.0 * rate_ms))
             ref_normal_ms = exp_harakat * per_harakah_ms
-            overlong_threshold_ms = max(ref_normal_ms * 1.90, ref_normal_ms + 550.0)
+            overlong_threshold_ms = max(1250.0, ref_normal_ms * 2.0, ref_normal_ms + 750.0)
             estimated_harakat = round(voiced_ms / per_harakah_ms, 1)
             if voiced_ms >= overlong_threshold_ms and voiced_frac >= 0.70:
                 acoustic_extended = True

@@ -523,7 +523,7 @@ def _active_model_status_md() -> str:
 def _model_dropdown_update():
     choices = (
         [
-            ("النموذج المدرب — Trained 24-Layer LoRA (Extended Ghunnah)", "trained_lora"),
+            ("النموذج المدرب — Trained 24-Layer LoRA (Ghunnah + Madd)", "trained_lora"),
             ("النموذج الأساسي — Base Model (obadx/muaalem-model-v3_2)", "base"),
             ("مقارنة الاثنين معاً — Compare Both (Base vs. Trained LoRA)", "both"),
         ]
@@ -754,7 +754,7 @@ with gr.Blocks(title="المعلم القرآني — اختبار وتدريب 
                 gr.Markdown("### 2. فحص التلاوة القرآنية / Check Recitation")
                 model_choices = (
                     [
-                        ("النموذج المدرب — Trained 24-Layer LoRA (Extended Ghunnah)", "trained_lora"),
+                        ("النموذج المدرب — Trained 24-Layer LoRA (Ghunnah + Madd)", "trained_lora"),
                         ("النموذج الأساسي — Base Model (obadx/muaalem-model-v3_2)", "base"),
                         ("مقارنة الاثنين معاً — Compare Both (Base vs. Trained LoRA)", "both"),
                     ]
@@ -767,7 +767,7 @@ with gr.Blocks(title="المعلم القرآني — اختبار وتدريب 
                     choices=model_choices,
                     value="trained_lora" if has_lora_adapter else "base",
                     label="اختيار النموذج / Select Model",
-                    info="بدّل بين النموذج الأساسي والنموذج المدرب لكشف تطويل الغنة (أو قارن بينهما معاً).",
+                    info="بدّل بين النموذج الأساسي والنموذج المدرب لكشف أخطاء الغنة والمد بجميع أنواعه (أو قارن بينهما معاً).",
                     elem_id="model_dropdown",
                 )
                 audio_input = gr.Audio(
