@@ -6,6 +6,11 @@
 
 ---
 
+> **Joint Ghunnah + Madd LoRA Branch (`ghunnah-v3`)**
+> - **Fine-Tuned LoRA Adapter:** [abdo666666666/quran-muaalem-joint-ghunnah-madd-lora](https://huggingface.co/abdo666666666/quran-muaalem-joint-ghunnah-madd-lora)
+> - **Ghunnah + Madd Dataset:** [abdo666666666/quran-muaalem-ghunnah-madd-dataset](https://huggingface.co/datasets/abdo666666666/quran-muaalem-ghunnah-madd-dataset)
+> - **Merge with Base Model Guide:** See [docs/MERGE_LORA_GUIDE.md](docs/MERGE_LORA_GUIDE.md) and `scripts/merge_lora_with_base.py`
+
 # Quran Muaalem
 
 <div align="center">
