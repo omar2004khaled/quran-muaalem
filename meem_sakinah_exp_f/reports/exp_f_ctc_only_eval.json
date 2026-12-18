@@ -1,0 +1,787 @@
+{
+  "run_name": "exp_f_ctc_only",
+  "extra_heads_count": 0,
+  "calibrated_thresholds": {
+    "rk": 0.1,
+    "mk": 0.12,
+    "nat_val_izhar_clean_rate": 0.9041
+  },
+  "syn_test_strict_raw": {
+    "mode": "strict_raw_ctc",
+    "total_clips": 609,
+    "realization_metrics": {
+      "support": 609,
+      "accuracy": 0.6831,
+      "macro_f1": 0.68,
+      "balanced_accuracy": 0.6769,
+      "confusion_matrix": {
+        "clear_meem": {
+          "clear_meem": 98,
+          "concealed_meem": 16,
+          "merged_meem": 43
+        },
+        "concealed_meem": {
+          "clear_meem": 13,
+          "concealed_meem": 142,
+          "merged_meem": 70
+        },
+        "merged_meem": {
+          "clear_meem": 38,
+          "concealed_meem": 13,
+          "merged_meem": 176
+        }
+      },
+      "per_class": {
+        "clear_meem": {
+          "support": 157,
+          "tp": 98,
+          "fp": 51,
+          "fn": 59,
+          "tn": 401,
+          "precision": 0.6577,
+          "recall": 0.6242,
+          "f1": 0.6405,
+          "fpr": 0.1128,
+          "fnr": 0.3758,
+          "specificity": 0.8872,
+          "recall_ci95": [
+            0.5463,
+            0.6961
+          ]
+        },
+        "concealed_meem": {
+          "support": 225,
+          "tp": 142,
+          "fp": 29,
+          "fn": 83,
+          "tn": 355,
+          "precision": 0.8304,
+          "recall": 0.6311,
+          "f1": 0.7172,
+          "fpr": 0.0755,
+          "fnr": 0.3689,
+          "specificity": 0.9245,
+          "recall_ci95": [
+            0.5664,
+            0.6915
+          ]
+        },
+        "merged_meem": {
+          "support": 227,
+          "tp": 176,
+          "fp": 113,
+          "fn": 51,
+          "tn": 269,
+          "precision": 0.609,
+          "recall": 0.7753,
+          "f1": 0.6822,
+          "fpr": 0.2958,
+          "fnr": 0.2247,
+          "specificity": 0.7042,
+          "recall_ci95": [
+            0.7167,
+            0.8248
+          ]
+        }
+      }
+    },
+    "ghunnah_metrics": {
+      "support": 609,
+      "accuracy": 0.5731,
+      "macro_f1": 0.4902,
+      "balanced_accuracy": 0.4967,
+      "confusion_matrix": {
+        "none_intrinsic": {
+          "none_intrinsic": 203,
+          "insufficient_short": 14,
+          "full_sustained": 14
+        },
+        "insufficient_short": {
+          "none_intrinsic": 56,
+          "insufficient_short": 13,
+          "full_sustained": 7
+        },
+        "full_sustained": {
+          "none_intrinsic": 31,
+          "insufficient_short": 138,
+          "full_sustained": 133
+        }
+      },
+      "per_class": {
+        "none_intrinsic": {
+          "support": 231,
+          "tp": 203,
+          "fp": 87,
+          "fn": 28,
+          "tn": 291,
+          "precision": 0.7,
+          "recall": 0.8788,
+          "f1": 0.7793,
+          "fpr": 0.2302,
+          "fnr": 0.1212,
+          "specificity": 0.7698,
+          "recall_ci95": [
+            0.8304,
+            0.9148
+          ]
+        },
+        "insufficient_short": {
+          "support": 76,
+          "tp": 13,
+          "fp": 152,
+          "fn": 63,
+          "tn": 381,
+          "precision": 0.0788,
+          "recall": 0.1711,
+          "f1": 0.1079,
+          "fpr": 0.2852,
+          "fnr": 0.8289,
+          "specificity": 0.7148,
+          "recall_ci95": [
+            0.1028,
+            0.271
+          ]
+        },
+        "full_sustained": {
+          "support": 302,
+          "tp": 133,
+          "fp": 21,
+          "fn": 169,
+          "tn": 286,
+          "precision": 0.8636,
+          "recall": 0.4404,
+          "f1": 0.5833,
+          "fpr": 0.0684,
+          "fnr": 0.5596,
+          "specificity": 0.9316,
+          "recall_ci95": [
+            0.3855,
+            0.4968
+          ]
+        }
+      }
+    },
+    "overall_acc": 0.8473,
+    "rule_correctness_acc": 0.7603,
+    "ghunnah_appropriateness_acc": 0.8177,
+    "exact_error_type_acc": 0.4778,
+    "error_detection": {
+      "tp": 409,
+      "fp": 48,
+      "fn": 45,
+      "tn": 107,
+      "precision": 0.895,
+      "recall": 0.9009,
+      "f1": 0.8979,
+      "fpr": 0.3097,
+      "fnr": 0.0991
+    },
+    "six_substitutions": {
+      "izhar_shafawi__concealed_meem": {
+        "support": 65,
+        "exact_realization_recall": 0.3231,
+        "error_detection_recall": 0.9385
+      },
+      "izhar_shafawi__merged_meem": {
+        "support": 65,
+        "exact_realization_recall": 1.0,
+        "error_detection_recall": 1.0
+      },
+      "ikhfa_shafawi__clear_meem": {
+        "support": 41,
+        "exact_realization_recall": 0.4878,
+        "error_detection_recall": 0.878
+      },
+      "ikhfa_shafawi__merged_meem": {
+        "support": 37,
+        "exact_realization_recall": 0.7027,
+        "error_detection_recall": 0.8649
+      },
+      "idgham_shafawi__clear_meem": {
+        "support": 51,
+        "exact_realization_recall": 0.5882,
+        "error_detection_recall": 1.0
+      },
+      "idgham_shafawi__concealed_meem": {
+        "support": 45,
+        "exact_realization_recall": 0.4889,
+        "error_detection_recall": 0.6444
+      }
+    }
+  },
+  "syn_test_calibrated": {
+    "mode": "calibrated_pure_ctc",
+    "total_clips": 609,
+    "realization_metrics": {
+      "support": 609,
+      "accuracy": 0.6716,
+      "macro_f1": 0.6628,
+      "balanced_accuracy": 0.6582,
+      "confusion_matrix": {
+        "clear_meem": {
+          "clear_meem": 85,
+          "concealed_meem": 29,
+          "merged_meem": 43
+        },
+        "concealed_meem": {
+          "clear_meem": 7,
+          "concealed_meem": 148,
+          "merged_meem": 70
+        },
+        "merged_meem": {
+          "clear_meem": 36,
+          "concealed_meem": 15,
+          "merged_meem": 176
+        }
+      },
+      "per_class": {
+        "clear_meem": {
+          "support": 157,
+          "tp": 85,
+          "fp": 43,
+          "fn": 72,
+          "tn": 409,
+          "precision": 0.6641,
+          "recall": 0.5414,
+          "f1": 0.5965,
+          "fpr": 0.0951,
+          "fnr": 0.4586,
+          "specificity": 0.9049,
+          "recall_ci95": [
+            0.4634,
+            0.6174
+          ]
+        },
+        "concealed_meem": {
+          "support": 225,
+          "tp": 148,
+          "fp": 44,
+          "fn": 77,
+          "tn": 340,
+          "precision": 0.7708,
+          "recall": 0.6578,
+          "f1": 0.7098,
+          "fpr": 0.1146,
+          "fnr": 0.3422,
+          "specificity": 0.8854,
+          "recall_ci95": [
+            0.5936,
+            0.7167
+          ]
+        },
+        "merged_meem": {
+          "support": 227,
+          "tp": 176,
+          "fp": 113,
+          "fn": 51,
+          "tn": 269,
+          "precision": 0.609,
+          "recall": 0.7753,
+          "f1": 0.6822,
+          "fpr": 0.2958,
+          "fnr": 0.2247,
+          "specificity": 0.7042,
+          "recall_ci95": [
+            0.7167,
+            0.8248
+          ]
+        }
+      }
+    },
+    "ghunnah_metrics": {
+      "support": 609,
+      "accuracy": 0.5731,
+      "macro_f1": 0.4902,
+      "balanced_accuracy": 0.4967,
+      "confusion_matrix": {
+        "none_intrinsic": {
+          "none_intrinsic": 203,
+          "insufficient_short": 14,
+          "full_sustained": 14
+        },
+        "insufficient_short": {
+          "none_intrinsic": 56,
+          "insufficient_short": 13,
+          "full_sustained": 7
+        },
+        "full_sustained": {
+          "none_intrinsic": 31,
+          "insufficient_short": 138,
+          "full_sustained": 133
+        }
+      },
+      "per_class": {
+        "none_intrinsic": {
+          "support": 231,
+          "tp": 203,
+          "fp": 87,
+          "fn": 28,
+          "tn": 291,
+          "precision": 0.7,
+          "recall": 0.8788,
+          "f1": 0.7793,
+          "fpr": 0.2302,
+          "fnr": 0.1212,
+          "specificity": 0.7698,
+          "recall_ci95": [
+            0.8304,
+            0.9148
+          ]
+        },
+        "insufficient_short": {
+          "support": 76,
+          "tp": 13,
+          "fp": 152,
+          "fn": 63,
+          "tn": 381,
+          "precision": 0.0788,
+          "recall": 0.1711,
+          "f1": 0.1079,
+          "fpr": 0.2852,
+          "fnr": 0.8289,
+          "specificity": 0.7148,
+          "recall_ci95": [
+            0.1028,
+            0.271
+          ]
+        },
+        "full_sustained": {
+          "support": 302,
+          "tp": 133,
+          "fp": 21,
+          "fn": 169,
+          "tn": 286,
+          "precision": 0.8636,
+          "recall": 0.4404,
+          "f1": 0.5833,
+          "fpr": 0.0684,
+          "fnr": 0.5596,
+          "specificity": 0.9316,
+          "recall_ci95": [
+            0.3855,
+            0.4968
+          ]
+        }
+      }
+    },
+    "overall_acc": 0.844,
+    "rule_correctness_acc": 0.7471,
+    "ghunnah_appropriateness_acc": 0.8177,
+    "exact_error_type_acc": 0.4631,
+    "error_detection": {
+      "tp": 409,
+      "fp": 50,
+      "fn": 45,
+      "tn": 105,
+      "precision": 0.8911,
+      "recall": 0.9009,
+      "f1": 0.8959,
+      "fpr": 0.3226,
+      "fnr": 0.0991
+    },
+    "six_substitutions": {
+      "izhar_shafawi__concealed_meem": {
+        "support": 65,
+        "exact_realization_recall": 0.3231,
+        "error_detection_recall": 0.9385
+      },
+      "izhar_shafawi__merged_meem": {
+        "support": 65,
+        "exact_realization_recall": 1.0,
+        "error_detection_recall": 1.0
+      },
+      "ikhfa_shafawi__clear_meem": {
+        "support": 41,
+        "exact_realization_recall": 0.2439,
+        "error_detection_recall": 0.878
+      },
+      "ikhfa_shafawi__merged_meem": {
+        "support": 37,
+        "exact_realization_recall": 0.7027,
+        "error_detection_recall": 0.8649
+      },
+      "idgham_shafawi__clear_meem": {
+        "support": 51,
+        "exact_realization_recall": 0.5686,
+        "error_detection_recall": 1.0
+      },
+      "idgham_shafawi__concealed_meem": {
+        "support": 45,
+        "exact_realization_recall": 0.4889,
+        "error_detection_recall": 0.6444
+      }
+    }
+  },
+  "nat_test": {
+    "total_clips": 580,
+    "overall_per": 0.00139,
+    "total_edits": 53,
+    "total_ref_chars": 38198,
+    "buckets": {
+      "canonical_idgham_shafawi": {
+        "count": 80,
+        "preserved": 80,
+        "preservation_rate": 1.0,
+        "ci95": [
+          0.9542,
+          1.0
+        ]
+      },
+      "canonical_ikhfa_shafawi": {
+        "count": 100,
+        "preserved": 100,
+        "preservation_rate": 1.0,
+        "ci95": [
+          0.963,
+          1.0
+        ]
+      },
+      "general_non_meem_quran": {
+        "count": 100,
+        "preserved": 99,
+        "preservation_rate": 0.99,
+        "ci95": [
+          0.9455,
+          0.9982
+        ]
+      },
+      "idgham_and_iqlab": {
+        "count": 75,
+        "preserved": 72,
+        "preservation_rate": 0.96,
+        "ci95": [
+          0.8889,
+          0.9863
+        ]
+      },
+      "izhar_clean": {
+        "count": 150,
+        "preserved": 149,
+        "preservation_rate": 0.9933,
+        "ci95": [
+          0.9632,
+          0.9988
+        ]
+      },
+      "noon_ikhfa_haqiqi": {
+        "count": 75,
+        "preserved": 75,
+        "preservation_rate": 1.0,
+        "ci95": [
+          0.9513,
+          1.0
+        ]
+      }
+    },
+    "per_by_reciter": {
+      "7": 0.00185,
+      "8": 0.00098
+    }
+  },
+  "nat_clean_meem_strict_raw": {
+    "izhar_clean": {
+      "clips": 150,
+      "slots": 249,
+      "passed": 226,
+      "pass_rate": 0.9076
+    },
+    "canonical_idgham_shafawi": {
+      "clips": 80,
+      "slots": 86,
+      "passed": 82,
+      "pass_rate": 0.9535
+    },
+    "canonical_ikhfa_shafawi": {
+      "clips": 100,
+      "slots": 101,
+      "passed": 87,
+      "pass_rate": 0.8614
+    }
+  },
+  "nat_clean_meem_calibrated": {
+    "izhar_clean": {
+      "clips": 150,
+      "slots": 249,
+      "passed": 226,
+      "pass_rate": 0.9076
+    },
+    "canonical_idgham_shafawi": {
+      "clips": 80,
+      "slots": 86,
+      "passed": 82,
+      "pass_rate": 0.9535
+    },
+    "canonical_ikhfa_shafawi": {
+      "clips": 100,
+      "slots": 101,
+      "passed": 87,
+      "pass_rate": 0.8614
+    }
+  },
+  "manual_5_voices": {
+    "raw_solved": 1,
+    "calibrated_solved": 3,
+    "total": 5,
+    "cases": [
+      {
+        "file": "idgham-h-g-2-10-0-3.wav",
+        "expected": {
+          "rule": "idgham_shafawi",
+          "realization": "concealed_meem",
+          "ghunnah": "full_sustained"
+        },
+        "greedy_phonemes": "فِۦۦقُلُۥۥبِهِممممَرَض",
+        "span_sec": [
+          2.12,
+          3.32
+        ],
+        "rel_ratio": 10.8,
+        "best_hyp": "مممم",
+        "hyp_scores": {
+          "م": -16.17,
+          "۾": -18.96,
+          "۾۾": -15.33,
+          "۾۾۾": -17.27,
+          "مم": -10.02,
+          "ممم": -4.86,
+          "مممم": -3.49
+        },
+        "posteriors": {
+          "mk_w": 0.0338,
+          "m_w": 0.6624,
+          "rk_w": 0.0001,
+          "bw_w": 0.1774,
+          "gh_no_w": 0.0004,
+          "gh_yes_w": 0.177,
+          "rk_max": 0.0004,
+          "mk_max": 0.0733
+        },
+        "strict_raw_ctc": {
+          "realization": "merged_meem",
+          "ghunnah": "full_sustained",
+          "r_conf": 1.0,
+          "g_conf": 0.7973,
+          "error_type": "none",
+          "match": false
+        },
+        "calibrated_pure_ctc": {
+          "realization": "merged_meem",
+          "ghunnah": "full_sustained",
+          "r_conf": 1.0,
+          "g_conf": 0.7973,
+          "error_type": "none",
+          "cues": [],
+          "match": false
+        }
+      },
+      {
+        "file": "idgham-h-ng-2-10-0-3.wav",
+        "expected": {
+          "rule": "idgham_shafawi",
+          "realization": "concealed_meem",
+          "ghunnah": "none/insufficient"
+        },
+        "greedy_phonemes": "فِۦۦقُلُۥۥبِهِمممَرَض",
+        "span_sec": [
+          2.2,
+          2.56
+        ],
+        "rel_ratio": 3.0,
+        "best_hyp": "ممم",
+        "hyp_scores": {
+          "م": -5.67,
+          "۾": -11.52,
+          "۾۾": -13.05,
+          "۾۾۾": -14.61,
+          "مم": -3.61,
+          "ممم": -2.8,
+          "مممم": -6.3
+        },
+        "posteriors": {
+          "mk_w": 0.0398,
+          "m_w": 0.7496,
+          "rk_w": 0.1238,
+          "bw_w": 0.4691,
+          "gh_no_w": 0.0599,
+          "gh_yes_w": 0.5359,
+          "rk_max": 0.3995,
+          "mk_max": 0.0807
+        },
+        "strict_raw_ctc": {
+          "realization": "merged_meem",
+          "ghunnah": "insufficient_short",
+          "r_conf": 0.963,
+          "g_conf": 0.6534,
+          "error_type": "insufficient_ghunnah",
+          "match": false
+        },
+        "calibrated_pure_ctc": {
+          "realization": "merged_meem",
+          "ghunnah": "insufficient_short",
+          "r_conf": 0.963,
+          "g_conf": 0.6534,
+          "error_type": "insufficient_ghunnah",
+          "cues": [],
+          "match": false
+        }
+      },
+      {
+        "file": "ikhfa-h-ng-13-24-0-3.wav",
+        "expected": {
+          "rule": "ikhfa_shafawi",
+          "realization": "concealed_meem",
+          "ghunnah": "none/insufficient"
+        },
+        "greedy_phonemes": "سَلَاامُنعَلَيكُمبِمَاا",
+        "span_sec": [
+          3.0,
+          3.32
+        ],
+        "rel_ratio": 2.75,
+        "best_hyp": "م",
+        "hyp_scores": {
+          "م": -4.94,
+          "۾": -8.5,
+          "۾۾": -17.13,
+          "۾۾۾": -27.19,
+          "مم": -10.63,
+          "ممم": -17.35,
+          "مممم": -25.25
+        },
+        "posteriors": {
+          "mk_w": 0.0177,
+          "m_w": 0.6157,
+          "rk_w": 0.2445,
+          "bw_w": 0.505,
+          "gh_no_w": 0.0519,
+          "gh_yes_w": 0.725,
+          "rk_max": 0.3356,
+          "mk_max": 0.0255
+        },
+        "strict_raw_ctc": {
+          "realization": "clear_meem",
+          "ghunnah": "none_intrinsic",
+          "r_conf": 0.9692,
+          "g_conf": 0.9692,
+          "error_type": "izhar_instead_of_ikhfa+absent_ghunnah",
+          "match": false
+        },
+        "calibrated_pure_ctc": {
+          "realization": "concealed_meem",
+          "ghunnah": "none_intrinsic",
+          "r_conf": 0.9692,
+          "g_conf": 0.9692,
+          "error_type": "absent_ghunnah",
+          "cues": [
+            "ctc_short_concealment_cue(rk=0.245,mk=0.018)"
+          ],
+          "match": true
+        }
+      },
+      {
+        "file": "izhar-h-g-1-2-0-2.wav",
+        "expected": {
+          "rule": "izhar_shafawi",
+          "realization": "concealed_meem",
+          "ghunnah": "full_sustained"
+        },
+        "greedy_phonemes": "ءَلحَ۾۾۾دُلِللَااااه",
+        "span_sec": [
+          1.12,
+          2.24
+        ],
+        "rel_ratio": 7.1,
+        "best_hyp": "۾۾۾",
+        "hyp_scores": {
+          "م": -14.82,
+          "۾": -12.93,
+          "۾۾": -7.18,
+          "۾۾۾": -2.06,
+          "مم": -11.46,
+          "ممم": -8.78,
+          "مممم": -15.28
+        },
+        "posteriors": {
+          "mk_w": 0.5172,
+          "m_w": 0.0684,
+          "rk_w": 0.2198,
+          "bw_w": 0.0083,
+          "gh_no_w": 0.0025,
+          "gh_yes_w": 0.2258,
+          "rk_max": 0.9638,
+          "mk_max": 0.8152
+        },
+        "strict_raw_ctc": {
+          "realization": "concealed_meem",
+          "ghunnah": "full_sustained",
+          "r_conf": 0.9987,
+          "g_conf": 0.9928,
+          "error_type": "ikhfa_instead_of_izhar+inappropriate_ghunnah",
+          "match": true
+        },
+        "calibrated_pure_ctc": {
+          "realization": "concealed_meem",
+          "ghunnah": "full_sustained",
+          "r_conf": 0.9987,
+          "g_conf": 0.9928,
+          "error_type": "ikhfa_instead_of_izhar+inappropriate_ghunnah",
+          "cues": [],
+          "match": true
+        }
+      },
+      {
+        "file": "izhar-h-ng-1-2-0-2.wav",
+        "expected": {
+          "rule": "izhar_shafawi",
+          "realization": "concealed_meem",
+          "ghunnah": "none/insufficient"
+        },
+        "greedy_phonemes": "ءَلحَمدُلِللَااااه",
+        "span_sec": [
+          1.16,
+          1.52
+        ],
+        "rel_ratio": 2.39,
+        "best_hyp": "م",
+        "hyp_scores": {
+          "م": -3.03,
+          "۾": -5.88,
+          "۾۾": -16.57,
+          "۾۾۾": -27.78,
+          "مم": -10.22,
+          "ممم": -18.16,
+          "مممم": -30.75
+        },
+        "posteriors": {
+          "mk_w": 0.0392,
+          "m_w": 0.6737,
+          "rk_w": 0.3738,
+          "bw_w": 0.3403,
+          "gh_no_w": 0.0625,
+          "gh_yes_w": 0.6516,
+          "rk_max": 0.5234,
+          "mk_max": 0.0549
+        },
+        "strict_raw_ctc": {
+          "realization": "clear_meem",
+          "ghunnah": "none_intrinsic",
+          "r_conf": 0.9443,
+          "g_conf": 0.9443,
+          "error_type": "none",
+          "match": false
+        },
+        "calibrated_pure_ctc": {
+          "realization": "concealed_meem",
+          "ghunnah": "none_intrinsic",
+          "r_conf": 0.9443,
+          "g_conf": 0.9443,
+          "error_type": "ikhfa_instead_of_izhar",
+          "cues": [
+            "ctc_short_concealment_cue(rk=0.374,mk=0.039)"
+          ],
+          "match": true
+        }
+      }
+    ]
+  }
+}

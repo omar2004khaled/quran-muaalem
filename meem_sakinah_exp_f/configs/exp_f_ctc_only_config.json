@@ -1,0 +1,64 @@
+{
+  "experiment_name": "comprehensive_meem_sakinah_exp_f_ctc_only",
+  "base_model_snapshot": "D:\\.cache\\huggingface\\hub\\models--obadx--muaalem-model-v3_2\\snapshots\\01a1ef9fbe40d144ef845101e89ff924aed3fef5",
+  "seed": 42,
+  "paths": {
+    "v2_resolved_targets_jsonl": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\cache\\v2_pure_ctc_targets.jsonl",
+    "v2_replay_targets_jsonl": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\golden_replay\\v2_replay_targets.jsonl",
+    "golden_replay_manifest": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\metadata\\golden_replay_manifest.csv",
+    "natural_validation_manifest": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\metadata\\natural_validation_manifest.csv",
+    "natural_test_manifest": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\metadata\\natural_test_manifest.csv",
+    "checkpoints_dir": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\checkpoints",
+    "adapters_dir": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\adapters",
+    "logs_dir": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\logs",
+    "evaluation_dir": "E:\\Muaalem_Tajweed_Dataset\\comprehensive_meem_v2\\evaluation"
+  },
+  "lora": {
+    "r": 16,
+    "lora_alpha": 32,
+    "lora_dropout": 0.05,
+    "bias": "none",
+    "target_modules": ["linear_q", "linear_k", "linear_v", "linear_out"],
+    "unfreeze_all_11_ctc_heads": true
+  },
+  "head_loss_multipliers": {
+    "phonemes": 2.0,
+    "shidda_or_rakhawa": 2.0,
+    "ghonna": 2.0
+  },
+  "model_overrides": {
+    "ctc_zero_infinity": true,
+    "ctc_loss_reduction": "mean",
+    "layerdrop": 0.0,
+    "apply_spec_augment": false,
+    "mask_time_prob": 0.0,
+    "mask_feature_prob": 0.0,
+    "dtype": "bfloat16",
+    "gradient_checkpointing": true,
+    "gradient_checkpointing_use_reentrant": false
+  },
+  "optimizer": {
+    "type": "AdamW",
+    "lr_lora": 8e-05,
+    "lr_ctc_heads": 0.00025,
+    "weight_decay": 0.01,
+    "betas": [0.9, 0.999],
+    "eps": 1e-08,
+    "grad_clip_norm": 1.0
+  },
+  "scheduler": {
+    "type": "cosine",
+    "warmup_ratio": 0.1
+  },
+  "training": {
+    "max_epochs": 3,
+    "eval_every_half_epoch": true,
+    "early_stopping_patience_evals": 4,
+    "syn_clips_per_step": 13,
+    "replay_clips_per_step": 11,
+    "micro_batch_size": 4,
+    "max_train_duration_sec": 24.0,
+    "nat_val_per_max_regression": 0.008,
+    "nat_val_max_rule_drop": 0.02
+  }
+}

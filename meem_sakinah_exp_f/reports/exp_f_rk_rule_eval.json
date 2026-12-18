@@ -1,0 +1,227 @@
+{
+  "rk_threshold": 0.1,
+  "syn_test_rule": {
+    "mode": "r",
+    "total_clips": 609,
+    "realization_metrics": {
+      "support": 609,
+      "accuracy": 0.6847,
+      "macro_f1": 0.6756,
+      "balanced_accuracy": 0.6713,
+      "confusion_matrix": {
+        "clear_meem": {
+          "clear_meem": 87,
+          "concealed_meem": 29,
+          "merged_meem": 41
+        },
+        "concealed_meem": {
+          "clear_meem": 7,
+          "concealed_meem": 156,
+          "merged_meem": 62
+        },
+        "merged_meem": {
+          "clear_meem": 38,
+          "concealed_meem": 15,
+          "merged_meem": 174
+        }
+      },
+      "per_class": {
+        "clear_meem": {
+          "support": 157,
+          "tp": 87,
+          "fp": 45,
+          "fn": 70,
+          "tn": 407,
+          "precision": 0.6591,
+          "recall": 0.5541,
+          "f1": 0.6021,
+          "fpr": 0.0996,
+          "fnr": 0.4459,
+          "specificity": 0.9004,
+          "recall_ci95": [
+            0.476,
+            0.6297
+          ]
+        },
+        "concealed_meem": {
+          "support": 225,
+          "tp": 156,
+          "fp": 44,
+          "fn": 69,
+          "tn": 340,
+          "precision": 0.78,
+          "recall": 0.6933,
+          "f1": 0.7341,
+          "fpr": 0.1146,
+          "fnr": 0.3067,
+          "specificity": 0.8854,
+          "recall_ci95": [
+            0.6303,
+            0.7499
+          ]
+        },
+        "merged_meem": {
+          "support": 227,
+          "tp": 174,
+          "fp": 103,
+          "fn": 53,
+          "tn": 279,
+          "precision": 0.6282,
+          "recall": 0.7665,
+          "f1": 0.6905,
+          "fpr": 0.2696,
+          "fnr": 0.2335,
+          "specificity": 0.7304,
+          "recall_ci95": [
+            0.7073,
+            0.8168
+          ]
+        }
+      }
+    },
+    "ghunnah_metrics": {
+      "support": 609,
+      "accuracy": 0.5731,
+      "macro_f1": 0.4902,
+      "balanced_accuracy": 0.4967,
+      "confusion_matrix": {
+        "none_intrinsic": {
+          "none_intrinsic": 203,
+          "insufficient_short": 14,
+          "full_sustained": 14
+        },
+        "insufficient_short": {
+          "none_intrinsic": 56,
+          "insufficient_short": 13,
+          "full_sustained": 7
+        },
+        "full_sustained": {
+          "none_intrinsic": 31,
+          "insufficient_short": 138,
+          "full_sustained": 133
+        }
+      },
+      "per_class": {
+        "none_intrinsic": {
+          "support": 231,
+          "tp": 203,
+          "fp": 87,
+          "fn": 28,
+          "tn": 291,
+          "precision": 0.7,
+          "recall": 0.8788,
+          "f1": 0.7793,
+          "fpr": 0.2302,
+          "fnr": 0.1212,
+          "specificity": 0.7698,
+          "recall_ci95": [
+            0.8304,
+            0.9148
+          ]
+        },
+        "insufficient_short": {
+          "support": 76,
+          "tp": 13,
+          "fp": 152,
+          "fn": 63,
+          "tn": 381,
+          "precision": 0.0788,
+          "recall": 0.1711,
+          "f1": 0.1079,
+          "fpr": 0.2852,
+          "fnr": 0.8289,
+          "specificity": 0.7148,
+          "recall_ci95": [
+            0.1028,
+            0.271
+          ]
+        },
+        "full_sustained": {
+          "support": 302,
+          "tp": 133,
+          "fp": 21,
+          "fn": 169,
+          "tn": 286,
+          "precision": 0.8636,
+          "recall": 0.4404,
+          "f1": 0.5833,
+          "fpr": 0.0684,
+          "fnr": 0.5596,
+          "specificity": 0.9316,
+          "recall_ci95": [
+            0.3855,
+            0.4968
+          ]
+        }
+      }
+    },
+    "overall_acc": 0.8473,
+    "rule_correctness_acc": 0.7586,
+    "ghunnah_appropriateness_acc": 0.8177,
+    "exact_error_type_acc": 0.4713,
+    "error_detection": {
+      "tp": 413,
+      "fp": 52,
+      "fn": 41,
+      "tn": 103,
+      "precision": 0.8882,
+      "recall": 0.9097,
+      "f1": 0.8988,
+      "fpr": 0.3355,
+      "fnr": 0.0903
+    },
+    "six_substitutions": {
+      "izhar_shafawi__concealed_meem": {
+        "support": 65,
+        "exact_realization_recall": 0.3692,
+        "error_detection_recall": 0.9385
+      },
+      "izhar_shafawi__merged_meem": {
+        "support": 65,
+        "exact_realization_recall": 1.0,
+        "error_detection_recall": 1.0
+      },
+      "ikhfa_shafawi__clear_meem": {
+        "support": 41,
+        "exact_realization_recall": 0.2927,
+        "error_detection_recall": 0.878
+      },
+      "ikhfa_shafawi__merged_meem": {
+        "support": 37,
+        "exact_realization_recall": 0.7027,
+        "error_detection_recall": 0.8649
+      },
+      "idgham_shafawi__clear_meem": {
+        "support": 51,
+        "exact_realization_recall": 0.5686,
+        "error_detection_recall": 1.0
+      },
+      "idgham_shafawi__concealed_meem": {
+        "support": 45,
+        "exact_realization_recall": 0.5778,
+        "error_detection_recall": 0.7333
+      }
+    }
+  },
+  "nat_test_clean": {
+    "izhar_clean": {
+      "clips": 150,
+      "slots": 249,
+      "passed": 226,
+      "pass_rate": 0.9076
+    },
+    "canonical_ikhfa_shafawi": {
+      "clips": 100,
+      "slots": 101,
+      "passed": 87,
+      "pass_rate": 0.8614
+    },
+    "canonical_idgham_shafawi": {
+      "clips": 80,
+      "slots": 86,
+      "passed": 82,
+      "pass_rate": 0.9535
+    }
+  },
+  "manual_solved": 4
+}
